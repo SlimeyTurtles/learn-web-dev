@@ -1,5 +1,5 @@
 ---
-title: "Profile Template"
+title: "Profile Template 1"
 about:
   template: trestles
   image: images/frog_favicon.jpg
