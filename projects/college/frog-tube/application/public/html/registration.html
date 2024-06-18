@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Registration page for users to sign up">
+    <title>Registration</title>
+</head>
+<body>
+
+    <!-- Banner -->
+    <header>
+        <h1>Sign Up Page 👨‍💻</h1>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        | <a href="login.html">Sign In</a>
+        | <a href="postvideo.html">Upload</a>
+        | <a href="registration.html">Sign Up</a>
+        | <a href="viewpost.html">Watch</a>
+    </nav>
+
+    <br>
+
+    <!-- Section Form -->
+    <section>
+        <form>
+            <label for="username">Username:</label><br>
+            <input type="text" id="username" name="username" required><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" required><br>
+            <label for="password">Password:</label><br>
+            <input type="password" id="password" name="password" required><br>
+            <label for="confirm_password">Confirm Password:</label><br>
+            <input type="password" id="confirm_password" name="confirm_password" required><br>
+            <label for="13_plus">Confirm 13+</label>
+            <input type="checkbox" id="13_plus" name="13_plus" required><br>
+            <label for="tos_privacy">I accept the <a href="#">TOS and Privacy Rules</a></label>
+            <input type="checkbox" id="tos_privacy" name="tos_privacy" required><br>
+            <input type="submit" value="Submit">
+        </form>
+    </section>
+
+    <br><br>
+
+    <!-- Flex -->
+    <section>
+        <form>
+            <input type="checkbox" name="check1" checked>
+            <label for="check1"> Must have document title</label><br>
+            <input type="checkbox" name="check2" checked>
+            <label for="check2"> Must have a section heading introducing the form</label><br>
+            <input type="checkbox" name="check3" checked>
+            <label for="check3"> Must have a nav bar.</label><br>
+            <input type="checkbox" name="check4" checked>
+            <label for="check4"> Input fields are REQUIRED to be in form tags</label><br>
+            <input type="checkbox" name="check5" checked>
+            <label for="check5"> Must ask user to input a username</label><br>
+            <input type="checkbox" name="check6" checked>
+            <label for="check6"> Must ask user to input an email.</label><br>
+            <input type="checkbox" name="check7" checked>
+            <label for="check7"> Must ask user to input a password</label><br>
+            <input type="checkbox" name="check8" checked>
+            <label for="check8"> Password input must be correct input type (i.e. when I type I should not see the password)</label><br>
+            <input type="checkbox" name="check9" checked>
+            <label for="check9"> Must ask user to input a confirm password</label><br>
+            <input type="checkbox" name="check10" checked>
+            <label for="check10"> Must ask user to accept they are 13+ years of age</label><br>
+            <input type="checkbox" name="check11" checked>
+            <label for="check11"> Must ask users to accept TOS and Privacy rules</label><br>
+            <input type="checkbox" name="check12" checked>
+            <label for="check12"> Simply make a link that goes nowhere, but the text says TOS and Privacy Rules.</label><br>
+            <input type="checkbox" name="check13" checked>
+            <label for="check13"> Must have the user click a submit button to submit registration form</label><br>
+        </form>
+    </section>
+</body>
+</html>

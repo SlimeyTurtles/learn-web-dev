@@ -6,6 +6,10 @@ const cookieParser = require("cookie-parser");
 const logger = require("morgan");
 const handlebars = require("express-handlebars");
 const indexRouter = require("./routes/index");
+const loginRouter = require("./routes/login");
+const postvideoRouter = require("./routes/postvideo");
+const registrationRouter = require("./routes/registration");
+const viewpostRouter = require("./routes/viewpost");
 const usersRouter = require("./routes/users");
 
 const app = express();
@@ -35,6 +39,11 @@ app.use(favicon(__dirname + '/public/favicon.ico'));
 app.use("/public", express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter); // route middleware from ./routes/index.js
+app.use("/index.html", indexRouter); // route middleware from ./routes/index.js
+app.use("/login.html", loginRouter); // route middleware from ./routes/login.js
+app.use("/registration.html", registrationRouter); // route middleware from ./routes/registration.js
+app.use("/postvideo.html", postvideoRouter); // route middleware from ./routes/postvideo.js
+app.use("/viewpost.html", viewpostRouter); // route middleware from ./routes/viewpost.js
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
 
 
