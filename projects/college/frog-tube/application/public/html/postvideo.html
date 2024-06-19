@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Login page for users to log in">
-    <title>Login</title>
+    <meta name="description" content="Postvideo page for users to upload videos">
+    <title>Upload</title>
 </head>
 <body>
+
+    <!-- Banner -->
+    <header>
+        <h1>Upload Page 📤</h1>
+    </header>
 
     <!-- Navigation Bar -->
     <nav>
@@ -16,7 +21,26 @@
         | <a href="registration.html">Sign Up</a>
         | <a href="viewpost.html">Watch</a>
     </nav>
+
+    <br>
+
+    <!-- Section Form -->
+    <section>
+        <form>
+            <label for="title">Title:</label><br>
+            <input type="text" id="title" name="title" required><br>
+            <label for="description">Description:</label><br>
+            <input type="text" id="description" name="description" required><br><br>
+            <label for="video">Video:</label><br>
+            <input type="file" id="video" name="video" required><br><br>
+            <label for="accept_policy">Acceptable Use Policy:</label>
+            <input type="checkbox" id="accept_policy" name="accept_policy" required><br><br>
+            <input type="submit" value="Submit">
+        </form>
+    </section>
     
+    <br><br>
+
     <!-- Flex -->
     <section>
         <form>
