@@ -10,18 +10,15 @@ Please follow the instructions below and fill in the information requested when 
 
 |               | Information   |
 |:-------------:|:-------------:|
-| Student Name  | name-here     |
-| Student ID    | id-here       |
-| Student Email | email-here    |
-
+| Student Name  | Avinh Huynh   |
+| Student ID    | 923666650     |
+| Student Email | ahuynh9@sfsu.edu    |
 
 
 # Build/Run Instructions
 
 ## Build Instructions
-1. steps here
-2. steps here
+1. npm i
 
 ## Run Instructions
-1. steps here
-2. steps here 
+1. npm run start
