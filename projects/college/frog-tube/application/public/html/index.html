@@ -3,52 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/style.css">
+    <meta name="description" content="Free online frog videos">
     <title>Home</title>
 </head>
 <body>
-
-    <!-- Banner -->
-    <header>
-        <h1>This is a banner 🫠</h1>
-    </header>
-
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="index.html">Home</a>
+    <a href="index.html">Home</a>
         | <a href="login.html">Sign In</a>
         | <a href="postvideo.html">Upload</a>
         | <a href="registration.html">Sign Up</a>
         | <a href="viewpost.html">Watch</a>
+
+    <nav class="nav">
+        <div>
+            <img src="/public/hamburger.svg"></img>
+            <a href="index.html">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
+        </div>
+        <div>
+            <form>
+                <input type="search"
+                    placeholder="Search..."
+                    aria-label="Search through site content">
+                <button>
+                    <svg viewBox="0 0 1024 1024"><path class="path1" d="M848.471 928l-263.059-263.059c-48.941 36.706-110.118 55.059-177.412 55.059-171.294 0-312-140.706-312-312s140.706-312 312-312c171.294 0 312 140.706 312 312 0 67.294-24.471 128.471-55.059 177.412l263.059 263.059-79.529 79.529zM189.623 408.078c0 121.364 97.091 218.455 218.455 218.455s218.455-97.091 218.455-218.455c0-121.364-103.159-218.455-218.455-218.455-121.364 0-218.455 97.091-218.455 218.455z"></path></svg>
+                </button>
+            </form>
+            <p>🎙️</p>
+        </div>
+        <div>
+            <a href="postvideo.html">🎥</a>
+            <a>🔔</a>
+            <a href="login.html">🧑</a>
+        </div>
     </nav>
 
-    <!-- Section -->
-    <section>
-        <h2>This is a section with main content 💪</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-    </section>
+    <div class="content">
+        <aside class="sidebar">
+            <ul>
+                <li class="selected">🏠 Home</li>
+                <li>🔥 Trending</li>
+                <li>📺 Library</li>
+            </ul>
+            <hr>
+            <ul>
+                <li><h4>You</h4></li>
+                <li>👤 Your Channel</li>
+                <li>🔍 History</li>
+                <li>🎞️ Playlists</li>
+                <li>📺 Your videos</li>
+                <li>⏰ Watch Later</li>
+                <li>👍 Liked videos</li>
+            </ul>
+            <hr>
+            <ul>
+                <li><h4>Subscriptions</h4></li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                    <p class="channel-name">RibbitTube</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog3.jpg" alt="Channel Icon">
+                    <p class="channel-name">CroakTV</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog2.png" alt="Channel Icon">
+                    <p class="channel-name">Amphibian Adventures</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog4.png" alt="Channel Icon">
+                    <p class="channel-name">Tadpole Tales</p>
+                </li><li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                    <p class="channel-name">Pond Pals Playhouse</p>
+                </li>
+            </ul>
+        </aside>
 
-    <!-- Flex -->
-    <section>
-        <form>
-            <input type="checkbox" name="check1" checked>
-            <label for="check1"> Must have a banner (pager header, doesn't need to be an image can be just text)</label><br>
-            <input type="checkbox" name="check2" checked>
-            <label for="check2"> Must have a nav bar.</label><br>
-            <input type="checkbox" name="check3" checked>
-            <label for="check3"> Must have nav bar ON EVERY page</label><br>
-            <input type="checkbox" name="check4" checked>
-            <label for="check4"> Must have each link working on each page. No dead-end pages.</label><br>
-            <input type="checkbox" name="check5" checked>
-            <label for="check5"> Must have a section for showing main page content</label><br>
-            <input type="checkbox" name="check6" checked>
-            <label for="check6"> Must have a footer.</label><br>
-        </form>
-    </section>
+        <main>
+            <section class="tags">
+                <p class="selected">All</p>
+                <p>Rain Frogs</p>
+                <p>Tree Frogs</p>
+                <p>Poison Dart Frogs</p>
+                <p>Glass Frogs</p>
+                <p>Fire Bellied Toads</p>
+                <p>African Clawed Frogs</p>
+                <p>Bullfrogs</p>
+            </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>This is a footer 🦶</p>
-    </footer>
-
+            <section class="video-container">
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog1.jpg" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/frog3.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">Super awesome frog</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">3.9M views ● 7 days ago</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog2.png" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">Super awesome frog</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">3.9M views ● 7 days ago</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog6.jpg" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/Glass_Frog.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">Amazing Facts About Frogs | Wildlife | Love Nature</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">21.7K views ● 1 year ago</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog4.png" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">Super awesome frog</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">3.9M views ● 7 days ago</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog5.jpg" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/frog3.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">World's Most Famouse Frog!</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">3.59M views ● 2 years ago</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="video">
+                    <a href="viewpost.html">
+                        <img class="thumbnail" src="/public/thumbnails/frog3.jpg" alt="Hero Image">
+                    </a>
+                    <div class="info">
+                        <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                        <div>
+                            <h3 class="title">Super awesome frog</h3>
+                            <p class="channel-name">Channel Name</p>
+                            <p class="stats">3.9M views ● 7 days ago</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
 </body>
 </html>

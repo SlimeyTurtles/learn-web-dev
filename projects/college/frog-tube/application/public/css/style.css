@@ -1,8 +1,397 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  font: 14px "roboto";
+  padding: 0;
+  margin: 0;
+
+  background: #0f0f0f;
+  color: #f1f1f1;
 }
 
 a {
   color: #00B7FF;
+}
+
+.nav {
+  width: auto;
+  padding: 10px 20px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 1.5rem;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.nav div {
+  padding: 0;
+  margin: 0;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  
+  gap: 15px
+}
+
+.nav img {
+  width: 40px;
+  height: 40px;
+  color: white;
+}
+
+.nav form {
+  width: 40vw;
+  height: 44px;
+  padding-left: 10px;
+
+  border: #303030 1px solid;
+  border-radius: 100px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.nav input {
+  all: unset;
+  font: 16px system-ui;
+  color: #fff;
+  height: 100%;
+  width: 100%;
+  padding: 6px 10px;
+}
+
+.nav ::placeholder {
+  color: #fff;
+  opacity: 0.7; 
+}
+
+.nav button {
+  all: unset;
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+}
+
+.nav svg {
+  color: #fff;
+  fill: currentColor;
+  width: 24px;
+  height: 24px;
+  padding: 10px;
+}
+
+/* index */
+
+.content {
+  padding: 10px;
+  gap: 10px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.sidebar {
+  float: left;
+  width: 400px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+
+  font-size: 1rem;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li:hover {
+  background: #333;
+  color: #fff;
+}
+
+.sidebar .selected {
+  background: #333;
+  color: #fff;
+}
+
+.sidebar .selected:hover {
+  background: #3F3F3F;
+}
+
+.sidebar ul li {
+  margin-bottom: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.sidebar ul .channel {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.sidebar ul .channel .channel-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.sidebar ul .channel .channel-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar hr {
+  border: 0;
+  height: 1px;
+  background: #333;
+}
+
+.tags {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: nowrap;
+  padding-left: 20px;
+  font-size: 1rem;
+}
+
+.tags .selected {
+  background: #fff;
+  color: #333;
+}
+
+.tags p {
+  padding: 5px 10px;
+  background: #333;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.tags p:hover {
+  background: #3F3F3F;
+}
+
+.video-container {
+  padding: 20px;
+
+  display: flex;
+  flex-wrap: wrap;
+  justify-self: flex-end;
+  justify-content: left;
+  width:fit-content;
+  gap: 20px;
+  flex-grow: 0;
+}
+
+.video-container .video {
+  padding: 0;
+  width: 400px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: left;
+  gap: 10px;
+}
+
+.video-container .video .thumbnail {
+  width: 400px;
+  height: 225px;
+  content: fill;
+  border-radius: 5px;
+  background: #333;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.video-container .video .info {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.video-container .video .info .channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.video-container .video .info div {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-container .video .info div h3 {
+  padding-bottom: 5px;
+}
+
+.video-container .video .info div p {
+  color: #868686;
+}
+
+/* viewpost */
+
+.viewpost {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.viewpost .lhs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: fit-content;
+  width: 960px;
+  height: 540px;
+}
+
+.viewpost .lhs .video-title {
+  font-size: 1.25rem;
+}
+
+.viewpost .lhs .video-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.viewpost .lhs .video-bar .video-bar--lhs {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.viewpost .lhs .video-bar .channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #333;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.viewpost .lhs .video-bar .channel-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.viewpost .lhs .video-bar .channel-name {
+  font-size: 1rem;
+}
+
+.viewpost .lhs .video-bar .channel-subscribers {
+  color: #868686;
+  font-size: 0.75rem;
+}
+
+.viewpost .lhs .video-bar button {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 10px;
+  background: #333;
+  color: #fff;
+  border-radius: 100px;
+}
+
+.viewpost .lhs .video-bar .video-bar--rhs {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+
+.viewpost .lhs .video-bar .like-dislike-container {
+  display: flex;
+  flex-direction: row;
+  background: #333;
+  align-items: center;
+  border-radius: 100px;
+}
+
+.viewpost .lhs .video-bar .like-dislike-container button {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.viewpost .lhs .video-description {
+  font-size: 1rem;
+  background: #333;
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* login.html */
+
+.login {
+  position: absolute;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login form div {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.login form label {
+  font-size: 1rem;
+}
+
+.login form input {
+  all: unset;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: #333;
 }

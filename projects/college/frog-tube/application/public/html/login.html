@@ -3,60 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/style.css">
     <meta name="description" content="Login page for users to log in">
     <title>Login</title>
 </head>
 <body>
-
-    <!-- Banner -->
-    <header>
-        <h1>Login Page 👨‍💻</h1>
-    </header>
-
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="index.html">Home</a>
+    <a href="index.html">Home</a>
         | <a href="login.html">Sign In</a>
         | <a href="postvideo.html">Upload</a>
         | <a href="registration.html">Sign Up</a>
         | <a href="viewpost.html">Watch</a>
+    <nav class="nav">
+        <div>
+            <img src="/public/hamburger.svg"></img>
+            <a href="index.html">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
+        </div>
+        <div>
+            <form>
+                <input type="search"
+                    placeholder="Search..."
+                    aria-label="Search through site content">
+                <button>
+                    <svg viewBox="0 0 1024 1024"><path class="path1" d="M848.471 928l-263.059-263.059c-48.941 36.706-110.118 55.059-177.412 55.059-171.294 0-312-140.706-312-312s140.706-312 312-312c171.294 0 312 140.706 312 312 0 67.294-24.471 128.471-55.059 177.412l263.059 263.059-79.529 79.529zM189.623 408.078c0 121.364 97.091 218.455 218.455 218.455s218.455-97.091 218.455-218.455c0-121.364-103.159-218.455-218.455-218.455-121.364 0-218.455 97.091-218.455 218.455z"></path></svg>
+                </button>
+            </form>
+            <p>🎙️</p>
+        </div>
+        <div>
+            <a href="postvideo.html">🎥</a>
+            <a>🔔</a>
+            <a href="login.html">🧑</a>
+        </div>
     </nav>
 
-    <br><br>
-
     <!-- Section Form -->
-    <section>
+    <main class="login">
+        <header>
+            <h1>Login Page 👨‍💻</h1>
+        </header>
+        <br><br>
         <form>
-            <label for="username">Username:</label><br>
-            <input type="text" id="username" name="username" required><br>
-            <label for="password">Password:</label><br>
-            <input type="password" id="password" name="password" required><br>
-            <input type="submit" value="Submit">
+            <div>
+                <label for="username">Username:</label><br>
+                <input type="text" id="username" name="username" required><br>
+            </div>
+            <div>
+                <label for="password">Password:</label><br>
+                <input type="password" id="password" name="password" required><br>
+            </div>
+            <div>
+                <input type="submit" value="Submit">
+            </div>
         </form>
-    </section>
-
-    <br><br>
-
-    <!-- Flex -->
-    <section>
-        <form>
-            <input type="checkbox" name="check1" checked>
-            <label for="check1"> Must have document title</label><br>
-            <input type="checkbox" name="check2" checked>
-            <label for="check2"> Must have a section heading introducing the form</label><br>
-            <input type="checkbox" name="check3" checked>
-            <label for="check3"> Must have a nav bar.</label><br>
-            <input type="checkbox" name="check4" checked>
-            <label for="check4"> Input fields are REQUIRED to be in form tags</label><br>
-            <input type="checkbox" name="check5" checked>
-            <label for="check5"> Must ask user to input a username</label><br>
-            <input type="checkbox" name="check6" checked>
-            <label for="check6"> Must ask user to input a password.</label><br>
-            <input type="checkbox" name="check7" checked>
-            <label for="check7"> Password input must be correct input type (i.e. when I type I should not see the password)</label><br>
-            <input type="checkbox" name="check8" checked>
-            <label for="check8"> Must have the user click a submit button to submit login form</label><br>
-        </form>
-    </section>
+    </main>
 </body>
 </html>
