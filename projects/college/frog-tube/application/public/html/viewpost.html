@@ -3,53 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/style.css">
     <meta name="description" content="Viewpost for users to watch videos">
     <title>View Post</title>
 </head>
 <body>
-
-    <!-- Navigation Bar -->
-    <nav>
-        <a href="index.html">Home</a>
+    <a href="index.html">Home</a>
         | <a href="login.html">Sign In</a>
         | <a href="postvideo.html">Upload</a>
         | <a href="registration.html">Sign Up</a>
         | <a href="viewpost.html">Watch</a>
+    <nav class="nav">
+        <div>
+            <img src="/public/hamburger.svg"></img>
+            <a href="index.html">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
+        </div>
+        <div>
+            <form>
+                <input type="search"
+                    placeholder="Search..."
+                    aria-label="Search through site content">
+                <button>
+                    <svg viewBox="0 0 1024 1024"><path class="path1" d="M848.471 928l-263.059-263.059c-48.941 36.706-110.118 55.059-177.412 55.059-171.294 0-312-140.706-312-312s140.706-312 312-312c171.294 0 312 140.706 312 312 0 67.294-24.471 128.471-55.059 177.412l263.059 263.059-79.529 79.529zM189.623 408.078c0 121.364 97.091 218.455 218.455 218.455s218.455-97.091 218.455-218.455c0-121.364-103.159-218.455-218.455-218.455-121.364 0-218.455 97.091-218.455 218.455z"></path></svg>
+                </button>
+            </form>
+            <p>🎙️</p>
+        </div>
+        <div>
+            <a href="postvideo.html">🎥</a>
+            <a>🔔</a>
+            <a href="login.html">🧑</a>
+        </div>
     </nav>
 
-    <section>
+    <main class="viewpost">
+        <div class="lhs">
+            <video controls>
+                <source src="/public/frog_video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
 
-        <h2>Post Title</h2>
-        <p>Post Author | Post Creation Time</p>
+            <h3 class="video-title">Worlds Cutest Frog - Desert Rain Frog</h2>
 
-        <video width="320" height="240" controls>
-            <source src="/public/frog_video.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        
-        <ul>
-            <li>Comment 1</li>
-            <li>Comment 2</li>
-            <li>Comment 3</li>
-        </ul>
-    </section>
-    
-    <!-- Flex -->
-    <section>
-        <form>
-            <input type="checkbox" name="check1" checked>
-            <label for="check1"> Must have a nav bar</label><br>
-            <input type="checkbox" name="check2" checked>
-            <label for="check2"> Must have a tag for the post's post title.</label><br>
-            <input type="checkbox" name="check3" checked>
-            <label for="check3"> Must have a tag for the post's post author</label><br>
-            <input type="checkbox" name="check4" checked>
-            <label for="check4"> Must have a tag for the post's post creation time.</label><br>
-            <input type="checkbox" name="check5" checked>
-            <label for="check5"> Must have a tag for the post's video</label><br>
-            <input type="checkbox" name="check6" checked>
-            <label for="check6"> Must have a tag for the post's comment section for the video</label><br>
-        </form>
-    </section>
+            <div class="video-bar">
+                <div class="video-bar--lhs">
+                    <img class="channel-icon" src="/public/thumbnails/Glass_Frog.jpg">
+                    <div class="channel-info">
+                        <p class="channel-name">Dean Boshoff</p>
+                        <p class="channel-subscribers">19K subscribers</p>
+                    </div>
+                    <button class="subscribe-button">Subscribe</button>
+                </div>
+                <div class="video-bar--rhs">
+                    <div class="like-dislike-container">
+                        <button>👍 265K</button>
+                        <p> | </p>
+                        <button>👎</button>
+                    </div>
+                    <button>🔗 Share</button>
+                    <button>📥 Download</button>
+                </div>
+            </div>
+
+            <div class="video-description">
+                <p><strong>3.6M views 11 months ago</strong></p>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Urna nec tincidunt praesent semper feugiat. Nibh sit amet commodo nulla facilisi. Auctor neque vitae tempus quam pellentesque nec nam aliquam. Aliquam ultrices sagittis orci a. Diam sit amet nisl suscipit adipiscing. Malesuada fames ac turpis egestas integer. Arcu cursus vitae congue mauris rhoncus aenean vel elit scelerisque. Sit amet facilisis magna etiam tempor orci eu lobortis elementum. Sit amet luctus venenatis lectus. Eu feugiat pretium nibh ipsum consequat nisl vel pretium lectus. Varius sit amet mattis vulputate enim nulla aliquet. Dignissim suspendisse in est ante. Ac auctor augue mauris augue neque.
+                    Vestibulum lectus mauris ultrices eros in cursus. Ipsum dolor sit amet consectetur adipiscing. Viverra mauris in aliquam sem fringilla ut morbi. Mattis pellentesque id nibh tortor id aliquet lectus. Risus commodo viverra maecenas accumsan lacus vel facilisis. Posuere lorem ipsum dolor sit. Elementum nisi quis eleifend quam adipiscing vitae proin sagittis. Turpis in eu mi bibendum neque egestas congue quisque. Sollicitudin tempor id eu nisl nunc. Risus viverra adipiscing at in tellus integer feugiat scelerisque varius. Iaculis urna id volutpat lacus laoreet non curabitur. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Enim blandit volutpat maecenas volutpat blandit aliquam etiam erat velit. Nulla facilisi cras fermentum odio eu feugiat pretium nibh ipsum. Quis risus sed vulputate odio. Risus commodo viverra maecenas accumsan lacus vel. Nec ultrices dui sapien eget mi proin sed libero.</p>
+            </div>
+
+            <div class="comments"></div>
+        </div>
+        <div class="rhs">
+
+        </div>
+    </main>
 </body>
 </html>
