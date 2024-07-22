@@ -1,9 +1,11 @@
 var express = require('express');
 var router = express.Router();
 
-/* GET home page. */
 router.get('/', function(req, res, next) {
-  res.sendFile('login.html', { root: 'public/html' });
+  res.render('login', { 
+    title: 'Login', 
+    description: 'Login page for users to log in'
+    });
 });
 
 module.exports = router;

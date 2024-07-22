@@ -338,15 +338,16 @@ a {
   align-items: center;
 }
 
-.viewpost .lhs .video-bar .like-dislike-container {
-  display: flex;
+.like-dislike-container {
+  display: inline-flex;
   flex-direction: row;
   background: #333;
   align-items: center;
-  border-radius: 100px;
+  border-radius: 100px; 
+  width: fit-content;
 }
 
-.viewpost .lhs .video-bar .like-dislike-container button {
+.like-dislike-container button {
   all: unset;
   cursor: pointer;
   padding: 5px 10px;

@@ -1,2 +1,9 @@
-<h1>{{title}}</h1>
-<p>Hello {{ name }},Welcome to {{title}}</p>
+<body>
+    <div class="content">
+        {{> index/sidebar}}
+        <main>
+            {{> index/tags}}
+            {{> index/videos}}
+        </main>
+    </div>
+</body>

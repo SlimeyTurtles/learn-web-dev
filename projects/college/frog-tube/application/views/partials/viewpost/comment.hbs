@@ -1,0 +1,21 @@
+<head>
+    <link rel="stylesheet" href="/public/css/comments.css">
+</head>
+
+<div classname="comment">
+    <div class="row">
+        <img class="" width="50px" height="50px" src={{channel.avatar}}>
+        <div class="column">
+            <p><strong>{{channel.name}}</strong> {{date}}</p>
+            <p>{{comment}}</p>
+            {{> viewpost/like-dislike }}
+            {{#each comment.replies}}
+                {{> viewpost/comment 
+                    comment=this.comment 
+                    date=this.date
+                    channel=this.channel
+                }}
+            {{/each}}
+        </div>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+<head>
+    <link rel="stylesheet" href="/public/css/comments.css">
+</head>
+
+<div class="comments">
+    <h3>{{video.comments_section.count}} Comments</h3>
+    <div class="comments-list">
+        {{#each video.comments_section.comments}}
+            {{> viewpost/comment 
+                comment=this.comment 
+                date=this.date
+                channel=this.channel
+            }}
+        {{/each}}
+    </div>
+</div>
