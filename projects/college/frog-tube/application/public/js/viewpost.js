@@ -3,13 +3,17 @@ function addCommentToScreen(data, container) {
   let commentFragment = document.createElement('template');
 
   commentFragment.innerHTML = 
-    `<div class="comment">
-      <strong class="comment-author">${data.username}</strong>
-      <span class="comment-date">${(new Date()).toLocaleString(
-        'en-US', { dateStyle: 'long', timeStyle: 'medium' }
-      )}</span>
-      <p class="comment-text">${data.text}</p>
-    </div>`;
+    `<div classname="comment">
+          <div class="row">
+              <img class="" width="50px" height="50px" src="/public/icons/frog1.jpg">
+              <div class="column">
+                  <p><strong>${data.username}</strong> ${(new Date()).toLocaleString(
+                    'en-US', { dateStyle: 'long', timeStyle: 'medium' }
+                  )}</p>
+                  <p>${data.text}</p>
+              </div>
+          </div>
+      </div>`;
 
   container.appendChild(commentFragment.content.firstChild);
 }

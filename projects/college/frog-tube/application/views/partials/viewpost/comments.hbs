@@ -8,7 +8,7 @@
         <textarea id="comment-text" placeholder="Add a public comment"></textarea>
         <button type='button' >Comment</button>
     </form>
-    <div class="comments-list">
+    <div id="comments-list" class="comments-list">
         {{#each video.comments_section.comments}}
             {{> viewpost/comment 
                 comment=this.comment 

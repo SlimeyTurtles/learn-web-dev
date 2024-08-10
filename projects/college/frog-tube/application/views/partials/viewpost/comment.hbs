@@ -4,18 +4,10 @@
 
 <div classname="comment">
     <div class="row">
-        <img class="" width="50px" height="50px" src={{channel.avatar}}>
+        <img class="" width="50px" height="50px" src="/public/icons/frog1.jpg">
         <div class="column">
             <p><strong>{{channel.name}}</strong> {{date}}</p>
             <p>{{comment}}</p>
-            {{> viewpost/like-dislike }}
-            {{#each comment.replies}}
-                {{> viewpost/comment 
-                    comment=this.comment 
-                    date=this.date
-                    channel=this.channel
-                }}
-            {{/each}}
         </div>
     </div>
 </div>
