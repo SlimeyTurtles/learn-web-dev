@@ -4,6 +4,7 @@ const multer = require('multer');
 const { isLoggedIn } = require('../middleware/auth');
 const db = require('../conf/database');
 const { getPostsById, makeThumbnail } = require('../middleware/posts');
+const { search } = require('./posts');
 
 const storage = multer.diskStorage({
     destination: function(req, file, cb) {
@@ -60,6 +61,29 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), makeThumbnail
 router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
     res.render('viewpost', {title: 'View Post', js:['viewpost.js']});
 });
+
+router.get("/search", async function(req, res, next) {
+    try {
+        const searchTerm = req.query.search;
+        const [posts, _] = await db.query(`SELECT id, p.title, p.description, p.thumbnail,
+        CONCAT_WS(" ", p.title, p.description) AS haystack
+        FROM posts p
+        HAVING haystack LIKE ?;`, [`%${searchTerm}%`]);
+        
+        if (posts.length > 0) {
+            res.locals.posts = posts;
+            res.render('index', {title: 'Search Results', js: ['index.js'], searchTerm });
+        } else {
+            req.flash('error', 'No results found');
+            return req.session.save((err) => {
+                if (err) return next(err);
+                res.redirect('/');
+            });
+        }
+    } catch (error) {
+        next(error);
+    }
+})
 
 module.exports = router;
 

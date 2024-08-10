@@ -15,12 +15,12 @@ function displayWarningMessage(warning) {
 
 async function getConnection() {
   return await mysql.createConnection({
-    host: process.env.DB_HOST,
+    host: process.env.DB_HOST || "localhost",
     //TODO make sure to change to the user you want to use
-    user: process.env.DB_USER, //Your DB username
+    user: process.env.DB_USER || "avinh", //Your DB username
     //TODO make sure to change to the correct password for your user.
-    password: process.env.DB_PASSWORD, //Your DB password
-    port: process.env.DB_PORT,
+    password: process.env.DB_PASSWORD || "password", //Your DB password
+    port: process.env.DB_PORT || 3306,
   });
 }
 
