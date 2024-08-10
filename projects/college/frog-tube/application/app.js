@@ -39,11 +39,11 @@ app.use(favicon(__dirname + '/public/favicon.ico'));
 app.use("/public", express.static(path.join(__dirname, "public")));
 
 app.use("/", indexRouter); // route middleware from ./routes/index.js
-app.use("/index.html", indexRouter); // route middleware from ./routes/index.js
-app.use("/login.html", loginRouter); // route middleware from ./routes/login.js
-app.use("/registration.html", registrationRouter); // route middleware from ./routes/registration.js
-app.use("/postvideo.html", postvideoRouter); // route middleware from ./routes/postvideo.js
-app.use("/viewpost.html", viewpostRouter); // route middleware from ./routes/viewpost.js
+app.use("/index", indexRouter); // route middleware from ./routes/index.js
+app.use("/login", loginRouter); // route middleware from ./routes/login.js
+app.use("/register", registrationRouter); // route middleware from ./routes/registration.js
+app.use("/postvideo", postvideoRouter); // route middleware from ./routes/postvideo.js
+app.use("/viewpost", viewpostRouter); // route middleware from ./routes/viewpost.js
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
 
 
