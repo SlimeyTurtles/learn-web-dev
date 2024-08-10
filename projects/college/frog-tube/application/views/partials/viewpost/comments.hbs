@@ -12,7 +12,7 @@
         {{#each currentPost.comments}}
             {{> viewpost/comment 
                 comment=this.text 
-                date=this.date
+                date=this.created_at
                 channel=this.username
             }}
         {{/each}}
