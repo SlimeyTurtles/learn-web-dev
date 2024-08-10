@@ -3,6 +3,7 @@ var router = express.Router();
 const db = require('../conf/database');
 const bcrypt = require('bcrypt');
 const { errorPrint, successPrint } = require('../helpers/debug/debugprinters');
+const { isLoggedIn, isMyProfile } = require('../middleware/auth');
 
 /*
  * register user
@@ -123,15 +124,19 @@ router.post('/login', async function(req, res, next) {
 /*
  * logout user
  */
-router.get('/logout', function(req, res, next) {
-
+router.post('/logout', function(req, res, next) {
+  return req.session.destroy((err) => {
+    if (err) next(err);
+    res.redirect('/');
+  });
 });
 
 /*
  * register user
  */
-router.get('./:id(\\d+)', function(req, res, next) {
-  
+router.get('./:id(\\d+)', isLoggedIn, isMyProfile, function(req, res, next) {
+  var userID = req.params.id;
+  res.render('profile');
 });
 
 module.exports = router;
