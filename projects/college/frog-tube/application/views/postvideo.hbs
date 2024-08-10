@@ -3,7 +3,7 @@
     <header>
         <h1>Upload Page 📤</h1>
     </header>
-    <form>
+    <form action="/posts/create" method="POST" enctype="multipart/form-data">
         <div>
             <label for="title">Title:</label><br>
             <input type="text" id="title" name="title" required><br>
@@ -14,7 +14,7 @@
         </div>
         <div>
             <label for="video">Video:</label><br>
-            <input type="file" id="video" name="video" required><br><br>
+            <input type="file" id="video" name="videoUpload" required><br><br>
         </div>
         <div>
             <label for="accept_policy">Acceptable Use Policy:</label>

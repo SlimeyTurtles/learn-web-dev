@@ -15,6 +15,8 @@ const postvideoRouter = require("./routes/postvideo");
 const registrationRouter = require("./routes/registration");
 const viewpostRouter = require("./routes/viewpost");
 const usersRouter = require("./routes/users");
+const postsRouter = require("./routes/posts");
+const commentsRouter = require("./routes/comments");
 
 const app = express();
 
@@ -76,7 +78,8 @@ app.use("/register", registrationRouter); // route middleware from ./routes/regi
 app.use("/postvideo", postvideoRouter); // route middleware from ./routes/postvideo.js
 app.use("/viewpost", viewpostRouter); // route middleware from ./routes/viewpost.js
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
-
+app.use("/posts", postsRouter); // route middleware from ./routes/posts.js
+// app.use("/comments", commentsRouter); // route middleware from ./routes/comments.js
 
 /**
  * Catch all route, if we get to here then the 
