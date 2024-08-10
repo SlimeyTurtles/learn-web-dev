@@ -1,0 +1,52 @@
+
+function addCommentToScreen(data, container) {
+  let commentFragment = document.createElement('template');
+
+  commentFragment.innerHTML = 
+    `<div class="comment">
+      <strong class="comment-author">${data.username}</strong>
+      <span class="comment-date">${(new Date()).toLocaleString(
+        'en-US', { dateStyle: 'long', timeStyle: 'medium' }
+      )}</span>
+      <p class="comment-text">${data.text}</p>
+    </div>`;
+
+  container.appendChild(commentFragment.content.firstChild);
+}
+
+
+const likeButton = document.getElementById('like-button');
+const commentButton = document.getElementById('comment-button');
+
+if (likeButton) {
+  likeButton.addEventListener('click', async function() {
+
+  });
+}
+
+if (commentButton) {
+    commentButton.addEventListener('click', async function() {
+      const text = document.getElementById('comment-text').value;
+      if (!text) return;
+      try {
+        const postId = commentButton.dataset.postid;
+        console.log(text);
+        var resp = await fetch('/comments/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ postId, text })
+        });
+
+        var data = await resp.json();
+
+        if (data.status == "success") {
+          addCommentToScreen(data, document.getElementById('comments-list'));
+        }
+        console.log(data);
+      } catch (error) {
+        console.log(error);
+      }
+    });
+}

@@ -71,7 +71,7 @@ app.use("/", indexRouter); // route middleware from ./routes/index.js
 app.use("/index", indexRouter); // route middleware from ./routes/index.js
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
 app.use("/posts", postsRouter); // route middleware from ./routes/posts.js
-// app.use("/comments", commentsRouter); // route middleware from ./routes/comments.js
+app.use("/comments", commentsRouter); // route middleware from ./routes/comments.js
 
 /**
  * Catch all route, if we get to here then the 

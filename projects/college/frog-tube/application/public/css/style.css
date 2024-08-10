@@ -96,15 +96,15 @@ a {
 .content {
   padding: 10px;
   gap: 10px;
-  display: flex;
+  /* display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: space-between; */
 }
 
 .sidebar {
   float: left;
-  width: 400px;
-
+  width: 250px;
+  max-width: 250px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -198,7 +198,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   justify-self: flex-end;
-  justify-content: left;
+  justify-content: space-between;
   width:fit-content;
   gap: 20px;
   flex-grow: 0;
@@ -206,7 +206,7 @@ a {
 
 .video-container .video {
   padding: 0;
-  width: 400px;
+  width: 375px;
 
   display: flex;
   flex-direction: column;
@@ -216,8 +216,8 @@ a {
 }
 
 .video-container .video .thumbnail {
-  width: 400px;
-  height: 225px;
+  width: 375px;
+  height: 200px;
   content: fill;
   border-radius: 5px;
   background: #333;
