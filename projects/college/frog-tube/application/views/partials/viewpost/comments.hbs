@@ -9,11 +9,11 @@
         <button type='button' >Comment</button>
     </form>
     <div id="comments-list" class="comments-list">
-        {{#each video.comments_section.comments}}
+        {{#each currentPost.comments}}
             {{> viewpost/comment 
-                comment=this.comment 
+                comment=this.text 
                 date=this.date
-                channel=this.channel
+                channel=this.username
             }}
         {{/each}}
     </div>

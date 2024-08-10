@@ -3,7 +3,7 @@ const router = express.Router();
 const multer = require('multer');
 const { isLoggedIn } = require('../middleware/auth');
 const db = require('../conf/database');
-const { getPostsById, makeThumbnail } = require('../middleware/posts');
+const { getPostsById, getCommentsForPostById, makeThumbnail } = require('../middleware/posts');
 const { search } = require('./posts');
 
 const storage = multer.diskStorage({
@@ -58,7 +58,7 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), makeThumbnail
       });
 });
 
-router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
+router.get('/:id(\\d+)', getPostsById, getCommentsForPostById, function (req, res, next) {
     res.render('viewpost', {title: 'View Post', js:['viewpost.js']});
 });
 

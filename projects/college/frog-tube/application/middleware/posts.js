@@ -3,6 +3,31 @@ const { exec } = require('child_process');
 const pathToFFMPEG = require('ffmpeg-static');
 
 module.exports = {
+    getCommentsForPostById: async function (req, res, next) {
+        let postId = req.params.id;
+        let query = `SELECT c.id, c.text, c.created_at, u.username
+                    FROM comments c
+                    JOIN users u
+                    ON u.id = c.fk_user_id
+                    WHERE c.fk_post_id = ?
+                    ORDER BY c.created_at DESC`;
+
+        try {
+            const [comments, _] = await db.execute(query, [postId]);
+            if (!comments) {
+                req.flash('error', 'Failed to retrieve comments');
+                return req.session.save((err) => {
+                    if (err) return next(err);
+                    res.redirect('/');
+                });
+            } else {
+                res.locals.currentPost.comments = comments;
+                next();
+            }
+        } catch (err) {
+            next(err);
+        }
+    },
     makeThumbnail: async function (req, res, next) {
         if (!req.file) {
             next(new Error("File upload failed"));
