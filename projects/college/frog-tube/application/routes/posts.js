@@ -18,10 +18,10 @@ const storage = multer.diskStorage({
 
 const uploader = multer({ storage: storage });
 
-router.post('/create', isLoggedIn, uploader.single('videoUpload'), async function(req, res, next) {
+router.post('/create', isLoggedIn, uploader.single('videoUpload'), makeThumbnail, async function(req, res, next) {
     const userID = req.session.user.userID;
     const { title, description } = req.body;
-    const { path } = req.file;
+    const { path, thumbnail } = req.file;
 
     if (!title || !description || !path) {
         req.flash('error', 'All fields are required');
@@ -32,7 +32,7 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), async functio
     }
 
     try {
-        const [ resultObj, _ ] = await db.query(`INSERT INTO posts (title, description, video, thumbnail, fk_user_id) VALUES (?, ?, ?, ?, ?)`, [title, description, path, "", userID]);
+        const [ resultObj, _ ] = await db.query(`INSERT INTO posts (title, description, video, thumbnail, fk_user_id) VALUES (?, ?, ?, ?, ?)`, [title, description, path, thumbnail, userID]);
 
         if (resultObj.affectedRows === 1) {
             req.flash('success', 'Post created successfully');

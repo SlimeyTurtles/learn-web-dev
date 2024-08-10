@@ -1,4 +1,6 @@
 const db = require('../conf/database');
+const { exec } = require('child_process');
+const pathToFFMPEG = require('ffmpeg-static');
 
 module.exports = {
     makeThumbnail: async function (req, res, next) {
