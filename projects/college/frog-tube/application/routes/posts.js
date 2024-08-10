@@ -54,8 +54,8 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), async functio
     res.end();
 });
 
-router.get('/:id(\\d+)', function (req, res, next) {
-    
+router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
+    res.render('viewpost', {title: 'View Post', js:['viewpost.js']});
 });
 
 module.exports = router;
