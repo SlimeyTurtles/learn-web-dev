@@ -64,9 +64,10 @@ router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
 
 router.get("/search", async function(req, res, next) {
     try {
-        const searchTerm = req.query.search;
-        const [posts, _] = await db.query(`SELECT id, p.title, p.description, p.thumbnail,
-        CONCAT_WS(" ", p.title, p.description) AS haystack
+        const searchTerm = req.query.searchTerm;
+        console.log(searchTerm);
+        // const searchTerm = "a";
+        const [posts, _] = await db.query(`SELECT id, p.title, p.description, p.thumbnail, CONCAT_WS(" ", p.title, p.description) AS haystack
         FROM posts p
         HAVING haystack LIKE ?;`, [`%${searchTerm}%`]);
         
