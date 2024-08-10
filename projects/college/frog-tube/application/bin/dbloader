@@ -1,4 +1,5 @@
 "use strict";
+require('dotenv').config();
 const mysql = require("mysql2/promise");
 
 function displayWarningMessage(warning) {
@@ -14,18 +15,19 @@ function displayWarningMessage(warning) {
 
 async function getConnection() {
   return await mysql.createConnection({
-    host: "localhost",
+    host: process.env.DB_HOST,
     //TODO make sure to change to the user you want to use
-    user: "avinh", //Your DB username
+    user: process.env.DB_USER, //Your DB username
     //TODO make sure to change to the correct password for your user.
-    password: "password", //Your DB password
+    password: process.env.DB_PASSWORD, //Your DB password
+    port: process.env.DB_PORT,
   });
 }
 
 async function makeDatabase(connection) {
   //TODO make sure to change yourdbnamehere
   const [result, _] = await connection.query(
-    "CREATE DATABASE IF NOT EXISTS videoapp;"
+    `CREATE DATABASE IF NOT EXISTS ${process.env.DB_NAME};`
   );
   if (result && result.warningStatus > 0) {
     const [warningResult, _] = await connection.query("SHOW WARNINGS");
@@ -39,7 +41,7 @@ async function makeUsersTable(connection) {
   const [result, _] = await connection.query(
     // Users Table SQL Goes here
     `
-    CREATE TABLE IF NOT EXISTS videoapp.users (
+    CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.users (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
       username VARCHAR(64) NOT NULL,
       email VARCHAR(128) NOT NULL,
@@ -66,7 +68,7 @@ async function makePostsTable(connection) {
   const [result, _] = await connection.query(
     // Posts Table SQL Goes here
     `
-    CREATE TABLE IF NOT EXISTS videoapp.posts (
+    CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.posts (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
       title TEXT NOT NULL,
       description TEXT NOT NULL,
@@ -79,7 +81,7 @@ async function makePostsTable(connection) {
       INDEX fk_to_users_table_idx (fk_user_id ASC) VISIBLE,
       CONSTRAINT fk_to_users_table
         FOREIGN KEY (fk_user_id)
-        REFERENCES videoapp.users (id)
+        REFERENCES ${process.env.DB_NAME}.users (id)
         ON DELETE NO ACTION
         ON UPDATE NO ACTION)
     ENGINE = InnoDB;
@@ -97,7 +99,7 @@ async function makeCommentsTable(connection) {
   const [result, _] = await connection.query(
     // Comments Table SQL Goes here
     ` 
-    CREATE TABLE IF NOT EXISTS videoapp.comments (
+    CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.comments (
       id INT UNSIGNED NOT NULL,
       text TEXT NOT NULL,
       fk_post_id INT UNSIGNED NOT NULL,
@@ -108,12 +110,12 @@ async function makeCommentsTable(connection) {
       INDEX comment_post_owner_idx (fk_post_id ASC) VISIBLE,
       CONSTRAINT comment_author
         FOREIGN KEY (fk_user_id)
-        REFERENCES videoapp.users (id)
+        REFERENCES ${process.env.DB_NAME}.users (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
       CONSTRAINT comment_post_owner
         FOREIGN KEY (fk_post_id)
-        REFERENCES videoapp.posts (id)
+        REFERENCES ${process.env.DB_NAME}.posts (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE)
     ENGINE = InnoDB;
@@ -131,7 +133,7 @@ async function makeLikesTable(connection) {
   const [result, _] = await connection.query(
     // Likes Table SQL Goes here
     ` 
-    CREATE TABLE IF NOT EXISTS videoapp.likes (
+    CREATE TABLE IF NOT EXISTS ${process.env.DB_NAME}.likes (
       id INT UNSIGNED NOT NULL AUTO_INCREMENT,
       fk_post_id INT UNSIGNED NOT NULL,
       fk_user_id INT UNSIGNED NOT NULL,
@@ -141,12 +143,12 @@ async function makeLikesTable(connection) {
       INDEX liked_post_idx (fk_post_id ASC) VISIBLE,
       CONSTRAINT like_author
         FOREIGN KEY (fk_user_id)
-        REFERENCES videoapp.users (id)
+        REFERENCES ${process.env.DB_NAME}.users (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
       CONSTRAINT liked_post
         FOREIGN KEY (fk_post_id)
-        REFERENCES videoapp.posts (id)
+        REFERENCES ${process.env.DB_NAME}.posts (id)
         ON DELETE CASCADE
         ON UPDATE CASCADE)
     ENGINE = InnoDB;
@@ -166,7 +168,7 @@ async function makeLikesTable(connection) {
     connection = await getConnection();
     await makeDatabase(connection); // make DB
     //TODO make sure to change yourdbnamehere
-    await connection.query("USE videoapp"); // set new DB to the current DB
+    await connection.query(`USE ${process.env.DB_NAME}`); // set new DB to the current DB
     await makeUsersTable(connection); // try to make user table
     await makePostsTable(connection); // try to make posts table
     await makeCommentsTable(connection); // try to make comments table

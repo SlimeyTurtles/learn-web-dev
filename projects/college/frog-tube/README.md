@@ -18,7 +18,16 @@ Please follow the instructions below and fill in the information requested when 
 # Build/Run Instructions
 
 ## Build Instructions
-1. npm i
+1. npm install
+2. npm run builddb
+3. Add the following environment variables to .env IN the application folder
+
+- DB_HOST
+- DB_USER
+- DB_PASSWORD
+- DB_NAME
+- DB_PORT
+- APP_PORT
 
 ## Run Instructions
 1. npm run start
