@@ -33,9 +33,8 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), async functio
 
     try {
         const [ resultObj, _ ] = await db.query(`INSERT INTO posts (title, description, video, thumbnail, fk_user_id) VALUES (?, ?, ?, ?, ?)`, [title, description, path, "", userID]);
-        
+
         if (resultObj.affectedRows === 1) {
-            console.log(resultObj);
             req.flash('success', 'Post created successfully');
             return req.session.save((err) => {
                 if (err) return next(err);
