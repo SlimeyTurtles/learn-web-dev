@@ -1,0 +1,46 @@
+const db = require('../conf/database');
+
+module.exports = {
+    makeThumbnail: async function (req, res, next) {
+        if (!req.file) {
+            next(new Error('File upload failed'));
+        } else {
+            try {
+                var destinationOfThumbnail = `public/images/thumbnails/${req.file.filename.split(".")[0]}.png`;
+                var thumbnailCommand = `"${pathToFFMPEG}" -ss 00:00:01 -i ${req.file.path} -y -s 200x200 -vframes 1 -f images 2 ${destinationOfThumbnail}`;
+                var { stdout, stderr } = await exec(thumbnailCommand);
+                console.log(stdout);
+                console.log(stderr);
+                req.file.thumbnail = destinationOfThumbnail;
+                next();
+            } catch (err) {
+                next(err);
+            }
+        }
+    },
+    getPostsById: async function(req, res, next) {
+        let { postId } = req.params.id;
+        let query = `SELECT p.id, p.title, p.description, p.created_at, p.video, u.username
+                    FROM posts p
+                    JOIN users u
+                    ON p.fk_user_id = u.id
+                    WHERE p.id = 3`;
+
+        try {
+            const [rows, _] = await db.execute(query, [postId]);
+            const currentPost = rows[0];
+            if (!currentPost) {
+                req.flash('error', 'Post does not exist');
+                return req.session.save((err) => {
+                    if (err) return next(err);
+                    res.redirect('/');
+                });
+            } else {
+                res.locals.currentPost = currentPost;
+                next();
+            }
+        } catch (err) {
+            next(err);
+        }
+    }
+}

@@ -11,7 +11,6 @@ const flash = require('express-flash');
 
 const indexRouter = require("./routes/index");
 const loginRouter = require("./routes/login");
-const postvideoRouter = require("./routes/postvideo");
 const registrationRouter = require("./routes/registration");
 const viewpostRouter = require("./routes/viewpost");
 const usersRouter = require("./routes/users");
@@ -75,7 +74,6 @@ app.use("/", indexRouter); // route middleware from ./routes/index.js
 app.use("/index", indexRouter); // route middleware from ./routes/index.js
 app.use("/login", loginRouter); // route middleware from ./routes/login.js
 app.use("/register", registrationRouter); // route middleware from ./routes/registration.js
-app.use("/postvideo", postvideoRouter); // route middleware from ./routes/postvideo.js
 app.use("/viewpost", viewpostRouter); // route middleware from ./routes/viewpost.js
 app.use("/users", usersRouter); // route middleware from ./routes/users.js
 app.use("/posts", postsRouter); // route middleware from ./routes/posts.js
