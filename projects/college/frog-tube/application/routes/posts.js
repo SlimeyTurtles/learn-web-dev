@@ -19,7 +19,7 @@ const storage = multer.diskStorage({
 const uploader = multer({ storage: storage });
 
 router.post('/create', isLoggedIn, uploader.single('videoUpload'), async function(req, res, next) {
-    const userID = req.body.userID;
+    const userID = req.session.user.userID;
     const { title, description } = req.body;
     const { path } = req.file;
 
@@ -49,7 +49,12 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), async functio
         }
     } catch (err) {
         next(err);
-    }
+    }router.get('/', function(req, res, next) {
+        res.render('registration', { 
+          title: 'Registration', 
+          description: 'Registration page for users to sign up'
+          });
+      });
 });
 
 router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
