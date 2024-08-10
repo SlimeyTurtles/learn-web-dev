@@ -134,7 +134,7 @@ router.post('/logout', function(req, res, next) {
 /*
  * register user
  */
-router.get('./:id(\\d+)', isLoggedIn, isMyProfile, function(req, res, next) {
+router.get('/:id(\\d+)', isLoggedIn, isMyProfile, function(req, res, next) {
   var userID = req.params.id;
   res.render('profile');
 });

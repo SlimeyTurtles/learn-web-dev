@@ -1,7 +1,8 @@
 <div class="dropdown">
     <button class="dropdown-button">{{user.username}}</button>
     <div class="dropdown-content">
-        <a href="/users/profile/{{user.userID}}">Profile</a>
+        <a href="/users/{{user.userID}}">Profile</a>
+        <a href="/post">Upload</a>
         <a><form action="/users/logout" method="post">
             <button type="submit">Logout</button>
         </form></a>
