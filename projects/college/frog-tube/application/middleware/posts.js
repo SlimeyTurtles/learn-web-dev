@@ -42,5 +42,19 @@ module.exports = {
         } catch (err) {
             next(err);
         }
+    },
+    getRecentPosts: async function (req, res, next) {
+        try {
+            const [posts, _] = await db.query(`SELECT p.id, p.title, p.description, p.created_at, p.thumbnail, u.username
+                                              FROM posts p
+                                              JOIN users u
+                                              ON u.id = p.fk_user_id
+                                              ORDER BY p.created_at DESC
+                                              LIMIT 16`);
+            res.locals.posts = posts;
+            next();
+        } catch (error) {
+            next(error);
+        }
     }
 }
