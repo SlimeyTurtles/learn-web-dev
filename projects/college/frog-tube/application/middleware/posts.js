@@ -19,7 +19,7 @@ module.exports = {
         }
     },
     getPostsById: async function(req, res, next) {
-        let { postId } = req.params.id;
+        let postId = req.params.id;
         let query = `SELECT p.id, p.title, p.description, p.created_at, p.video, u.username
                     FROM posts p
                     JOIN users u
