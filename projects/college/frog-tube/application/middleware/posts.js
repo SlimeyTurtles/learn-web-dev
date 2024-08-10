@@ -23,8 +23,8 @@ module.exports = {
         let query = `SELECT p.id, p.title, p.description, p.created_at, p.video, u.username
                     FROM posts p
                     JOIN users u
-                    ON p.fk_user_id = u.id
-                    WHERE p.id = 3`;
+                    ON u.id = p.fk_user_id
+                    WHERE p.id = ?`;
 
         try {
             const [rows, _] = await db.execute(query, [postId]);
