@@ -50,8 +50,6 @@ router.post('/create', isLoggedIn, uploader.single('videoUpload'), async functio
     } catch (err) {
         next(err);
     }
-
-    res.end();
 });
 
 router.get('/:id(\\d+)', getPostsById, function (req, res, next) {
