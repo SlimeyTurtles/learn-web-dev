@@ -1,0 +1,16 @@
+<div id="flash-message">
+    {{#if success}}
+        <div class="alert alert-success">{{success}}</div>
+    {{/if}}
+    {{#if error}}
+        <div class="alert alert-danger">{{error}}</div>
+    {{/if}}
+    {{#if info}}
+        <div class="alert alert-info">{{info}}</div>
+    {{/if}}
+    {{#if warning}}
+        <div class="alert alert-warning">{{warning}}</div>
+    {{/if}}
+</div>
+
+<script src="/public/js/frontend.js"></script>

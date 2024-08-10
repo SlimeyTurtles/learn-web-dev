@@ -1,10 +1,10 @@
 <nav class="nav">
-    <div>
+    <div class="nav-div">
         <img src="/public/hamburger.svg" alt="Menu Icon">
-        <a href="index">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
+        <a href="/">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
     </div>
-    <div>
-        <form>
+    <div class="nav-div">
+        <form class="search">
             <input type="search" placeholder="Search..." aria-label="Search through site content">
             <button>
                 <svg viewBox="0 0 1024 1024">
@@ -14,9 +14,14 @@
         </form>
         <p>🎙️</p>
     </div>
-    <div>
-        <a href="postvideo">🎥</a>
+    <div class="nav-div">
+        {{!-- <a href="postvideo">🎥</a>
         <a>🔔</a>
-        <a href="login">🧑</a>
+        <a href="login">🧑</a> --}}
+        {{#if user}}
+            {{> user-dropdown}}
+        {{else}}
+            <a href="/login">Login</a>
+        {{/if}}
     </div>
 </nav>
