@@ -28,7 +28,9 @@ if (likeButton) {
       const postId = ev.currentTarget.dataset.postid;
       var resp = await fetch(`/posts/like/${postId}`, {method: 'POST'});
       var data = await resp.json();
-      console.log(data);
+      if ((data.status) == "success") {
+        document.getElementById('like-count').innerHTML = data.likeCount;
+      }
     } catch (error) {
       console.log(error);
     }
