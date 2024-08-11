@@ -100,6 +100,7 @@ router.post('/login', async function(req, res, next) {
       req.session.user = {
         username: user.username,
         userID: user.id,
+        email: user.email
       };
       req.flash("success", `${user.username}, you have successfully logged in`);
       req.session.save((err) => {
