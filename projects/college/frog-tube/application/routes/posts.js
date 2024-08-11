@@ -86,5 +86,56 @@ router.get("/search", async function(req, res, next) {
     }
 })
 
+router.post("/like/:id(\\d+)", isLoggedIn, async function(req, res, next) {
+    try {
+        if (!req.session.user) {
+            return res.status(401).json({ 
+                status: 'error', 
+                message: 'You must be logged in to like a post' 
+            });
+        }
+
+        const postId = req.params.id;
+        const userId = req.session.user.userID;
+        const [rows, _] = await db.query(`SELECT * FROM likes WHERE fk_post_id = ? AND fk_user_id = ?`, [postId, userId]);
+        
+        if (rows.length == 0) {
+            let [insertRes, _] = await db.query('INSERT INTO likes (fk_user_id, fk_post_id) VALUES (?, ?)', [userId, postId]);
+            if (insertRes.affectedRows == 1) {
+                return res.status(200).json({ 
+                    status: 'success', 
+                    message: 'Post liked',
+                    isLiked: true,
+                    likeCount: 1
+                });
+            } else {
+                return res.status(500).json({ 
+                    status: 'error', 
+                    message: 'Something went wrong' 
+                });
+            }
+        } else if (rows.length == 1) {
+            let [deleteRes, _] = await db.query('DELETE FROM likes WHERE fk_user_id = ? AND fk_post_id = ?', [userId, postId]);
+            if (deleteRes.affectedRows == 1) {
+                return res.status(200).json({ 
+                    status: 'success', 
+                    message: 'Post unliked', 
+                    isLiked: false,
+                    likeCount: 0
+                });
+            } else {
+                return res.status(500).json({ 
+                    status: 'error', message: 
+                    'Something went wrong' 
+                });
+            }
+        } else {
+            next("Something odd happened")
+        }
+    } catch (error) {
+        next(error);
+    }
+});
+
 module.exports = router;
 

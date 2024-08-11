@@ -23,9 +23,16 @@ const likeButton = document.getElementById('like-button');
 const commentButton = document.getElementById('comment-button');
 
 if (likeButton) {
-  likeButton.addEventListener('click', async function() {
-
-  });
+  likeButton.addEventListener('click', async function(ev) {
+    try {
+      const postId = ev.currentTarget.dataset.postid;
+      var resp = await fetch(`/posts/like/${postId}`, {method: 'POST'});
+      var data = await resp.json();
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  })
 }
 
 if (commentButton) {
