@@ -15,7 +15,7 @@
 
 | Student Name | School Email | GitHub Username |
 |    :---:     |     :---:     |     :---:       |
-| member1      |               |                 |
+| member1      |mbush4@sfsu.edu|  fattymatty15   |
 | member2      |               |                 |
 | member3      |               |                 |
 | member4      |               |                 |
