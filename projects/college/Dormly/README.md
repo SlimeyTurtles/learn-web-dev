@@ -18,7 +18,7 @@
 | Matthew Bush |mbush4@sfsu.edu| fattymatty15 |
 | Jermaine Ramos | jramos9@sfsu.edu | JermR |
 | Avinh Huynh | ahuynh9@sfsu.edu | SlimeyTurtles |
-| member4      |ayang12@sfsu.edu | ItzAndreW563  |
+| Andrew Yang      |ayang12@sfsu.edu | ItzAndreW563  |
 | member5      |               |                 |
 | member6      |               |                 |
 
