@@ -15,9 +15,9 @@
 
 | Student Name | School Email | GitHub Username |
 |    :---:     |     :---:     |     :---:       |
-| member1      |mbush4@sfsu.edu|  fattymatty15   |
-| member2      |jramos9@sfsu.edu|    JermR       |
-| member3      |               |                 |
+| Matthew Bush |mbush4@sfsu.edu| fattymatty15 |
+| Jermaine Ramos | jramos9@sfsu.edu | JermR |
+| Avinh Huynh | ahuynh9@sfsu.edu | SlimeyTurtles |
 | member4      |               |                 |
 | member5      |               |                 |
 | member6      |               |                 |
