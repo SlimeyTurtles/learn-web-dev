@@ -1,6 +1,6 @@
 {
     "matthew": {
-        "name": "Matthew",
+        "name": "Matthew Bush",
         "position": "Team Lead",
         "bio": "Master Student of Data Science and AI and USMC Veteran",
         "image_url": "/static/matt_img.jpg",
@@ -10,7 +10,7 @@
     },
     "avinh": {
         "name": "Avinh Huynh",
-        "position": "Front-end Lead",
+        "position": "Front-End Lead",
         "bio": "2nd Year Computer Science Student at San Francisco State University.",
         "image_url": "/static/avinh.jpg",
         "email": "avinhahuynh@gmail.com",
@@ -18,8 +18,8 @@
         "github": "https://github.com/SlimeyTurtles"
     },
     "jermaine": {
-        "name": "Jermaine",
-        "position": "Back-end Lead",
+        "name": "Jermaine Ramos",
+        "position": "Back-End Lead",
         "bio": "Senior Computer Science Student at San Francisco State University and USMC Veteran.",
         "image_url": "/static/Jermaine.jpg",
         "email": "JermaineRamos12@gmail.com",
@@ -27,7 +27,7 @@
         "github": "https://github.com/JermR"
     },
     "andrew": {
-        "name": "Andrew",
+        "name": "Andrew Yang",
         "position": "Database Manager",
         "bio": "Senior in Computer Science at San Francisco State University.",
         "image_url": "/static/AndrewYang.jpg",
