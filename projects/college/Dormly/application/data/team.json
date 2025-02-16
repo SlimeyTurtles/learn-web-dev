@@ -29,11 +29,11 @@
     "andrew": {
         "name": "Andrew",
         "position": "Database Manager",
-        "bio": "",
-        "image_url": "",
-        "email": "",
-        "linkedin": "",
-        "github": ""
+        "bio": "Senior in Computer Science at San Francisco State University.",
+        "image_url": "/static/AndrewYang.jpg",
+        "email": "werty95132@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/andrew-yang-7b4651308/",
+        "github": "https://github.com/ItzAndreW563"
     },
     "gabriel": {
         "name": "Gabriel",
