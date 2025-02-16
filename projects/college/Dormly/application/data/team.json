@@ -36,12 +36,12 @@
         "github": "https://github.com/ItzAndreW563"
     },
     "gabriel": {
-        "name": "Gabriel",
+        "name": "Gabriel Fernandez",
         "position": "Github Master",
-        "bio": "",
-        "image_url": "",
-        "email": "",
-        "linkedin": "",
-        "github": ""
+        "bio": "Senior in Computer Science at San Francisco State University.",
+        "image_url": "/static/gabriel.jpg",
+        "email": "fernandezgabriel0@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/gabriel-fernandez-54962020b/",
+        "github": "https://github.com/Gabrieln21"
     }
 }
