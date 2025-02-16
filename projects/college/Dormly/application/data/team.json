@@ -20,11 +20,11 @@
     "jermaine": {
         "name": "Jermaine",
         "position": "Back-end Lead",
-        "bio": "",
-        "image_url": "",
-        "email": "",
-        "linkedin": "",
-        "github": ""
+        "bio": "Senior Computer Science Student at San Francisco State University and USMC Veteran.",
+        "image_url": "/static/Jermaine.jpg",
+        "email": "JermaineRamos12@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/jermaine-ramos-443122195/",
+        "github": "https://github.com/JermR"
     },
     "andrew": {
         "name": "Andrew",
