@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <title>{{ member.name }} - About Me</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>About {{ member.name }}</h1>
+        </header>
+
+        <section class="profile">
+            <img src="{{ member.image_url }}" alt="{{ member.name }}" class="profile-pic">
+            <h2>{{ member.position }}</h2>
+            <p>{{ member.bio }}</p>
+        </section>
+
+        <section class="contact">
+            <h3>Contact</h3>
+            <ul>
+                {% if member.email %} <li>Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a></li> {% endif %}
+                {% if member.linkedin %} <li>LinkedIn: <a href="{{ member.linkedin }}" target="_blank">Profile</a></li> {% endif %}
+                {% if member.github %} <li>GitHub: <a href="{{ member.github }}" target="_blank">Profile</a></li> {% endif %}
+            </ul>
+        </section>
+
+        <footer>
+        </footer>
+    </div>
+</body>
+</html>

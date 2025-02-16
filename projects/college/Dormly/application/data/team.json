@@ -1,0 +1,47 @@
+{
+    "matthew": {
+        "name": "Matthew",
+        "position": "Team Lead",
+        "bio": "",
+        "image_url": "",
+        "email": "",
+        "linkedin": "",
+        "github": ""
+    },
+    "avinh": {
+        "name": "Avinh Huynh",
+        "position": "Front-end Lead",
+        "bio": "2nd Year Computer Science Student at San Francisco State University.",
+        "image_url": "/static/avinh.jpg",
+        "email": "avinhahuynh@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/avinh-huynh-59b075196",
+        "github": "https://github.com/SlimeyTurtles"
+    },
+    "jermaine": {
+        "name": "Jermaine",
+        "position": "Back-end Lead",
+        "bio": "",
+        "image_url": "",
+        "email": "",
+        "linkedin": "",
+        "github": ""
+    },
+    "andrew": {
+        "name": "Andrew",
+        "position": "Database Manager",
+        "bio": "",
+        "image_url": "",
+        "email": "",
+        "linkedin": "",
+        "github": ""
+    },
+    "gabriel": {
+        "name": "Gabriel",
+        "position": "Github Master",
+        "bio": "",
+        "image_url": "",
+        "email": "",
+        "linkedin": "",
+        "github": ""
+    }
+}
