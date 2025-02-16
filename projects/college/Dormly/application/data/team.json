@@ -2,11 +2,11 @@
     "matthew": {
         "name": "Matthew",
         "position": "Team Lead",
-        "bio": "",
-        "image_url": "",
-        "email": "",
-        "linkedin": "",
-        "github": ""
+        "bio": "Master Student of Data Science and AI and USMC Veteran",
+        "image_url": "/static/matt_img.jpg",
+        "email": "tucker15@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/matthew-bush-6b7870172/",
+        "github": "https://github.com/fattymatty15"
     },
     "avinh": {
         "name": "Avinh Huynh",
