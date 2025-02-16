@@ -20,6 +20,6 @@
 | Avinh Huynh | ahuynh9@sfsu.edu | SlimeyTurtles |
 | Andrew Yang      |ayang12@sfsu.edu | ItzAndreW563  |
 | member5      |               |                 |
-| member6      |               |                 |
+
 
 ## NO code needs to be stored in the root of your repository. You may rename the application folder if you like to your team's application name. But all source code related to your team's application should be stored inside the application folder.
