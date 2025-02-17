@@ -7,3 +7,10 @@ You are free to organize the contents of the folder as you see fit. But remember
 
 ## Please use the rest of the README.md to store important information for your team's application.
 
+Database URL: mysql://csc648_user:Csc648!ProjectDB@3.149.244.100:3306/csc648_db
+
+Database Username: csc648_user
+
+Database Password: Csc648!ProjectDB
+
+Database Name: csc648_db
