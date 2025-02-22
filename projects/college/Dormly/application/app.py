@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 # Load team data from JSON file
 def load_team_data():
-    with open('data/team.json') as f:
+    with open('application/data/team.json') as f:
         return json.load(f)
 
 team_data = load_team_data()

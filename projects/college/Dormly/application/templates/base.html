@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+    <title>CSC 648</title>
+
+    {% block head %}{% endblock %}
+
+</head>
+<body>
+
+    <nav class="container">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/matthew">Team Lead: Matthew</a></li>
+            <li><a href="/about/avinh">Front-End Lead: Avinh</a></li>
+            <li><a href="/about/jermaine">Back-End Lead: Jermaine</a></li>
+            <li><a href="/about/andrew">Database Manager: Andrew</a></li>
+            <li><a href="/about/gabriel">GitHub Master: Gabriel</a></li>
+        </ul>
+    </nav>
+
+    {% block body %}{% endblock %}
+
+</body>
+</html>
