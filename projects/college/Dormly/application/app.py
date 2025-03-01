@@ -1,6 +1,9 @@
 from flask import Flask, abort, json, render_template
+import scripts.db as db
+
 
 app = Flask(__name__)
+mysql = db.setup(app)
 
 # Load team data from JSON file
 def load_team_data():
@@ -10,7 +13,6 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
-
 @app.route('/')
 def home():
     return render_template('index.html')
@@ -22,6 +24,17 @@ def about_member(name):
         return render_template("about.html", member=member)
     else:
         abort(404)
+
+@app.route('/db_test')
+def db_test():
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute('SELECT * FROM about_me')
+        fetchdata = cur.fetchall()
+        cur.close()
+        return {'users': fetchdata}
+    except Exception as e:
+        return {"error": str(e)}, 500
 
 if __name__ == "__main__":
     app.run(debug=True)
