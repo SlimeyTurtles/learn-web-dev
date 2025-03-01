@@ -22,3 +22,11 @@
 ## These values need to kept update to date throughout the semester. <br>
 ## <strong>Failure to do so will result it points be deducted from milestone submissions.</strong><br>
 ## You may store the most of the above in this README.md file. DO NOT Store the SSH key or any keys in this README.md file.
+
+Database URL: mysql://csc648_user:Csc648!ProjectDB@3.149.244.100:3306
+
+Database Username: csc648_user
+
+Database Password: Csc648!ProjectDB
+
+Database Name: csc648_db

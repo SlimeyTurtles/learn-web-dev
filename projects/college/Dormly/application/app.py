@@ -1,7 +1,10 @@
 from flask import Flask, abort, json, render_template
 import subprocess
+import scripts.db as db
+
 
 app = Flask(__name__)
+mysql = db.setup(app)
 
 # Load team data from JSON file
 def load_team_data():
@@ -11,7 +14,6 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
-
 @app.route('/')
 def home():
     return render_template('index.html')
@@ -35,6 +37,17 @@ def build_tailwind():
         print("✅ Tailwind CSS built successfully!")
     except subprocess.CalledProcessError as e:
         print(f"❌ Error building Tailwind CSS: {e}")
+
+@app.route('/db_test')
+def db_test():
+    try:
+        cur = mysql.connection.cursor()
+        cur.execute('SELECT * FROM about_me')
+        fetchdata = cur.fetchall()
+        cur.close()
+        return {'users': fetchdata}
+    except Exception as e:
+        return {"error": str(e)}, 500
 
 if __name__ == "__main__":
     build_tailwind()
