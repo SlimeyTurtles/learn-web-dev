@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+{% extends 'base.html' %}
+
+{% block head %}
     <title>{{ member.name }} - About Me</title>
-</head>
-<body>
+{% endblock %}
+
+{% block body %}
     <div class="container">
         <header>
             <h1>About {{ member.name }}</h1>
@@ -26,9 +24,5 @@
                 {% if member.github %} <li>GitHub: <a href="{{ member.github }}" target="_blank">Profile</a></li> {% endif %}
             </ul>
         </section>
-
-        <footer>
-        </footer>
     </div>
-</body>
-</html>
+{% endblock %}
