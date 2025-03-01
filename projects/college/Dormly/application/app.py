@@ -28,15 +28,15 @@ def about_member(name):
 
 # Tailwind CSS build command
 
-def build_tailwind():
-    try:
-        subprocess.run(
-            ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-            check=True
-        )
-        print("✅ Tailwind CSS built successfully!")
-    except subprocess.CalledProcessError as e:
-        print(f"❌ Error building Tailwind CSS: {e}")
+#def build_tailwind():
+#    try:
+#        subprocess.run(
+#            ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
+#            check=True
+#        )
+#        print("✅ Tailwind CSS built successfully!")
+#    except subprocess.CalledProcessError as e:
+#        print(f"❌ Error building Tailwind CSS: {e}")
 
 @app.route('/db_test')
 def db_test():
@@ -50,5 +50,5 @@ def db_test():
         return {"error": str(e)}, 500
 
 if __name__ == "__main__":
-    build_tailwind()
+    #build_tailwind()
     app.run(debug=True)
