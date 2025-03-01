@@ -2,7 +2,7 @@ from flask_mysqldb import MySQL
 import json
 
 def setup(app):
-    with open("config.json") as config_file:
+    with open("scripts/config.json") as config_file:
         config = json.load(config_file)
 
     app.config['MYSQL_HOST'] = config["MYSQL_HOST"]
