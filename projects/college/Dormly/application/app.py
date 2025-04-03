@@ -6,7 +6,11 @@ import scripts.db as db
 print('from app')
 
 app = Flask(__name__)
+<<<<<<< Updated upstream
 
+=======
+conn = db.setup(app)
+>>>>>>> Stashed changes
 
 # Load team data from JSON file
 def load_team_data():
@@ -32,6 +36,7 @@ def about_member(name):
 
 
 
+<<<<<<< Updated upstream
 @app.route('/db_test')
 def db_test():
     conn = db.connection()
@@ -41,6 +46,56 @@ def db_test():
     cursor.close()
     conn.close()
     return jsonify(users)
+=======
+@app.route('/db_test_search/<search>')
+def db_test(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+@app.route('/db_test_search_cat/<search>')
+def db_test_cat(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+
+@app.route('/db_test_cat')
+def db_get_cat():
+    '''
+    :return: All the diffrent cats in the database
+    '''
+    cursor = conn.cursor()
+    #cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+>>>>>>> Stashed changes
 
 if __name__ == "__main__":
     app.run(debug=True)
