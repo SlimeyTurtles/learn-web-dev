@@ -39,25 +39,25 @@ def db_test(search):
     cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
     rows = cursor.fetchall()
 
-    # Optional: Get column names
+    # Get column names
     columns = [desc[0] for desc in cursor.description]
 
-    # Convert to list of dictionaries
+    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
     return listings
 
 
-@app.route('/db_test_search_cat/<search>')
+@app.route('/db_test_search_cat/<int:search>')
 def db_test_cat(search):
     cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    cursor.execute(f"SELECT * FROM Listings WHERE category = %s;", (search,))
     rows = cursor.fetchall()
 
-    # Optional: Get column names
+    # Get column names
     columns = [desc[0] for desc in cursor.description]
 
-    # Convert to list of dictionaries
+    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
     return listings
@@ -67,19 +67,17 @@ def db_test_cat(search):
 @app.route('/db_test_cat')
 def db_get_cat():
     '''
-    :return: All the diffrent cats in the database
+    :return: All the different cats in the database
     '''
     cursor = conn.cursor()
-    #cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    cursor.execute("SELECT DISTINCT category FROM Listings;")
     rows = cursor.fetchall()
 
-    # Optional: Get column names
-    columns = [desc[0] for desc in cursor.description]
+    # Extract categories from rows
+    categories = [row[0] for row in rows]
 
-    # Convert to list of dictionaries
-    listings = [dict(zip(columns, row)) for row in rows]
-
-    return listings
+    return {"categories": categories} # gives: "categories": [1, 2, 3, 4, 5]
+    #return categories #gives [1, 2, 3, 4, 5]
 
 
 
