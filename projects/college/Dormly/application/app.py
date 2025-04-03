@@ -1,10 +1,14 @@
-from flask import Flask, abort, json, render_template
+from flask import Flask, abort, json, render_template, jsonify
 import subprocess
+
 import scripts.db as db
 
+print('from app')
 
 app = Flask(__name__)
-mysql = db.setup(app)
+
+conn = db.setup(app)
+
 
 # Load team data from JSON file
 def load_team_data():
@@ -13,10 +17,11 @@ def load_team_data():
 
 team_data = load_team_data()
 
+
 # Routes
 @app.route('/')
 def home():
-    return render_template('index.html')
+   return render_template('index.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -26,28 +31,57 @@ def about_member(name):
     else:
         abort(404)
 
-# Tailwind CSS build command
 
-#def build_tailwind():
-#    try:
-#        subprocess.run(
-#            ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-#            check=True
-#        )
-#        print("✅ Tailwind CSS built successfully!")
-#    except subprocess.CalledProcessError as e:
-#        print(f"❌ Error building Tailwind CSS: {e}")
 
-@app.route('/db_test')
-def db_test():
-    try:
-        cur = mysql.connection.cursor()
-        cur.execute('SELECT * FROM about_me')
-        fetchdata = cur.fetchall()
-        cur.close()
-        return {'users': fetchdata}
-    except Exception as e:
-        return {"error": str(e)}, 500
+@app.route('/db_test_search/<search>')
+def db_test(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+@app.route('/db_test_search_cat/<search>')
+def db_test_cat(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+
+@app.route('/db_test_cat')
+def db_get_cat():
+    '''
+    :return: All the diffrent cats in the database
+    '''
+    cursor = conn.cursor()
+    #cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Optional: Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of dictionaries
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
 
 if __name__ == "__main__":
     #build_tailwind()
