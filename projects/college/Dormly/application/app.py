@@ -6,11 +6,9 @@ import scripts.db as db
 print('from app')
 
 app = Flask(__name__)
-<<<<<<< Updated upstream
 
-=======
 conn = db.setup(app)
->>>>>>> Stashed changes
+
 
 # Load team data from JSON file
 def load_team_data():
@@ -35,18 +33,6 @@ def about_member(name):
 
 
 
-
-<<<<<<< Updated upstream
-@app.route('/db_test')
-def db_test():
-    conn = db.connection()
-    cursor = conn.cursor(dictionary=True)  # Fetch rows as dictionaries
-    cursor.execute("SELECT * FROM about_me")  # Replace with your table name
-    users = cursor.fetchall()
-    cursor.close()
-    conn.close()
-    return jsonify(users)
-=======
 @app.route('/db_test_search/<search>')
 def db_test(search):
     cursor = conn.cursor()
@@ -95,7 +81,7 @@ def db_get_cat():
 
     return listings
 
->>>>>>> Stashed changes
+
 
 if __name__ == "__main__":
     app.run(debug=True)

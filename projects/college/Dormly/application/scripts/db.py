@@ -1,26 +1,14 @@
-<<<<<<< Updated upstream
-import mysql.connector
-=======
+
 from sshtunnel import SSHTunnelForwarder
 import pymysql
->>>>>>> Stashed changes
+
 import json
 
-def connection():
+def setup(app):
     with open("scripts/config.json") as config_file:
         config = json.load(config_file)
 
-<<<<<<< Updated upstream
-    db_config = {
-        "host": config["MYSQL_HOST"],
-        "user": config["MYSQL_USER"],
-        "password": config["MYSQL_PASSWORD"],
-        "database": config["MYSQL_DB"]
-    }
 
-
-    return mysql.connector.connect(**db_config)
-=======
     server = SSHTunnelForwarder(
         (config["SSH_HOST"], 22),
         ssh_username=config["SSH_USERNAME"],
@@ -42,7 +30,7 @@ def connection():
     )
 
     return app.config['MYSQL_CONN']
->>>>>>> Stashed changes
+
 
 
 if __name__ == '__main__':
