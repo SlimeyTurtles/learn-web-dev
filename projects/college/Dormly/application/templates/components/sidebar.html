@@ -6,7 +6,7 @@
     <div class="tags">
         <h3>Categories:</h3>
         <select id="category-dropdown" class="category-dropdown">
-            <option value="" disabled selected>Select a category</option>
+            <option value="0" disabled selected>Select a category</option>
             <option value="1">Rent</option>
             <option value="2">Furniture</option>
             <option value="3">Clothes</option>
@@ -21,12 +21,13 @@
     document.getElementById('search-button').addEventListener('click', function () {
         const searchQuery = document.getElementById('search-input').value.trim();
         const selectedCategory = document.getElementById('category-dropdown').value;
+
         if (searchQuery && selectedCategory) {
             window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
-        } else if (!searchQuery) {
-            alert('Please enter a search term.');
+        } else if (searchQuery && !selectedCategory) {
+            window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
         } else {
-            alert('Please select a category.');
+            window.location.href = '/';
         }
     });
 </script>

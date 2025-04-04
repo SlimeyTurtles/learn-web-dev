@@ -28,19 +28,19 @@ def about_member(name):
 
 # Tailwind CSS build command
 
-def build_tailwind():
-    try:
-        subprocess.run(
-            ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-            check=True,
-            shell =True
-        )
-        print("✅ Tailwind CSS built successfully!")
-    except subprocess.CalledProcessError as e:
-        print(f"❌ Error building Tailwind CSS: {e}")
+# def build_tailwind():
+#     try:
+#         subprocess.run(
+#             ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
+#             check=True,
+#             shell =True
+#         )
+#         print("✅ Tailwind CSS built successfully!")
+#     except subprocess.CalledProcessError as e:
+#         print(f"❌ Error building Tailwind CSS: {e}")
 
 @app.route('/search/<search>')
-def search(search):
+def search_without_category(search):
     cursor = conn.cursor()
     cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
     rows = cursor.fetchall()
@@ -76,18 +76,18 @@ def search_with_category(category_id, search):
 
 @app.route('/')
 def home():
-    catalog_items = search("").get_json()
-    return render_template('index.html', catalog_items=catalog_items, search="")
-
-@app.route('/home/<search>')
-def home_search(search):
-    catalog_items = search(search).get_json()
-    return render_template('index.html', catalog_items=catalog_items, search=search)
+    catalog_items = search_without_category("").get_json()
+    return render_template('index.html', catalog_items=catalog_items, search="", item_count=len(catalog_items))
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
-    catalog_items = search_with_category(category_id, search).get_json()
-    return render_template('index.html', catalog_items=catalog_items, search=search)
+
+    if category_id == 0:
+        catalog_items = search_without_category(search).get_json()
+    else:
+        catalog_items = search_with_category(category_id, search).get_json()
+
+    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
 
 if __name__ == "__main__":
     # build_tailwind()
