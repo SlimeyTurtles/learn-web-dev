@@ -32,7 +32,8 @@ def build_tailwind():
     try:
         subprocess.run(
             ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-            check=True
+            check=True,
+            shell =True
         )
         print("✅ Tailwind CSS built successfully!")
     except subprocess.CalledProcessError as e:
@@ -68,16 +69,26 @@ def db_test(search):
     return jsonify(listings)
 
 
-@app.route('/db_test_search_cat/<int:search>')
-def db_test_cat(search):
+from flask import request, jsonify
+
+@app.route('/db_test_search_cat/<int:category_id>')
+def db_test_cat(category_id):
+    search = request.args.get('search', default=None, type=str)
     cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE category = %s;", (search,))
+
+    if search:
+        query = """
+            SELECT * FROM Listings
+            WHERE category = %s AND (title LIKE %s OR item_description LIKE %s);
+        """
+        search_pattern = f"%{search}%"
+        cursor.execute(query, (category_id, search_pattern, search_pattern))
+    else:
+        query = "SELECT * FROM Listings WHERE category = %s;"
+        cursor.execute(query, (category_id,))
+
     rows = cursor.fetchall()
-
-    # Get column names
     columns = [desc[0] for desc in cursor.description]
-
-    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
     return jsonify(listings)
