@@ -23,14 +23,22 @@
 ## <strong>Failure to do so will result it points be deducted from milestone submissions.</strong><br>
 ## You may store the most of the above in this README.md file. DO NOT Store the SSH key or any keys in this README.md file.
 
-Database URL: mysql://csc648_user:Csc648!ProjectDB@3.149.244.100:3306
+1. Server URL or IP : http://3.149.244.100/
 
-Database Username: csc648_user
+2. SSH username: ubuntu
 
-Database Password: Csc648!ProjectDB
+3. SSH password or key:  **In folder**
 
-Database Name: csc648_db
+4. Database URL or IP and port used. :
+mysql://csc648_user:Csc648!ProjectDB@3.149.244.100:3306
 
+5. Database username: csc648_user
+
+6. Database password: Csc648!ProjectDB
+
+7. Database name: csc648_db
+
+8. Instructions on how to use the above information.
 run the following for ssh:
 ```
 ssh -i "GenSSH.pem" ubuntu@ec2-3-149-244-100.us-east-2.compute.amazonaws.com
