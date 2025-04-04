@@ -1,4 +1,5 @@
 application/scripts/config.json
+application/temp.py
 
 
 
@@ -189,3 +190,5 @@ fabric.properties
 # .idea
 application/scripts/__pycache__/
 
+
+/application/node_modules

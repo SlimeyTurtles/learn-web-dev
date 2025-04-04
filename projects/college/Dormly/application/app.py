@@ -1,10 +1,14 @@
-from flask import Flask, abort, json, render_template
+from flask import Flask, abort, json, render_template, jsonify
 import subprocess
+
 import scripts.db as db
 
+print('from app')
 
 app = Flask(__name__)
-mysql = db.setup(app)
+
+conn = db.setup(app)
+
 
 # Load team data from JSON file
 def load_team_data():
@@ -13,10 +17,11 @@ def load_team_data():
 
 team_data = load_team_data()
 
+
 # Routes
 @app.route('/')
 def home():
-    return render_template('index.html')
+   return render_template('index.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -38,16 +43,55 @@ def build_tailwind():
     except subprocess.CalledProcessError as e:
         print(f"❌ Error building Tailwind CSS: {e}")
 
-@app.route('/db_test')
-def db_test():
-    try:
-        cur = mysql.connection.cursor()
-        cur.execute('SELECT * FROM about_me')
-        fetchdata = cur.fetchall()
-        cur.close()
-        return {'users': fetchdata}
-    except Exception as e:
-        return {"error": str(e)}, 500
+
+
+@app.route('/db_test_search/<search>')
+def db_test(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of Listings
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+@app.route('/db_test_search_cat/<int:search>')
+def db_test_cat(search):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE category = %s;", (search,))
+    rows = cursor.fetchall()
+
+    # Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of Listings
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return listings
+
+
+
+@app.route('/db_test_cat')
+def db_get_cat():
+    '''
+    :return: All the different cats in the database
+    '''
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT category FROM Listings;")
+    rows = cursor.fetchall()
+
+    # Extract categories from rows
+    categories = [row[0] for row in rows]
+
+    return {"categories": categories} # gives: "categories": [1, 2, 3, 4, 5]
+    #return categories #gives [1, 2, 3, 4, 5]
+
+
 
 if __name__ == "__main__":
     build_tailwind()

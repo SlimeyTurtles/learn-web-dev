@@ -1,6 +1,10 @@
 {
-    "MYSQL_HOST": "localhost",
-    "MYSQL_USER": "root",
-    "MYSQL_PASSWORD": "",
-    "MYSQL_DB": "csc648_db"
+
+  "SSH_HOST": "ec2-3-149-244-100.us-east-2.compute.amazonaws.com",
+  "SSH_USERNAME": "ubuntu",
+  "SSH_KEY_FILE": "C:/Users/jerma/OneDrive/Desktop/Software Engineering Project/GenSSH.pem",
+  "MYSQL_USER": "csc648_user",
+  "MYSQL_PASSWORD": "Csc648!ProjectDB",
+  "MYSQL_DB": "csc648_db"
+
 }
