@@ -1,4 +1,4 @@
-from flask import Flask, abort, json, render_template, jsonify
+from flask import Flask, abort, json, render_template, jsonify, request
 import subprocess
 
 import scripts.db as db
@@ -39,23 +39,8 @@ def build_tailwind():
     except subprocess.CalledProcessError as e:
         print(f"❌ Error building Tailwind CSS: {e}")
 
-@app.route('/db_test_search/<search>/<category>')
-def search_with_categories(search, category):
-    cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE category = '%{category}%' AND title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
-    rows = cursor.fetchall()
-
-    # Get column names
-    columns = [desc[0] for desc in cursor.description]
-
-    # Convert to list of Listings
-    listings = [dict(zip(columns, row)) for row in rows]
-
-    return jsonify(listings)
-
-
-@app.route('/db_test_search/<search>')
-def db_test(search):
+@app.route('/search/<search>')
+def search(search):
     cursor = conn.cursor()
     cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
     rows = cursor.fetchall()
@@ -68,12 +53,8 @@ def db_test(search):
 
     return jsonify(listings)
 
-
-from flask import request, jsonify
-
-@app.route('/db_test_search_cat/<int:category_id>')
-def db_test_cat(category_id):
-    search = request.args.get('search', default=None, type=str)
+@app.route('/search_with_category/<int:category_id>/<search>')
+def search_with_category(category_id, search):
     cursor = conn.cursor()
 
     if search:
@@ -93,29 +74,19 @@ def db_test_cat(category_id):
 
     return jsonify(listings)
 
-@app.route('/db_test_cat')
-def db_get_cat():
-    '''
-    :return: All the different cats in the database
-    '''
-    cursor = conn.cursor()
-    cursor.execute("SELECT DISTINCT category FROM Listings;")
-    rows = cursor.fetchall()
-
-    # Extract categories from rows
-    categories = [row[0] for row in rows]
-
-    return {"categories": categories} # gives: "categories": [1, 2, 3, 4, 5]
-    #return categories #gives [1, 2, 3, 4, 5]
-
 @app.route('/')
 def home():
-    catalog_items = db_test("").get_json()
+    catalog_items = search("").get_json()
     return render_template('index.html', catalog_items=catalog_items, search="")
 
-@app.route('/search/<search>')
+@app.route('/home/<search>')
 def home_search(search):
-    catalog_items = db_test(search).get_json()
+    catalog_items = search(search).get_json()
+    return render_template('index.html', catalog_items=catalog_items, search=search)
+
+@app.route('/home/<int:category_id>/<search>')
+def home_search_with_category(category_id, search):
+    catalog_items = search_with_category(category_id, search).get_json()
     return render_template('index.html', catalog_items=catalog_items, search=search)
 
 if __name__ == "__main__":
