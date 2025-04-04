@@ -18,7 +18,7 @@
         <!-- Catalog Items -->
         <div class="catalog-items">
             {% for item in catalog_items %}
-                <div class="catalog-box">
+                <div class="container catalog-box">
                     <!-- <img src="{{ item.image_path }}" alt="{{ item.image_path }}" class="catalog-image"> -->
                     <img src="{{ url_for('static', filename='notfound.png') }}" alt="{{ item.image_path }}" class="catalog-image">
                     <h3>{{ item.title }}</h3>
