@@ -5,5 +5,22 @@
 {% endblock %}
 
 {% block body %}
-    <h1>Our Project Team</h1>
+    <div class="container">
+        <!-- Side Bar -->
+        <div>
+            {% include 'components/sidebar.html' %}
+        </div>
+
+        <!-- Catalog Items -->
+        <div>
+        {% for item in catalog_items %}
+            <div class="catalog-box">
+                <img src="{{ item.image_url }}" alt="{{ item.title }}" class="catalog-image">
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.description }}</p>
+                <p><strong>Price:</strong> ${{ item.price }}</p>
+            </div>
+        {% endfor %}
+        </div>
+    </div>
 {% endblock %}

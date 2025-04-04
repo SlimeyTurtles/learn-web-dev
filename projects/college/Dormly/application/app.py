@@ -9,7 +9,6 @@ app = Flask(__name__)
 
 conn = db.setup(app)
 
-
 # Load team data from JSON file
 def load_team_data():
     with open('./data/team.json') as f:
@@ -17,11 +16,10 @@ def load_team_data():
 
 team_data = load_team_data()
 
-
 # Routes
 @app.route('/')
 def home():
-   return render_template('index.html')
+   return render_template('index.html', )
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -74,8 +72,6 @@ def db_test_cat(search):
 
     return listings
 
-
-
 @app.route('/db_test_cat')
 def db_get_cat():
     '''
@@ -90,8 +86,6 @@ def db_get_cat():
 
     return {"categories": categories} # gives: "categories": [1, 2, 3, 4, 5]
     #return categories #gives [1, 2, 3, 4, 5]
-
-
 
 if __name__ == "__main__":
     build_tailwind()
