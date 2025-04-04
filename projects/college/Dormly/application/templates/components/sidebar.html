@@ -26,6 +26,8 @@
             window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
         } else if (searchQuery && !selectedCategory) {
             window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
+        } else if (!searchQuery && selectedCategory) {
+            window.location.href = `/home/${selectedCategory}`;
         } else {
             window.location.href = '/';
         }
