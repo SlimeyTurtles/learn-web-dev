@@ -17,9 +17,6 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
-@app.route('/')
-def home():
-   return render_template('index.html', )
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -41,6 +38,19 @@ def build_tailwind():
     except subprocess.CalledProcessError as e:
         print(f"❌ Error building Tailwind CSS: {e}")
 
+@app.route('/db_test_search/<search>/<category>')
+def search_with_categories(search, category):
+    cursor = conn.cursor()
+    cursor.execute(f"SELECT * FROM Listings WHERE category = '%{category}%' AND title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    rows = cursor.fetchall()
+
+    # Get column names
+    columns = [desc[0] for desc in cursor.description]
+
+    # Convert to list of Listings
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    return jsonify(listings)
 
 
 @app.route('/db_test_search/<search>')
@@ -55,7 +65,7 @@ def db_test(search):
     # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
-    return listings
+    return jsonify(listings)
 
 
 @app.route('/db_test_search_cat/<int:search>')
@@ -70,7 +80,7 @@ def db_test_cat(search):
     # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
-    return listings
+    return jsonify(listings)
 
 @app.route('/db_test_cat')
 def db_get_cat():
@@ -87,6 +97,16 @@ def db_get_cat():
     return {"categories": categories} # gives: "categories": [1, 2, 3, 4, 5]
     #return categories #gives [1, 2, 3, 4, 5]
 
+@app.route('/')
+def home():
+    catalog_items = db_test("").get_json()
+    return render_template('index.html', catalog_items=catalog_items, search="")
+
+@app.route('/search/<search>')
+def home_search(search):
+    catalog_items = db_test(search).get_json()
+    return render_template('index.html', catalog_items=catalog_items, search=search)
+
 if __name__ == "__main__":
-    build_tailwind()
+    # build_tailwind()
     app.run(debug=True)

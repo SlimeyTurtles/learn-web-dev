@@ -1,6 +1,6 @@
 <div class="sidebar">
     <div class="search-bar">
-        <input id="search-input" type="text" placeholder="Search items..." />
+        <input id="search-input" type="text" placeholder="Search items..." value="{{ search }}"/>
         <button id="search-button" type="button">Search</button>
     </div>
     <div class="tags">
@@ -62,17 +62,12 @@
 
 <script>
     document.getElementById('search-button').addEventListener('click', function () {
-        const searchQuery = document.getElementById('search-input').value;
-        const selectedCategories = Array.from(document.querySelectorAll('.category-checkbox:checked'))
-            .map(checkbox => checkbox.value);
-
-        const requestData = {
-            search: searchQuery,
-            categories: selectedCategories
-        };
-
-        console.log('API Request Data:', requestData);
-        // You can replace the console.log with an actual API request using fetch or another method
+        const searchQuery = document.getElementById('search-input').value.trim();
+        if (searchQuery) {
+            window.location.href = `/search/${encodeURIComponent(searchQuery)}`;
+        } else {
+            alert('Please enter a search term.');
+        }
     });
 </script>
 
