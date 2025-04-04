@@ -1,4 +1,4 @@
-from flask import Flask, abort, json, render_template, jsonify
+from flask import Flask, abort, json, render_template, jsonify, request
 import subprocess
 
 import scripts.db as db
@@ -9,7 +9,6 @@ app = Flask(__name__)
 
 conn = db.setup(app)
 
-
 # Load team data from JSON file
 def load_team_data():
     with open('./data/team.json') as f:
@@ -17,11 +16,7 @@ def load_team_data():
 
 team_data = load_team_data()
 
-
 # Routes
-@app.route('/')
-def home():
-   return render_template('index.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -31,58 +26,69 @@ def about_member(name):
     else:
         abort(404)
 
+# Tailwind CSS build command
 
+# def build_tailwind():
+#     try:
+#         subprocess.run(
+#             ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
+#             check=True,
+#             shell =True
+#         )
+#         print("✅ Tailwind CSS built successfully!")
+#     except subprocess.CalledProcessError as e:
+#         print(f"❌ Error building Tailwind CSS: {e}")
 
-@app.route('/db_test_search/<search>')
-def db_test(search):
+@app.route('/search/<search>')
+def search_without_category(search):
     cursor = conn.cursor()
     cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
     rows = cursor.fetchall()
 
-    # Optional: Get column names
+    # Get column names
     columns = [desc[0] for desc in cursor.description]
 
-    # Convert to list of dictionaries
+    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
-    return listings
+    return jsonify(listings)
 
-
-@app.route('/db_test_search_cat/<search>')
-def db_test_cat(search):
+@app.route('/search_with_category/<int:category_id>/<search>')
+def search_with_category(category_id, search):
     cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+
+    if search:
+        query = """
+            SELECT * FROM Listings
+            WHERE category = %s AND (title LIKE %s OR item_description LIKE %s);
+        """
+        search_pattern = f"%{search}%"
+        cursor.execute(query, (category_id, search_pattern, search_pattern))
+    else:
+        query = "SELECT * FROM Listings WHERE category = %s;"
+        cursor.execute(query, (category_id,))
+
     rows = cursor.fetchall()
-
-    # Optional: Get column names
     columns = [desc[0] for desc in cursor.description]
-
-    # Convert to list of dictionaries
     listings = [dict(zip(columns, row)) for row in rows]
 
-    return listings
+    return jsonify(listings)
 
+@app.route('/')
+def home():
+    catalog_items = search_without_category("").get_json()
+    return render_template('index.html', catalog_items=catalog_items, search="", item_count=len(catalog_items))
 
+@app.route('/home/<int:category_id>/<search>')
+def home_search_with_category(category_id, search):
 
-@app.route('/db_test_cat')
-def db_get_cat():
-    '''
-    :return: All the diffrent cats in the database
-    '''
-    cursor = conn.cursor()
-    #cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
-    rows = cursor.fetchall()
+    if category_id == 0:
+        catalog_items = search_without_category(search).get_json()
+    else:
+        catalog_items = search_with_category(category_id, search).get_json()
 
-    # Optional: Get column names
-    columns = [desc[0] for desc in cursor.description]
-
-    # Convert to list of dictionaries
-    listings = [dict(zip(columns, row)) for row in rows]
-
-    return listings
-
-
+    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
 
 if __name__ == "__main__":
-    #build_tailwind()
+    # build_tailwind()
     app.run(debug=True)
