@@ -79,6 +79,19 @@ def home():
     catalog_items = search_without_category("").get_json()
     return render_template('index.html', catalog_items=catalog_items, search="", item_count=len(catalog_items))
 
+@app.route('/home/<int:category_id>')
+def home_search_only_category(category_id):
+
+    search = ""
+
+    if category_id == 0:
+        catalog_items = search_without_category(search).get_json()
+    else:
+        catalog_items = search_with_category(category_id, search).get_json()
+
+    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
+
+
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
 
