@@ -30,3 +30,8 @@ Database Username: csc648_user
 Database Password: Csc648!ProjectDB
 
 Database Name: csc648_db
+
+run the following for ssh:
+```
+ssh -i "GenSSH.pem" ubuntu@ec2-3-149-244-100.us-east-2.compute.amazonaws.com
+```
