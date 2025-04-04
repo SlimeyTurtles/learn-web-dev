@@ -16,7 +16,7 @@ team_data = load_team_data()
 # Routes
 @app.route('/')
 def home():
-    return render_template('index.html')
+    return render_template('index.html', )
 
 @app.route('/about/<name>')
 def about_member(name):

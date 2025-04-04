@@ -1,0 +1,114 @@
+<div class="sidebar">
+    <div class="search-bar">
+        <input id="search-input" type="text" placeholder="Search items..." />
+        <button id="search-button" type="button">Search</button>
+    </div>
+    <div class="tags">
+        <h3>Categories:</h3>
+        <ul>
+            <li><label><input type="checkbox" value="Housing" class="category-checkbox" /> Housing</label></li>
+            <li><label><input type="checkbox" value="Furniture" class="category-checkbox" /> Furniture</label></li>
+            <li><label><input type="checkbox" value="Clothes" class="category-checkbox" /> Clothes</label></li>
+            <li><label><input type="checkbox" value="Entertainment" class="category-checkbox" /> Entertainment</label></li>
+            <li><label><input type="checkbox" value="Events" class="category-checkbox" /> Events</label></li>
+            <li><label><input type="checkbox" value="Textbooks" class="category-checkbox" /> Textbooks</label></li>
+            <li><label><input type="checkbox" value="Vehicles" class="category-checkbox" /> Vehicles</label></li>
+        </ul>
+    </div>
+
+    <div class="sort-by">
+        <h3>Sort By:</h3>
+        <ul>
+            <li>
+                <label>
+                    <input type="radio" name="sort-option" value="location" class="sort-radio" />
+                    Location
+                </label>
+            </li>
+            <li>
+                <label>
+                    <input type="radio" name="sort-option" value="price" class="sort-radio" />
+                    Price
+                </label>
+            </li>
+        </ul>
+        <div class="sort-range">
+            <div id="location-range" class="range-input" style="display: none;">
+                <label for="location-input">Enter Location:</label>
+                <input type="text" id="location-input" placeholder="City or ZIP code" />
+            </div>
+            <div id="price-range" class="range-input" style="display: none;">
+                <label for="price-min">Min Price:</label>
+                <input type="number" id="price-min" placeholder="0" />
+                <label for="price-max">Max Price:</label>
+                <input type="number" id="price-max" placeholder="1000" />
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.sort-radio').forEach(radio => {
+            radio.addEventListener('change', function () {
+                document.querySelectorAll('.range-input').forEach(input => input.style.display = 'none');
+                if (this.value === 'location') {
+                    document.getElementById('location-range').style.display = 'block';
+                } else if (this.value === 'price') {
+                    document.getElementById('price-range').style.display = 'block';
+                }
+            });
+        });
+    </script>
+</div>
+
+<script>
+    document.getElementById('search-button').addEventListener('click', function () {
+        const searchQuery = document.getElementById('search-input').value;
+        const selectedCategories = Array.from(document.querySelectorAll('.category-checkbox:checked'))
+            .map(checkbox => checkbox.value);
+
+        const requestData = {
+            search: searchQuery,
+            categories: selectedCategories
+        };
+
+        console.log('API Request Data:', requestData);
+        // You can replace the console.log with an actual API request using fetch or another method
+    });
+</script>
+
+<style>
+    .sidebar {
+        width: 250px;
+        padding: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+    .search-bar {
+        margin-bottom: 20px;
+    }
+    .search-bar input {
+        width: calc(100% - 60px);
+        padding: 5px;
+        margin-right: 5px;
+    }
+    .search-bar button {
+        padding: 5px 10px;
+    }
+    .tags h3 {
+        margin-bottom: 10px;
+    }
+    .tags ul {
+        list-style: none;
+        padding: 0;
+    }
+    .tags ul li {
+        margin-bottom: 5px;
+    }
+    .tags ul li label {
+        cursor: pointer;
+    }
+    .tags ul li input[type="checkbox"] {
+        margin-right: 5px;
+    }
+</style>
