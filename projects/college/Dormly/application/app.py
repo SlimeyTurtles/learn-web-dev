@@ -18,6 +18,17 @@ team_data = load_team_data()
 
 # Routes
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        # Handle form submission (e.g., authenticate user)
+        email = request.form['email']
+        password = request.form['password']
+        # Add logic for authenticating the user here
+        return "Login successful"  # Replace with redirect or error message
+
+    return render_template('login.html')
+
 @app.route('/about/<name>')
 def about_member(name):
     member = team_data[name]
