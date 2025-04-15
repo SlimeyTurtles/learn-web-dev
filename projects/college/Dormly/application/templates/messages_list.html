@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block head %}
+  <title>Messages</title>
+  <style>
+    .chat-list-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .chat-user {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+      transition: background-color 0.2s;
+    }
+    .chat-user:hover {
+      background-color: #f1f5f9;
+    }
+    .user-info h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .user-info p {
+      font-size: 0.875rem;
+      color: #718096;
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div class="chat-list-container">
+    <h1 class="text-2xl font-bold mb-4">Messages</h1>
+
+    <a href="/messages/1">
+      <div class="chat-user">
+        <div class="user-info">
+          <h2>Jane Doe</h2>
+          <p>Last message preview here...</p>
+        </div>
+        <span class="text-sm text-gray-400">2h ago</span>
+      </div>
+    </a>
+
+    <a href="/messages/2">
+      <div class="chat-user">
+        <div class="user-info">
+          <h2>John Smith</h2>
+          <p>Are you still selling the chair?</p>
+        </div>
+        <span class="text-sm text-gray-400">1d ago</span>
+      </div>
+    </a>
+
+  </div>
+{% endblock %}
