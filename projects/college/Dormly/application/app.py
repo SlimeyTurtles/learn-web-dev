@@ -1,3 +1,4 @@
+import os
 from flask import Flask, abort, json, render_template, jsonify, request
 import subprocess
 
@@ -37,6 +38,8 @@ def about_member(name):
     else:
         abort(404)
 
+# SEARCH AND HOME FUNCTIONS
+
 @app.route('/search/<search>')
 def search_without_category(search):
     cursor = conn.cursor()
@@ -73,29 +76,28 @@ def search_with_category(category_id, search):
 
 @app.route('/')
 def home():
-    catalog_items = search_without_category("").get_json()
-    return render_template('index.html', catalog_items=catalog_items, search="", item_count=len(catalog_items))
+    return home_search_with_category(0, "")
 
 @app.route('/home/<int:category_id>')
 def home_search_only_category(category_id):
-
-    search = ""
-
-    if category_id == 0:
-        catalog_items = search_without_category(search).get_json()
-    else:
-        catalog_items = search_with_category(category_id, search).get_json()
-
-    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
+    return home_search_with_category(category_id, "")
 
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
 
+    # Adds the category id (enum where 0 is all categories)
     if category_id == 0:
         catalog_items = search_without_category(search).get_json()
     else:
         catalog_items = search_with_category(category_id, search).get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
 
     return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
 
