@@ -37,29 +37,15 @@ def about_member(name):
     else:
         abort(404)
 
-# Tailwind CSS build command
-
-# def build_tailwind():
-#     try:
-#         subprocess.run(
-#             ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-#             check=True,
-#             shell =True
-#         )
-#         print("✅ Tailwind CSS built successfully!")
-#     except subprocess.CalledProcessError as e:
-#         print(f"❌ Error building Tailwind CSS: {e}")
-
 @app.route('/search/<search>')
 def search_without_category(search):
     cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    search_pattern = f"%{search}%"
+    cursor.execute("SELECT * FROM Listings WHERE title LIKE %s OR item_description LIKE %s;", (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
-    # Get column names
     columns = [desc[0] for desc in cursor.description]
 
-    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
     return jsonify(listings)
