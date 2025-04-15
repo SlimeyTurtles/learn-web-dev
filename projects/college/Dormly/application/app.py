@@ -38,6 +38,14 @@ def about_member(name):
     else:
         abort(404)
 
+@app.route('/messages')
+def messages():
+    return render_template("messages_list.html")
+
+@app.route('/messages/<int:message_id>')
+def message(message_id):
+    return render_template("message_thread.html")
+
 # SEARCH AND HOME FUNCTIONS
 
 @app.route('/search/<search>')
