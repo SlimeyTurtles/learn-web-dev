@@ -1,0 +1,17 @@
+<div class="catalog-items container">
+    {% for item in catalog_items %}
+        {% include 'components/catalog-box.html' %}
+    {% endfor %}
+</div>
+
+<style>
+    .catalog-items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 50px;
+        width: 1000px;
+        margin: 0;
+    }
+</style>

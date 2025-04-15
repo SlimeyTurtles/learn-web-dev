@@ -23,9 +23,10 @@
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
 
     <!-- Navbar -->
-    <nav class="container flex flex-row justify-between">
+    <nav class="flex flex-col">
+    <div class="container flex flex-row justify-between">
         <a class="btn btn-secondary" role="button" href="/">Home</a>
-        
+
         <div class="right-bar">
             <a class="btn btn-secondary" role="button" href="/login">Login</a>
             <div class="dropdown show">
@@ -42,6 +43,9 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <p class="subtext">SFSU Software Engineering Project CSC 648-848, Spring 2025. For Demonstration Only</p>
     </nav>
 
     <!-- Jinja2 -->
@@ -57,5 +61,12 @@
         justify-content: space-between;
         align-items: center;
         gap: 10px;
+    }
+
+    .subtext {
+        font-size: 0.8rem;
+        color: #6c757d;
+        text-align: center;
+        margin-top: -10px;
     }
 </style>

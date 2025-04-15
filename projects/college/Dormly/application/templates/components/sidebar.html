@@ -1,4 +1,4 @@
-<div class="sidebar">
+<div class="">
     <div class="search-bar">
         <input id="search-input" type="text" placeholder="Search items..." value="{{ search }}"/>
         <button id="search-button" type="button">Search</button>
@@ -6,13 +6,13 @@
     <div class="tags">
         <h3>Categories:</h3>
         <select id="category-dropdown" class="category-dropdown">
-            <option value="0" disabled selected>Select a category</option>
-            <option value="1">Rent</option>
-            <option value="2">Furniture</option>
-            <option value="3">Clothes</option>
-            <option value="4">Electronics</option>
-            <option value="5">Entertainment</option>
-            <option value="6">Events</option>
+            <option value="0" {{ 'selected' if category_id == 0 else '' }}>All</option>
+            <option value="1" {{ 'selected' if category_id == 1 else '' }}>Rent</option>
+            <option value="2" {{ 'selected' if category_id == 2 else '' }}>Furniture</option>
+            <option value="3" {{ 'selected' if category_id == 3 else '' }}>Clothes</option>
+            <option value="4" {{ 'selected' if category_id == 4 else '' }}>Electronics</option>
+            <option value="5" {{ 'selected' if category_id == 5 else '' }}>Entertainment</option>
+            <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
         </select>
     </div>
 </div>
@@ -56,10 +56,16 @@
     .search-bar input {
         width: calc(100% - 60px);
         padding: 5px;
-        margin-right: 5px;
+        margin: 5px;
+        border-radius: 5px;
+        border: 1px solid #000;
     }
     .search-bar button {
         padding: 5px 10px;
+        margin: 5px;
+        background-color: grey;
+        border-radius: 5px;
+        color: white;
     }
     .tags h3 {
         margin-bottom: 10px;

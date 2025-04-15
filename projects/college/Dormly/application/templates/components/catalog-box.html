@@ -1,0 +1,52 @@
+<div class="container catalog-box">
+    <img class="catalog-image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+    <div class="catalog--title">
+        <h3>{{ item.title }}</h3>
+        <p>${{ item.price }}</p>
+    </div>
+    <p>{{ item.item_description }}</p>
+</div>
+
+<style>
+    .catalog-box {
+        width: 250px;
+        height: 300px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+        text-align: center;
+        margin: auto;
+    }
+
+    .catalog-image {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    .catalog--title {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    
+    .catalog--title h3 {
+        font-size: 1em;
+        margin: 10px 0;
+        text-align: left;
+    }
+
+    .catalog--title p {
+        margin: 0;
+        font-size: 0.9em;
+        text-align: right;
+        padding-top: 10px;
+    }
+
+    .catalog-box p {
+        text-align: left;
+    }
+
+</style>

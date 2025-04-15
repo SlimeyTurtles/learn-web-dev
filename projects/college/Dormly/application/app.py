@@ -107,7 +107,11 @@ def home_search_with_category(category_id, search):
         if not os.path.isfile(image_path):
             item["image_path"] = os.path.join('images', 'notfound.png')
 
-    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
+    return render_template('index.html', 
+                           catalog_items=catalog_items, 
+                           search=search, 
+                           category_id=category_id, 
+                           item_count=len(catalog_items))
 
 if __name__ == "__main__":
     # build_tailwind()
