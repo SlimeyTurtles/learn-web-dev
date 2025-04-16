@@ -30,6 +30,18 @@ def login():
 
     return render_template('login.html')
 
+
+@app.route('/sign_up', methods=['GET', 'POST'])
+def sign_up():
+    if request.method == 'POST':
+        # Handle form submission (e.g., authenticate user)
+        email = request.form['email']
+        password = request.form['password']
+        # Add logic for authenticating the user here
+        return "Login successful"  # Replace with redirect or error message
+
+    return render_template('sign_up.html')
+
 @app.route('/about/<name>')
 def about_member(name):
     member = team_data[name]
