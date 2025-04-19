@@ -1,52 +1,49 @@
-<div class="container catalog-box">
-    <img class="catalog-image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
-    <div class="catalog--title">
-        <h3>{{ item.title }}</h3>
-        <p>${{ item.price }}</p>
+<div class="catalog-box">
+    <img class="catalog-box--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+    <div class="catalog--banner">
+        <p class="catalog--banner--title">{{ item.title }}</h3>
+        <p class="catalog--banner--price">${{ item.price }}</p>
     </div>
-    <p>{{ item.item_description }}</p>
+    <p class="catalog--location">Mary Park Hall</p>
 </div>
 
 <style>
     .catalog-box {
-        width: 250px;
-        height: 300px;
+        width: 300px;
         padding: 10px;
-        border: 1px solid #ccc;
         border-radius: 5px;
-        background-color: #f9f9f9;
-        text-align: center;
-        margin: auto;
     }
 
-    .catalog-image {
+    .catalog-box--image {
         width: 100%;
-        height: 150px;
+        height: 200px;
         object-fit: cover;
         border-radius: 5px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     }
 
-    .catalog--title {
+    .catalog--banner {
+        margin-top: 5px;
+        font-weight: 600;
+        font-size: 20px;
         display: flex;
         justify-content: space-between;
-        gap: 10px;
     }
     
-    .catalog--title h3 {
-        font-size: 1em;
-        margin: 10px 0;
+    .catalog--banner--title {
         text-align: left;
-    }
-
-    .catalog--title p {
         margin: 0;
-        font-size: 0.9em;
-        text-align: right;
-        padding-top: 10px;
     }
 
-    .catalog-box p {
+    .catalog--banner--price {
+        text-align: right;
+        margin: 0;
+    }
+
+    .catalog--location {
         text-align: left;
+        font-weight: 600;
+        color: grey;
     }
 
 </style>

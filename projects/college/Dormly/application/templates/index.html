@@ -5,14 +5,10 @@
 {% endblock %}
 
 {% block body %}
-        
+    
         <div class="container-home">
 
-            <div class="container home-sidebar">
-                <h3>CSC 648 Spring 25 Team 12</h3>
-                <p>Item Count: {{ item_count }}</p>
-                {% include 'components/sidebar.html' %}
-            </div>
+            {% include 'components/sidebar.html' %}
             
             <!-- Catalog Items -->
             {% include 'components/catalog-items.html' %}
@@ -24,14 +20,7 @@
         .container-home {
             display: flex;
             flex-direction: row;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .home-sidebar {
-            margin: 0;
-            width: 300px;
-            padding: 10px;
+            gap: 50px;
         }
     </style>
 

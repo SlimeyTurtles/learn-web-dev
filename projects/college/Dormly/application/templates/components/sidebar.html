@@ -1,8 +1,35 @@
-<div class="">
-    <div class="search-bar">
-        <input id="search-input" type="text" placeholder="Search items..." value="{{ search }}"/>
-        <button id="search-button" type="button">Search</button>
+<div class="sidebar">
+
+    <div class="sidebar--group">
+        <div class="sidebar--option" onclick="window.location.href='/'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/home.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Home</p>
+        </div>
+        <div class="sidebar--option" onclick="window.location.href='/popular'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/sparkles.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Popular</p>
+        </div>
+        <div class="sidebar--option" onclick="window.location.href='/friends'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/user.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Friends</p>
+        </div>
     </div>
+
+    <hr class="sidebar--divider">
+
+    <div class="sidebar--group">
+        <div class="sidebar--option" onclick="window.location.href='/saved'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/bookmark.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Saved</p>
+        </div>
+        <div class="sidebar--option" onclick="window.location.href='/listings'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/square-plus.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">My Listings</p>
+        </div>
+    </div>
+
+    <hr class="sidebar--divider">
+
     <div class="tags">
         <h3>Categories:</h3>
         <select id="category-dropdown" class="category-dropdown">
@@ -15,6 +42,8 @@
             <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
         </select>
     </div>
+
+    <p>{{ item_count }}</p>
 </div>
 
 <script>
@@ -35,6 +64,41 @@
 </script>
 
 <style>
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 200px;
+        margin-left: 20px;
+        gap: 15px;
+    }
+
+    .sidebar--group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar--option {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        gap: 15px;
+    }
+
+    .sidebar--option--icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sidebar--option--text {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .sidebar--divider {
+        border: 1px solid #ccc;
+        margin: 10px 0;
+    }
+    
     .category-dropdown {
         width: 100%;
         padding: 5px;
@@ -43,44 +107,5 @@
         border-radius: 5px;
         background-color: #fff;
     }
-    .sidebar {
-        width: 250px;
-        padding: 15px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        background-color: #f9f9f9;
-    }
-    .search-bar {
-        margin-bottom: 20px;
-    }
-    .search-bar input {
-        width: calc(100% - 60px);
-        padding: 5px;
-        margin: 5px;
-        border-radius: 5px;
-        border: 1px solid #000;
-    }
-    .search-bar button {
-        padding: 5px 10px;
-        margin: 5px;
-        background-color: grey;
-        border-radius: 5px;
-        color: white;
-    }
-    .tags h3 {
-        margin-bottom: 10px;
-    }
-    .tags ul {
-        list-style: none;
-        padding: 0;
-    }
-    .tags ul li {
-        margin-bottom: 5px;
-    }
-    .tags ul li label {
-        cursor: pointer;
-    }
-    .tags ul li input[type="checkbox"] {
-        margin-right: 5px;
-    }
+    
 </style>

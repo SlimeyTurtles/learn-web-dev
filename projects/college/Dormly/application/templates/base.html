@@ -19,56 +19,54 @@
 </head>
 <body>
 
-    <!-- Bootstap Javascript -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+    {% include 'components/navbar.html' %}
 
-    <!-- Navbar -->
-    <nav class="flex flex-col">
-    <div class="container flex flex-row justify-between">
-        <a class="btn btn-secondary" role="button" href="/">Home</a>
-
-        <div class="right-bar">
-            <a class="btn btn-secondary" role="button" href="/login">Login</a>
-            <div class="dropdown show">
-                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    About
-                </a>
-
-                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
-                    <a class="dropdown-item" href="/about/matthew">Team Lead: Matthew</a>
-                    <a class="dropdown-item" href="/about/avinh">Front-End Lead: Avinh</a>
-                    <a class="dropdown-item" href="/about/jermaine">Back-End Lead: Jermaine</a>
-                    <a class="dropdown-item" href="/about/andrew">Database Manager: Andrew</a>
-                    <a class="dropdown-item" href="/about/gabriel">GitHub Master: Gabriel</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <p class="subtext">SFSU Software Engineering Project CSC 648-848, Spring 2025. For Demonstration Only</p>
-    </nav>
-
-    <!-- Jinja2 -->
     {% block body %}{% endblock %}
+    
+    {% include 'components/footer.html' %}
 
 </body>
 </html>
 
 <style>
-    .right-bar {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
+    
+    .body {
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        color: #3E362E;
+
+        background-color: #E7DECF;
     }
 
-    .subtext {
-        font-size: 0.8rem;
-        color: #6c757d;
-        text-align: center;
-        margin-top: -10px;
+    .sen-400 {  /* Regular */ 
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
     }
+
+    .sen-500 {  /* Medium */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    .sen-600 {  /* Semibold */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+    }
+
+    .sen-700 {  /* Bold */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+
 </style>
