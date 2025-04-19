@@ -50,7 +50,7 @@ def about_member(name):
     else:
         abort(404)
 
-@app.route('/messages')
+@app.route('/friends')
 def messages():
     return render_template("messages_list.html")
 
