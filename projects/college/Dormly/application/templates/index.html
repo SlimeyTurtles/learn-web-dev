@@ -6,22 +6,6 @@
 
 {% block body %}
     
-        <div class="container-home">
-
-            {% include 'components/sidebar.html' %}
-            
-            <!-- Catalog Items -->
-            {% include 'components/catalog-items.html' %}
-        </div>
-    </div>
-
-    <style>
-
-        .container-home {
-            display: flex;
-            flex-direction: row;
-            gap: 50px;
-        }
-    </style>
+    {% include 'components/catalog-items.html' %}
 
 {% endblock %}

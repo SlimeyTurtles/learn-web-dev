@@ -58,6 +58,26 @@ def messages():
 def message(message_id):
     return render_template("message_thread.html")
 
+@app.route('/listing/<int:listing_id>')
+def listing(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Adds the not found image if the image path is not found
+        image_path = os.path.join('static', listing["image_path"])
+
+        if not os.path.isfile(image_path):
+            listing["image_path"] = os.path.join('images', 'notfound.png')
+
+        return render_template("listing.html", item=listing)
+    else:
+        abort(404)
+
 # SEARCH AND HOME FUNCTIONS
 
 @app.route('/search/<search>')

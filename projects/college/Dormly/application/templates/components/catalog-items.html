@@ -1,6 +1,8 @@
 <div class="catalog-items">
     {% for item in catalog_items %}
-        {% include 'components/catalog-box.html' %}
+        <div onclick="window.location.href='/listing/{{ item.listing_id }}'" class="catalog-item">
+            {% include 'components/catalog-box.html' %}
+        </div>
     {% endfor %}
 </div>
 
@@ -12,5 +14,9 @@
         justify-content: flex-start;
         gap: 15px;
         width: 100%;
+    }
+
+    .catalog-item {
+        cursor: pointer;
     }
 </style>

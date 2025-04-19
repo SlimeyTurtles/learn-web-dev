@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/output.css') }}">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
 
@@ -21,15 +20,23 @@
 
     {% include 'components/navbar.html' %}
 
-    {% block body %}{% endblock %}
-    
+    <div class="home">
+        {% include 'components/sidebar.html' %}
+        {% block body %}{% endblock %}
+    </div>
+        
     {% include 'components/footer.html' %}
 
 </body>
 </html>
 
 <style>
-    
+    .home {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+    }
+
     .body {
         font-family: "Sen", sans-serif;
         font-optical-sizing: auto;
