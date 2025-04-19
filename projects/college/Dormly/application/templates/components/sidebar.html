@@ -42,7 +42,6 @@
             <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
         </select>
     </div>
-
     <p>{{ item_count }}</p>
 </div>
 
@@ -53,9 +52,9 @@
 
         if (searchQuery && selectedCategory) {
             window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
-        } else if (searchQuery && !selectedCategory) {
+        } else if (searchQuery) {
             window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
-        } else if (!searchQuery && selectedCategory) {
+        } else if (selectedCategory) {
             window.location.href = `/home/${selectedCategory}`;
         } else {
             window.location.href = '/';
@@ -67,7 +66,7 @@
     .sidebar {
         display: flex;
         flex-direction: column;
-        width: 200px;
+        min-width: 175px;
         margin-left: 20px;
         gap: 15px;
     }
