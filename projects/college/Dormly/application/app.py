@@ -78,6 +78,10 @@ def listing(listing_id):
     else:
         abort(404)
 
+@app.route('/create-listing', methods=['GET', 'POST'])
+def create_listing():
+    return render_template("create-listing.html")
+
 # SEARCH AND HOME FUNCTIONS
 
 @app.route('/search/<search>')
