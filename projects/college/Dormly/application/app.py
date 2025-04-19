@@ -31,8 +31,8 @@ def login():
     return render_template('login.html')
 
 
-@app.route('/sign_up', methods=['GET', 'POST'])
-def sign_up():
+@app.route('/register', methods=['GET', 'POST'])
+def register():
     if request.method == 'POST':
         # Handle form submission (e.g., authenticate user)
         email = request.form['email']
@@ -40,7 +40,7 @@ def sign_up():
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
-    return render_template('sign_up.html')
+    return render_template('register.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -50,13 +50,37 @@ def about_member(name):
     else:
         abort(404)
 
-@app.route('/messages')
+@app.route('/friends')
 def messages():
-    return render_template("messages_list.html")
+    return render_template("messages.html")
 
 @app.route('/messages/<int:message_id>')
 def message(message_id):
-    return render_template("message_thread.html")
+    return render_template("message.html")
+
+@app.route('/listing/<int:listing_id>')
+def listing(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Adds the not found image if the image path is not found
+        image_path = os.path.join('static', listing["image_path"])
+
+        if not os.path.isfile(image_path):
+            listing["image_path"] = os.path.join('images', 'notfound.png')
+
+        return render_template("listing.html", item=listing)
+    else:
+        abort(404)
+
+@app.route('/create-listing', methods=['GET', 'POST'])
+def create_listing():
+    return render_template("create-listing.html")
 
 # SEARCH AND HOME FUNCTIONS
 

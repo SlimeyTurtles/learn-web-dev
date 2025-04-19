@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Tailwind CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles/output.css') }}">
 
     <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
 
     <!-- Bootstrap -->
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
-    <title>CSC 648</title>
+    <!-- <title>CSC 648</title> -->
 
     <!-- Jinja2 -->
     {% block head %}{% endblock %}
@@ -21,15 +20,19 @@
 
     {% include 'components/navbar.html' %}
 
-    {% block body %}{% endblock %}
-    
+    <div class="home">
+        {% include 'components/sidebar.html' %}
+        <div class="content">
+            {% block body %}{% endblock %}
+        </div>
+    </div>
+        
     {% include 'components/footer.html' %}
 
 </body>
 </html>
 
 <style>
-    
     .body {
         font-family: "Sen", sans-serif;
         font-optical-sizing: auto;
@@ -68,5 +71,13 @@
         font-style: normal;
     }
 
+    .home {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+    }
 
+    .content {
+        min-height: 80vh;
+    }
 </style>

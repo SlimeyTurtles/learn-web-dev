@@ -5,7 +5,7 @@
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/home.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Home</p>
         </div>
-        <div class="sidebar--option" onclick="window.location.href='/popular'">
+        <div class="sidebar--option" onclick="window.location.href='/home/0'">
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/sparkles.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Popular</p>
         </div>
@@ -22,7 +22,7 @@
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/bookmark.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Saved</p>
         </div>
-        <div class="sidebar--option" onclick="window.location.href='/listings'">
+        <div class="sidebar--option" onclick="window.location.href='/create-listing'">
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/square-plus.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">My Listings</p>
         </div>
@@ -42,7 +42,6 @@
             <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
         </select>
     </div>
-
     <p>{{ item_count }}</p>
 </div>
 
@@ -53,9 +52,9 @@
 
         if (searchQuery && selectedCategory) {
             window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
-        } else if (searchQuery && !selectedCategory) {
+        } else if (searchQuery) {
             window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
-        } else if (!searchQuery && selectedCategory) {
+        } else if (selectedCategory) {
             window.location.href = `/home/${selectedCategory}`;
         } else {
             window.location.href = '/';
@@ -67,7 +66,7 @@
     .sidebar {
         display: flex;
         flex-direction: column;
-        width: 200px;
+        min-width: 175px;
         margin-left: 20px;
         gap: 15px;
     }
