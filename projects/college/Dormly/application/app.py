@@ -19,6 +19,14 @@ team_data = load_team_data()
 
 # Routes
 
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        # Handle Logic for resetting the password
+        return "Password has been reset"
+    return render_template('forgot-password.html')
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
