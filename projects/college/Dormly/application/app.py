@@ -3,6 +3,7 @@ from flask import Flask, abort, json, render_template, jsonify, request
 import subprocess
 
 import scripts.db as db
+from scripts.events import sfsu_events
 
 print('from app')
 
@@ -137,7 +138,7 @@ def home_search_only_category(category_id):
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
-
+    events = sfsu_events()
     # Adds the category id (enum where 0 is all categories)
     if category_id == 0:
         catalog_items = search_without_category(search).get_json()
@@ -155,7 +156,14 @@ def home_search_with_category(category_id, search):
                            catalog_items=catalog_items, 
                            search=search, 
                            category_id=category_id, 
-                           item_count=len(catalog_items))
+                           item_count=len(catalog_items),
+                           events=events
+                           )
+
+@app.route('/event_test')
+def show_events():
+    events = sfsu_events()
+    return render_template('components/sfsu_events.html', events=events)
 
 if __name__ == "__main__":
     # build_tailwind()
