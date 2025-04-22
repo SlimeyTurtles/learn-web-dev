@@ -1,8 +1,11 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request
+from flask import Flask, abort, json, render_template, jsonify, request, redirect
 import subprocess
 
+from werkzeug.utils import secure_filename
+
 import scripts.db as db
+from scripts.events import sfsu_events
 
 print('from app')
 
@@ -88,6 +91,44 @@ def listing(listing_id):
 
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
+    if request.method == 'POST':
+        try:
+            # Form data
+            title = request.form['title']
+            price = float(request.form['price'])
+            description = request.form['description']
+            location = request.form['location']
+            category = request.form['tags']
+            seller = "example@sfsu.edu"  # Replace with session-based user
+            is_sold = 0
+            image_path = '/static/images/notfound.png'
+            # Hold off on Image handling
+            # image_file = request.files['image']
+            # if image_file and image_file.filename:
+            #     filename = secure_filename(image_file.filename)
+            #     upload_dir = os.path.join('static', 'images')
+            #     os.makedirs(upload_dir, exist_ok=True)
+            #     image_path = os.path.join('uploads', filename)  # store relative path
+            #     image_file.save(os.path.join('static', image_path))
+            # else:
+            #     image_path = 'images/notfound.png'  # default fallback if needed
+
+            # Save to DB
+            cursor = conn.cursor()
+            query = """
+                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
+                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
+                """
+            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+            conn.commit()
+            cursor.close()
+
+            return redirect('/home/0')
+
+        except Exception as e:
+            print("Error creating listing:", e)
+            return "An error occurred while creating the listing.", 500
+
     return render_template("create-listing.html")
 
 # SEARCH AND HOME FUNCTIONS
@@ -137,7 +178,7 @@ def home_search_only_category(category_id):
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
-
+    events = sfsu_events()
     # Adds the category id (enum where 0 is all categories)
     if category_id == 0:
         catalog_items = search_without_category(search).get_json()
@@ -155,7 +196,14 @@ def home_search_with_category(category_id, search):
                            catalog_items=catalog_items, 
                            search=search, 
                            category_id=category_id, 
-                           item_count=len(catalog_items))
+                           item_count=len(catalog_items),
+                           events=events
+                           )
+
+@app.route('/event_test')
+def show_events():
+    events = sfsu_events()
+    return render_template('components/sfsu_events.html', events=events)
 
 if __name__ == "__main__":
     # build_tailwind()
