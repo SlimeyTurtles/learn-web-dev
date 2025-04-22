@@ -49,12 +49,19 @@
     .my-navbar--left--logo {
         width: 22px;
         height: 22px;
+        transition: transform 0.2s ease;
     }
 
     .my-navbar--left--title {
         font-size: 24px;
         align-self: center;
         margin: 0;
+        transition: transform 0.2s ease;
+    }
+
+    .my-navbar--left--logo:hover,
+    .my-navbar--left--title:hover {
+        transform: scale(1.03);
     }
 
     .my-navbar--center {
