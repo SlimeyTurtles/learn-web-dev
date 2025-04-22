@@ -1,18 +1,20 @@
-<nav class="navbar">
-    <div class="navbar--left">
-        <img class="navbar--left--logo" src="{{ url_for('static', filename='icons/menu-burger.svg') }}" alt="menu-burger">
-        <h3 class="navbar--left--title sen-700" onclick="window.location.href='/'">Dormly</h3>
+<!-- Everything is my-navbar instead of navbar to resolve css conflict with bootstrap -->
+
+<nav class="my-navbar">
+    <div class="my-navbar--left">
+        <img class="my-navbar--left--logo" src="{{ url_for('static', filename='icons/menu-burger.svg') }}" alt="menu-burger">
+        <h3 class="my-navbar--left--title sen-700" onclick="window.location.href='/'">Dormly</h3>
     </div>
 
-    <div class="navbar--center">
-        <input id="search-input" type="text" class="navbar--center--searchbar" placeholder="Search..." value="{{ search }}">
-        <img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="navbar--center--search-icon">
+    <div class="my-navbar--center">
+        <input id="search-input" type="text" class="my-navbar--center--searchbar" placeholder="Search..." value="{{ search }}">
+        <img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="my-navbar--center--search-icon">
     </div>
 
-    <div class="navbar--right">
+    <div class="my-navbar--right">
         <div class="dropdown">
-            <h3 class="navbar--right--menu sen-700 dropdown-toggle" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <h3 class="my-navbar--right--menu sen-700 dropdown-toggle" id="my-navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/login">Login</a></li>
                 <li><a class="dropdown-item" href="/register">Register</a></li>
                 <li><a class="dropdown-item" href="/about">About</a></li>
@@ -26,7 +28,7 @@
 
 <style>
 
-    .navbar {
+    .my-navbar {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
@@ -35,7 +37,7 @@
         margin-bottom: 30px;
     }
 
-    .navbar--left {
+    .my-navbar--left {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -44,18 +46,18 @@
         cursor: pointer;
     }
 
-    .navbar--left--logo {
+    .my-navbar--left--logo {
         width: 22px;
         height: 22px;
     }
 
-    .navbar--left--title {
+    .my-navbar--left--title {
         font-size: 24px;
         align-self: center;
         margin: 0;
     }
 
-    .navbar--center {
+    .my-navbar--center {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -67,7 +69,7 @@
         width: fit-content;
     }
 
-    .navbar--center--searchbar {
+    .my-navbar--center--searchbar {
         background-color: black;
         color: white;
         border: none;
@@ -77,19 +79,19 @@
         width: 600px;
     }
 
-    .navbar--center--search-icon {
+    .my-navbar--center--search-icon {
         width: 22px;
         height: 22px;
         position: relative;
         right: 30px;
     }
 
-    .navbar--center--searchbar::placeholder {
+    .my-navbar--center--searchbar::placeholder {
         color: white;
         opacity: 0.7;
     }
 
-    .navbar--right {
+    .my-navbar--right {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -97,7 +99,7 @@
         gap: 15px;
     }
 
-    .navbar--right--menu {
+    .my-navbar--right--menu {
         font-size: 24px;
         margin: 0;
     }
