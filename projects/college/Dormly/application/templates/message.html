@@ -14,6 +14,7 @@
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 
       position: absolute;
+      max-height: calc(100vh - 200px);
       left: 50%;
       transform: translateX(-50%);
       width: fit-content;
@@ -59,6 +60,23 @@
       padding: 0.5rem 1rem;
       border-radius: 0.5rem;
     }
+    .rating-container {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .stars {
+      display: inline-block;
+      font-size: 2rem;
+      color: #cbd5e0;
+      cursor: pointer;
+    }
+    .star:hover,
+    .star.hovered,
+    .star.selected {
+      color: #ffc107;
+    }
   </style>
 {% endblock %}
 
@@ -84,4 +102,37 @@
       <button>Send</button>
     </div>
   </div>
+  <div class="rating-container">
+    <p>Rate the Seller:</p>
+      <div class="stars" id="star-rating">
+        <span class="star" data-value="1">&#9733;</span>
+        <span class="star" data-value="2">&#9733;</span>
+        <span class="star" data-value="3">&#9733;</span>
+        <span class="star" data-value="4">&#9733;</span>
+        <span class="star" data-value="5">&#9733;</span>
+      </div>
+  </div>
+
+  <!--So the stars will stay lit when hovered and clicked-->
+  <script>
+    const stars = document.querySelectorAll('#star-rating .star');
+    let selectedRating = 0;
+
+    stars.forEach((star, idx) => {
+      star.addEventListener('mouseover', () => {
+        stars.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
+      });
+
+      star.addEventListener('mouseout', () => {
+        stars.forEach((s, i) => s.classList.toggle('hovered', false));
+      });
+
+      star.addEventListener('click', () => {
+        selectedRating = idx + 1;
+        stars.forEach((s, i) => s.classList.toggle('selected', i < selectedRating));
+        console.log('Rated:', selectedRating);
+      });
+    });
+  </script>
+
 {% endblock %}
