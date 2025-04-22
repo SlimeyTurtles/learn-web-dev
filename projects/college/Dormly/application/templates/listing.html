@@ -53,6 +53,19 @@
             color: #3E362E;
             margin-top: 10px;
         }
+        .chat-button {
+            margin-top: 15px;
+            background-color: #3182ce;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 600;
+            width: fit-content;
+        }
+        .chat-button:hover {
+            background-color: #2563aa;
+        }
     </style>
 
 {% endblock %}
@@ -69,6 +82,9 @@
                 </div>
                 <p class="catalog--right--location">Mary Park Hall</p>
                 <p class="catalog--right--description">{{ item.item_description }}</p>
+
+                <!-- For the Message user box-->
+                <a href="/messages/1" class="chat-button">Message Seller</a>
             </div>
         </div>
     </div>
