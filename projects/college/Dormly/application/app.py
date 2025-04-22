@@ -24,7 +24,7 @@ def forgot_password():
     if request.method == 'POST':
         # Handle Logic for resetting the password
         return "Password has been reset"
-    return render_template('forgot-password.html')
+    return render_template('forgot-password.html', user_logged_in=True)
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -36,7 +36,7 @@ def login():
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
-    return render_template('login.html')
+    return render_template('login.html', user_logged_in=True)
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -48,23 +48,23 @@ def register():
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
-    return render_template('register.html')
+    return render_template('register.html', user_logged_in=True)
 
 @app.route('/about/<name>')
 def about_member(name):
     member = team_data[name]
     if member:
-        return render_template("about.html", member=member)
+        return render_template("about.html", member=member, user_logged_in=True)
     else:
         abort(404)
 
 @app.route('/friends')
 def messages():
-    return render_template("messages.html")
+    return render_template("messages.html", user_logged_in=True)
 
 @app.route('/messages/<int:message_id>')
 def message(message_id):
-    return render_template("message.html")
+    return render_template("message.html", user_logged_in=True)
 
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
@@ -82,7 +82,7 @@ def listing(listing_id):
         if not os.path.isfile(image_path):
             listing["image_path"] = os.path.join('images', 'notfound.png')
 
-        return render_template("listing.html", item=listing)
+        return render_template("listing.html", item=listing, user_logged_in=True)
     else:
         abort(404)
 
@@ -126,7 +126,7 @@ def create_listing():
             print("Error creating listing:", e)
             return "An error occurred while creating the listing.", 500
 
-    return render_template("create-listing.html")
+    return render_template("create-listing.html", user_logged_in=True)
 
 # SEARCH AND HOME FUNCTIONS
 
@@ -190,11 +190,34 @@ def home_search_with_category(category_id, search):
             item["image_path"] = os.path.join('images', 'notfound.png')
 
     return render_template('index.html', 
-                           catalog_items=catalog_items, 
-                           search=search, 
-                           category_id=category_id, 
-                           item_count=len(catalog_items),
-                           events=events
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=True
+                           )
+
+@app.route('/test_unregistered')
+def test_unregistered():
+    events = sfsu_events()
+    # Adds the category id (enum where 0 is all categories)
+    catalog_items = search_without_category("").get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('index.html', 
+                            catalog_items=catalog_items, 
+                            search="", 
+                            category_id=0, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=False
                            )
 
 @app.route('/event_test')

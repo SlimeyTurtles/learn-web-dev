@@ -9,11 +9,18 @@
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/sparkles.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Popular</p>
         </div>
+
+        {% if user_logged_in %}
+        
         <div class="sidebar--option" onclick="window.location.href='/friends'">
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/user.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Friends</p>
         </div>
+
+        {% endif %}
     </div>
+
+    {% if user_logged_in %}
 
     <hr class="sidebar--divider">
 
@@ -27,6 +34,8 @@
             <p class="sidebar--option--text">My Listings</p>
         </div>
     </div>
+
+    {% endif %}
 
     <hr class="sidebar--divider">
 
