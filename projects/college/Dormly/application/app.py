@@ -3,6 +3,7 @@ from flask import Flask, abort, json, render_template, jsonify, request, redirec
 
 import scripts.db as db
 from events import sfsu_events
+from data.messages import messages_data, contacts_data 
 
 print('from app')
 
@@ -60,11 +61,18 @@ def about_member(name):
 
 @app.route('/friends')
 def messages():
-    return render_template("messages.html", user_logged_in=True)
+    return render_template("messages.html",
+                           contacts=contacts_data,
+                           user_logged_in=True
+                          )
 
 @app.route('/messages/<int:message_id>')
-def message(message_id):
-    return render_template("message.html", user_logged_in=True)
+def messages_with_id(message_id):
+    return render_template("messages.html",
+                            contacts=contacts_data,
+                            messages=messages_data[str(message_id)],
+                            user_logged_in=True
+                            )
 
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
