@@ -12,12 +12,21 @@
     </div>
 
     <div class="my-navbar--right">
+        {% if user_logged_in %}
+        <div class="dropdown">
+            <img class="my-navbar--right--profile-picture dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" src="{{ url_for('static', filename='avinh.jpg') }}" alt="profile picture">
+            <ul class="my-navbar--dropdown dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
+                <li><a class="dropdown-item" href="/settings">Settings</a></li>
+                <li><a class="dropdown-item" href="/test_unregistered">Logout</a></li>
+            </ul>
+        </div>
+        {% endif %}
         <div class="dropdown">
             <h3 class="my-navbar--right--menu sen-700 dropdown-toggle" id="my-navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/login">Login</a></li>
                 <li><a class="dropdown-item" href="/register">Register</a></li>
-                <li><a class="dropdown-item" href="/about">About</a></li>
+                <li><a class="dropdown-item" href="/about/matthew">About</a></li>
             </ul>
         </div>
     </div>
@@ -33,7 +42,7 @@
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        padding: 15px 20px;
+        padding: 5px 20px;
         margin-bottom: 30px;
     }
 
@@ -106,8 +115,17 @@
         gap: 15px;
     }
 
+    .my-navbar--right--profile-picture {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
     .my-navbar--right--menu {
         font-size: 24px;
+        height: 45px;
+        align-content: center;
         margin: 0;
     }
 
