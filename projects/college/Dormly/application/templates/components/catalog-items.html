@@ -1,12 +1,18 @@
+<h2 class="catalog-title">Campus Listings</h2>
+
 <div class="catalog-items">
     {% for item in catalog_items %}
-        <div onclick="window.location.href='/listing/{{ item.listing_id }}'" class="catalog-item">
-            {% include 'components/catalog-box.html' %}
-        </div>
+        {% include 'components/catalog-box.html' %}
     {% endfor %}
 </div>
 
 <style>
+    .catalog-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+
     .catalog-items {
         display: flex;
         flex-direction: row;
@@ -14,9 +20,5 @@
         justify-content: flex-start;
         gap: 15px;
         width: 100%;
-    }
-
-    .catalog-item {
-        cursor: pointer;
     }
 </style>

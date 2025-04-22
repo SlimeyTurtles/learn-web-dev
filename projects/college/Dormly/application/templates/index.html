@@ -2,10 +2,20 @@
 
 {% block head %}
     <title>Dormly - Home</title>
+
+    <style>
+        .index--divider {
+            margin: 2rem 0;
+            border: 1px solid #ccc;
+        }
+    </style>
 {% endblock %}
 
 {% block body %}
     {% include 'components/sfsu_events.html' %}
+
+    <hr class="index--divider" />
+
     {% include 'components/catalog-items.html' %}
 
 {% endblock %}

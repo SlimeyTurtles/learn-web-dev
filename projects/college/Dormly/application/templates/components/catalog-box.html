@@ -1,4 +1,4 @@
-<div class="catalog-box">
+<div class="catalog-box" onclick="window.location.href='/listing/{{ item.listing_id }}'">
     <img class="catalog-box--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
     <div class="catalog--banner">
         <p class="catalog--banner--title">{{ item.title }}</h3>
@@ -12,6 +12,7 @@
         width: 300px;
         padding: 10px;
         border-radius: 5px;
+        cursor: pointer;
     }
 
     .catalog-box--image {

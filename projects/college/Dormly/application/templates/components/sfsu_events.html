@@ -6,17 +6,16 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
-<div class="container mt-5">
-    <h1 class="text-center">SFSU Events Happening on Campus</h1>
+<div class="container">
+    <h2 class="text-center mb-3">Campus Events</h2>
 
     <div class="row">
         {% for event in events %}
-        <div class="col-md-6 mb-4">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h4 class="card-title text-center">{{ event.title }}    <a href="{{ event.info_link }}" class="btn btn-primary" target="_blank">More Info</a></h4>
 
-                </div>
+        <div class="catalog-box" onclick="window.open('{{ event.info_link }}', '_blank')">
+            <img class="catalog-box--image" src="{{ event.img_url }}">
+            <div class="catalog--banner">
+                <p class="catalog--banner--title">{{ event.title }}</p>
             </div>
         </div>
         {% endfor %}
@@ -24,3 +23,45 @@
 </div>
 </body>
 </html>
+
+<style>
+    .catalog-box {
+        width: 300px;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .catalog-box--image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 5px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .catalog--banner {
+        margin-top: 5px;
+        font-weight: 600;
+        font-size: 20px;
+        display: flex;
+        justify-content: space-between;
+    }
+    
+    .catalog--banner--title {
+        text-align: left;
+        margin: 0;
+    }
+
+    .catalog--banner--price {
+        text-align: right;
+        margin: 0;
+    }
+
+    .catalog--location {
+        text-align: left;
+        font-weight: 600;
+        color: grey;
+    }
+
+</style>
