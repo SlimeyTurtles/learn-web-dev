@@ -6,10 +6,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
-<div class="container">
-    <h2 class="text-center">Campus Events</h2>
+<div>
+    <h2 class="event-title">Campus Events</h2>
 
-    <div class="row">
+    <div class="event-items">
         {% for event in events %}
 
         <div class="catalog-box" onclick="window.open('{{ event.info_link }}', '_blank')">
@@ -25,11 +25,33 @@
 </html>
 
 <style>
+
+    .event-title {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        text-align: left;
+        padding: 0 10px;
+    }
+    
+    .event-items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+    }
+
     .catalog-box {
         width: 300px;
         padding: 10px;
         border-radius: 5px;
         cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .catalog-box:hover {
+        transform: scale(1.03); /* slightly enlarges the card */
     }
 
     .catalog-box--image {

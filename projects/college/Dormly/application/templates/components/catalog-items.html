@@ -2,7 +2,7 @@
 
 <div class="catalog-items">
     {% for item in catalog_items %}
-        {% include 'components/catalog-box.html' %}
+            {% include 'components/catalog-box.html' %}
     {% endfor %}
 </div>
 
@@ -10,7 +10,8 @@
     .catalog-title {
         font-size: 2rem;
         margin-bottom: 1rem;
-        text-align: center;
+        text-align: left;
+        padding: 0 10px;
     }
 
     .catalog-items {
