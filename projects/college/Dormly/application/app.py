@@ -1,11 +1,8 @@
 import os
 from flask import Flask, abort, json, render_template, jsonify, request, redirect
-import subprocess
-
-from werkzeug.utils import secure_filename
 
 import scripts.db as db
-from scripts.events import sfsu_events
+from events import sfsu_events
 
 print('from app')
 
