@@ -37,7 +37,7 @@ def login():
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
-    return render_template('login.html', user_logged_in=True)
+    return render_template('login.html')
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -49,7 +49,7 @@ def register():
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
-    return render_template('register.html', user_logged_in=True)
+    return render_template('register.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -211,6 +211,57 @@ def home_search_with_category(category_id, search):
                             user_logged_in=True
                            )
 
+@app.route('/popular')
+def popular():
+    category_id = 0
+    search = "a"
+
+    events = sfsu_events()
+    # Adds the category id (enum where 0 is all categories)
+    if category_id == 0:
+        catalog_items = search_without_category(search).get_json()
+    else:
+        catalog_items = search_with_category(category_id, search).get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('index.html', 
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=True
+                           )
+
+@app.route('/saved')
+def saved():
+    category_id = 0
+    search = "w"
+
+    catalog_items = search_without_category(search).get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('saved.html', 
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            user_logged_in=True
+                           )
+
+    
 @app.route('/test_unregistered')
 def test_unregistered():
     events = sfsu_events()
