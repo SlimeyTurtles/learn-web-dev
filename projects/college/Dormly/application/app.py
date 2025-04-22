@@ -1,6 +1,8 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request
+from flask import Flask, abort, json, render_template, jsonify, request, redirect
 import subprocess
+
+from werkzeug.utils import secure_filename
 
 import scripts.db as db
 from scripts.events import sfsu_events
@@ -89,6 +91,44 @@ def listing(listing_id):
 
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
+    if request.method == 'POST':
+        try:
+            # Form data
+            title = request.form['title']
+            price = float(request.form['price'])
+            description = request.form['description']
+            location = request.form['location']
+            category = request.form['tags']
+            seller = "example@sfsu.edu"  # Replace with session-based user
+            is_sold = 0
+            image_path = '/static/images/notfound.png'
+            # Hold off on Image handling
+            # image_file = request.files['image']
+            # if image_file and image_file.filename:
+            #     filename = secure_filename(image_file.filename)
+            #     upload_dir = os.path.join('static', 'images')
+            #     os.makedirs(upload_dir, exist_ok=True)
+            #     image_path = os.path.join('uploads', filename)  # store relative path
+            #     image_file.save(os.path.join('static', image_path))
+            # else:
+            #     image_path = 'images/notfound.png'  # default fallback if needed
+
+            # Save to DB
+            cursor = conn.cursor()
+            query = """
+                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
+                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
+                """
+            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+            conn.commit()
+            cursor.close()
+
+            return redirect('/home/0')
+
+        except Exception as e:
+            print("Error creating listing:", e)
+            return "An error occurred while creating the listing.", 500
+
     return render_template("create-listing.html")
 
 # SEARCH AND HOME FUNCTIONS

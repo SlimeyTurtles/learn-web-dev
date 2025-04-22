@@ -112,7 +112,7 @@
 {% block body %}
 <div class="create-listing">
     <h1 class="create-listing--header">Create a Listing</h1>
-    <form class="create-listing--form" action="/submit-listing" method="POST" enctype="multipart/form-data">
+    <form class="create-listing--form" action="/create-listing" method="POST" enctype="multipart/form-data">
         <div class="create-listing--top">
             <div class="create-listing--left">
                 <label class="create-listing--label">
@@ -150,7 +150,7 @@
                 <label class="create-listing--label">
                     Image
                     <div class="create-listing--dropzone">
-                        <input type="file" name="image" id="image-upload" accept="image/*" required hidden />
+                        <input type="file" name="image" id="image-upload" accept="image/*" hidden />
                         <label for="image-upload" class="create-listing--droptext">Click or drag an image here</label>
                     </div>
                 </label>
