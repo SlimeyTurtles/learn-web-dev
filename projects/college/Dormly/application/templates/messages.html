@@ -218,9 +218,9 @@
       <button class="messages--button">Send</button>
     </div>
     <div class="messages-container--seller-profile">
-      <img class="seller-profile--image" src="{{ url_for('static', filename='avinh.jpg') }}" alt="Seller Image">
+      <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
       <div class="seller-profile--info">
-        <h4 class="seller-profile--name">Mr Crabbington</h4>
+        <h4 class="seller-profile--name">{{ contact.name }}</h4>
         <div class="stars" id="star-rating">
           <span class="star" data-value="1">&#9733;</span>
           <span class="star" data-value="2">&#9733;</span>

@@ -70,6 +70,7 @@ def messages():
 def messages_with_id(message_id):
     return render_template("messages.html",
                             contacts=contacts_data,
+                            contact=contacts_data[message_id-1],
                             messages=messages_data[str(message_id)],
                             user_logged_in=True
                             )

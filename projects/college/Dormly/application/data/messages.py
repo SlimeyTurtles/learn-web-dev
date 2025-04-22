@@ -49,11 +49,13 @@ contacts_data = [
     {
         "id": "1",
         "name": "John Doe",
-        "preview": "Hey! Is the bike still available?"
+        "preview": "Hey! Is the bike still available?",
+        "profile_picture": "profiles/frog1.jpg",
     },
     {
         "id": "2",
         "name": "Jane Smith",
-        "preview": "Hi! I saw your ad for the bike. Is it still available?"
+        "preview": "Hi! I saw your ad for the bike. Is it still available?",
+        "profile_picture": "profiles/frog3.jpg",
     }
 ]
