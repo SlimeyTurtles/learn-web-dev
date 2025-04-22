@@ -137,6 +137,10 @@ def create_listing():
 
     return render_template("create-listing.html", user_logged_in=True)
 
+@app.route('/settings')
+def settings():
+    return render_template("settings.html", user_logged_in=True)
+
 # SEARCH AND HOME FUNCTIONS
 
 @app.route('/search/<search>')
