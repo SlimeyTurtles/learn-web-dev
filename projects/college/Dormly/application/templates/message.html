@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block head %}
+  <title>Chat with Jane</title>
+  <style>
+    .chat-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      display: flex;
+      flex-direction: column;
+      height: 80vh;
+      background-color: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: fit-content;
+    }
+    .messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .message {
+      margin-bottom: 1rem;
+      max-width: fit-content;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+    }
+    .sent {
+      background-color: #3182ce;
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+    .received {
+      background-color: #edf2f7;
+      color: #2d3748;
+      margin-right: auto;
+    }
+    .input-box {
+      display: flex;
+      border-top: 1px solid #e2e8f0;
+      padding: 0.75rem 1rem;
+    }
+    .input-box input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 0.5rem;
+      margin-right: 0.5rem;
+    }
+    .input-box button {
+      background-color: #3182ce;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+    }
+  </style>
+{% endblock %}
+
+{% block body %}
+  <div class="chat-container">
+    <div class="messages">
+      <!-- Repeat for each message -->
+      <div class="message sent">
+        Hey! Is the bike still available?
+      </div>
+      <div class="message received">
+        Yep, still available!
+      </div>
+      <div class="message sent">
+        Cool, can I pick it up tomorrow?
+      </div>
+      <div class="message received">
+        For sure, what time?
+      </div>
+    </div>
+    <div class="input-box">
+      <input type="text" placeholder="Type your message..." />
+      <button>Send</button>
+    </div>
+  </div>
+{% endblock %}

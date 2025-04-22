@@ -1,31 +1,11 @@
 {% extends 'base.html' %}
 
 {% block head %}
-    <title>CSC 648</title>
+    <title>Dormly - Home</title>
 {% endblock %}
 
 {% block body %}
-    <div class="container home">
+    {% include 'components/sfsu_events.html' %}
+    {% include 'components/catalog-items.html' %}
 
-        <h3>CSC 648 Spring 25 Team 12</h3>
-        <p>Item Count: {{ item_count }}</p>
-
-        <!-- Side Bar -->
-        <div>
-            {% include 'components/sidebar.html' %}
-        </div>
-
-        <!-- Catalog Items -->
-        <div class="catalog-items">
-            {% for item in catalog_items %}
-                <div class="container catalog-box">
-                    <!-- <img src="{{ item.image_path }}" alt="{{ item.image_path }}" class="catalog-image"> -->
-                    <img src="{{ url_for('static', filename='notfound.png') }}" alt="{{ item.image_path }}" class="catalog-image">
-                    <h3>{{ item.title }}</h3>
-                    <p>{{ item.item_description }}</p>
-                    <p><strong>Price:</strong> ${{ item.price }}</p>
-                </div>
-            {% endfor %}
-        </div>
-    </div>
 {% endblock %}

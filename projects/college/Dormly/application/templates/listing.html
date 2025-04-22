@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block head %}
+    <title>Dormly - {{ item.title }}</title>
+
+    <style>
+        .listing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .listing--top {
+            display: flex;
+            flex-direction: row;
+            width: 1400px;
+            gap: 20px;
+        }
+
+        .listing--image {
+            width: 800px;
+            height: 800px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .catalog--right {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        
+        .catalog--right--banner {
+            font-size: 36px;
+            font-weight: 700;
+            color: #3E362E;
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        
+            width: 100%;
+        }
+
+        .catalog--right--location {
+            font-size: 24px;
+            font-weight: 600;
+            color: grey;
+            margin-top: 5px;
+        }
+        .catalog--right--description {
+            font-size: 16px;
+            color: #3E362E;
+            margin-top: 10px;
+        }
+    </style>
+
+{% endblock %}
+{% block body %}
+    
+    <div class="listing">
+        <div class="listing--top">
+
+            <img class="listing--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+            <div class="catalog--right">
+                <div class="catalog--right--banner">
+                    <p class="catalog--right--title">{{ item.title }}</p>
+                    <p class="catalog--right--price">${{ item.price }}</p>
+                </div>
+                <p class="catalog--right--location">Mary Park Hall</p>
+                <p class="catalog--right--description">{{ item.item_description }}</p>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

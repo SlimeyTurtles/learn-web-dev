@@ -1,7 +1,11 @@
-from flask import Flask, abort, json, render_template, jsonify, request
+import os
+from flask import Flask, abort, json, render_template, jsonify, request, redirect
 import subprocess
 
+from werkzeug.utils import secure_filename
+
 import scripts.db as db
+from scripts.events import sfsu_events
 
 print('from app')
 
@@ -18,6 +22,37 @@ team_data = load_team_data()
 
 # Routes
 
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        # Handle Logic for resetting the password
+        return "Password has been reset"
+    return render_template('forgot-password.html')
+
+
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        # Handle form submission (e.g., authenticate user)
+        email = request.form['email']
+        password = request.form['password']
+        # Add logic for authenticating the user here
+        return "Login successful"  # Replace with redirect or error message
+
+    return render_template('login.html')
+
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        # Handle form submission (e.g., authenticate user)
+        email = request.form['email']
+        password = request.form['password']
+        # Add logic for authenticating the user here
+        return "Login successful"  # Replace with redirect or error message
+
+    return render_template('register.html')
+
 @app.route('/about/<name>')
 def about_member(name):
     member = team_data[name]
@@ -26,29 +61,87 @@ def about_member(name):
     else:
         abort(404)
 
-# Tailwind CSS build command
+@app.route('/friends')
+def messages():
+    return render_template("messages.html")
 
-# def build_tailwind():
-#     try:
-#         subprocess.run(
-#             ["./node_modules/.bin/tailwindcss", "-i", "./static/styles/style.css", "-o", "./static/styles/output.css", "--minify"],
-#             check=True,
-#             shell =True
-#         )
-#         print("✅ Tailwind CSS built successfully!")
-#     except subprocess.CalledProcessError as e:
-#         print(f"❌ Error building Tailwind CSS: {e}")
+@app.route('/messages/<int:message_id>')
+def message(message_id):
+    return render_template("message.html")
+
+@app.route('/listing/<int:listing_id>')
+def listing(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Adds the not found image if the image path is not found
+        image_path = os.path.join('static', listing["image_path"])
+
+        if not os.path.isfile(image_path):
+            listing["image_path"] = os.path.join('images', 'notfound.png')
+
+        return render_template("listing.html", item=listing)
+    else:
+        abort(404)
+
+@app.route('/create-listing', methods=['GET', 'POST'])
+def create_listing():
+    if request.method == 'POST':
+        try:
+            # Form data
+            title = request.form['title']
+            price = float(request.form['price'])
+            description = request.form['description']
+            location = request.form['location']
+            category = request.form['tags']
+            seller = "example@sfsu.edu"  # Replace with session-based user
+            is_sold = 0
+            image_path = '/static/images/notfound.png'
+            # Hold off on Image handling
+            # image_file = request.files['image']
+            # if image_file and image_file.filename:
+            #     filename = secure_filename(image_file.filename)
+            #     upload_dir = os.path.join('static', 'images')
+            #     os.makedirs(upload_dir, exist_ok=True)
+            #     image_path = os.path.join('uploads', filename)  # store relative path
+            #     image_file.save(os.path.join('static', image_path))
+            # else:
+            #     image_path = 'images/notfound.png'  # default fallback if needed
+
+            # Save to DB
+            cursor = conn.cursor()
+            query = """
+                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
+                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
+                """
+            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+            conn.commit()
+            cursor.close()
+
+            return redirect('/home/0')
+
+        except Exception as e:
+            print("Error creating listing:", e)
+            return "An error occurred while creating the listing.", 500
+
+    return render_template("create-listing.html")
+
+# SEARCH AND HOME FUNCTIONS
 
 @app.route('/search/<search>')
 def search_without_category(search):
     cursor = conn.cursor()
-    cursor.execute(f"SELECT * FROM Listings WHERE title LIKE '%{search}%' OR item_description LIKE '%{search}%';")
+    search_pattern = f"%{search}%"
+    cursor.execute("SELECT * FROM Listings WHERE title LIKE %s OR item_description LIKE %s;", (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
-    # Get column names
     columns = [desc[0] for desc in cursor.description]
 
-    # Convert to list of Listings
     listings = [dict(zip(columns, row)) for row in rows]
 
     return jsonify(listings)
@@ -76,31 +169,41 @@ def search_with_category(category_id, search):
 
 @app.route('/')
 def home():
-    catalog_items = search_without_category("").get_json()
-    return render_template('index.html', catalog_items=catalog_items, search="", item_count=len(catalog_items))
+    return home_search_with_category(0, "")
 
 @app.route('/home/<int:category_id>')
 def home_search_only_category(category_id):
-
-    search = ""
-
-    if category_id == 0:
-        catalog_items = search_without_category(search).get_json()
-    else:
-        catalog_items = search_with_category(category_id, search).get_json()
-
-    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
+    return home_search_with_category(category_id, "")
 
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
-
+    events = sfsu_events()
+    # Adds the category id (enum where 0 is all categories)
     if category_id == 0:
         catalog_items = search_without_category(search).get_json()
     else:
         catalog_items = search_with_category(category_id, search).get_json()
 
-    return render_template('index.html', catalog_items=catalog_items, search=search, item_count=len(catalog_items))
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('index.html', 
+                           catalog_items=catalog_items, 
+                           search=search, 
+                           category_id=category_id, 
+                           item_count=len(catalog_items),
+                           events=events
+                           )
+
+@app.route('/event_test')
+def show_events():
+    events = sfsu_events()
+    return render_template('components/sfsu_events.html', events=events)
 
 if __name__ == "__main__":
     # build_tailwind()
