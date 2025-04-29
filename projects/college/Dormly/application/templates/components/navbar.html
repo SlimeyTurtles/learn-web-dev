@@ -1,21 +1,32 @@
-<nav class="navbar">
-    <div class="navbar--left">
-        <img class="navbar--left--logo" src="{{ url_for('static', filename='icons/menu-burger.svg') }}" alt="menu-burger">
-        <h3 class="navbar--left--title sen-700" onclick="window.location.href='/'">Dormly</h3>
+<!-- Everything is my-navbar instead of navbar to resolve css conflict with bootstrap -->
+
+<nav class="my-navbar">
+    <div class="my-navbar--left">
+        <img class="my-navbar--left--logo" src="{{ url_for('static', filename='icons/menu-burger.svg') }}" alt="menu-burger">
+        <h3 class="my-navbar--left--title sen-700" onclick="window.location.href='/'">Dormly</h3>
     </div>
 
-    <div class="navbar--center">
-        <input id="search-input" type="text" class="navbar--center--searchbar" placeholder="Search..." value="{{ search }}">
-        <img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="navbar--center--search-icon">
+    <div class="my-navbar--center">
+        <input id="search-input" type="text" class="my-navbar--center--searchbar" placeholder="Search..." value="{{ search }}">
+        <img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="my-navbar--center--search-icon">
     </div>
 
-    <div class="navbar--right">
+    <div class="my-navbar--right">
+        {% if user_logged_in %}
         <div class="dropdown">
-            <h3 class="navbar--right--menu sen-700 dropdown-toggle" id="navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <img class="my-navbar--right--profile-picture dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" src="{{ url_for('static', filename='avinh.jpg') }}" alt="profile picture">
+            <ul class="my-navbar--dropdown dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
+                <li><a class="dropdown-item" href="/settings">Settings</a></li>
+                <li><a class="dropdown-item" href="/test_unregistered">Logout</a></li>
+            </ul>
+        </div>
+        {% endif %}
+        <div class="dropdown">
+            <h3 class="my-navbar--right--menu sen-700 dropdown-toggle" id="my-navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/login">Login</a></li>
                 <li><a class="dropdown-item" href="/register">Register</a></li>
-                <li><a class="dropdown-item" href="/about">About</a></li>
+                <li><a class="dropdown-item" href="/about/matthew">About</a></li>
             </ul>
         </div>
     </div>
@@ -26,16 +37,16 @@
 
 <style>
 
-    .navbar {
+    .my-navbar {
         display: flex;
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        padding: 15px 20px;
+        padding: 5px 20px;
         margin-bottom: 30px;
     }
 
-    .navbar--left {
+    .my-navbar--left {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -44,30 +55,37 @@
         cursor: pointer;
     }
 
-    .navbar--left--logo {
+    .my-navbar--left--logo {
         width: 22px;
         height: 22px;
+        transition: transform 0.2s ease;
     }
 
-    .navbar--left--title {
+    .my-navbar--left--title {
         font-size: 24px;
         align-self: center;
         margin: 0;
+        transition: transform 0.2s ease;
     }
 
-    .navbar--center {
+    .my-navbar--left--logo:hover,
+    .my-navbar--left--title:hover {
+        transform: scale(1.03);
+    }
+
+    .my-navbar--center {
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: center;
 
         position: absolute;
-        left: 50%;
+        left: calc(50% - 15px);
         transform: translateX(-50%);
         width: fit-content;
     }
 
-    .navbar--center--searchbar {
+    .my-navbar--center--searchbar {
         background-color: black;
         color: white;
         border: none;
@@ -77,19 +95,19 @@
         width: 600px;
     }
 
-    .navbar--center--search-icon {
+    .my-navbar--center--search-icon {
         width: 22px;
         height: 22px;
         position: relative;
         right: 30px;
     }
 
-    .navbar--center--searchbar::placeholder {
+    .my-navbar--center--searchbar::placeholder {
         color: white;
         opacity: 0.7;
     }
 
-    .navbar--right {
+    .my-navbar--right {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -97,8 +115,17 @@
         gap: 15px;
     }
 
-    .navbar--right--menu {
+    .my-navbar--right--profile-picture {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .my-navbar--right--menu {
         font-size: 24px;
+        height: 45px;
+        align-content: center;
         margin: 0;
     }
 

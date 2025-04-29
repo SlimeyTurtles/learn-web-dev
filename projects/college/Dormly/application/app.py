@@ -3,6 +3,7 @@ from flask import Flask, abort, json, render_template, jsonify, request, redirec
 
 import scripts.db as db
 from events import sfsu_events
+from data.messages import messages_data, contacts_data 
 
 print('from app')
 
@@ -24,7 +25,7 @@ def forgot_password():
     if request.method == 'POST':
         # Handle Logic for resetting the password
         return "Password has been reset"
-    return render_template('forgot-password.html')
+    return render_template('forgot-password.html', user_logged_in=True)
 
 
 @app.route('/login', methods=['GET', 'POST'])
@@ -54,17 +55,25 @@ def register():
 def about_member(name):
     member = team_data[name]
     if member:
-        return render_template("about.html", member=member)
+        return render_template("about.html", member=member, user_logged_in=True)
     else:
         abort(404)
 
 @app.route('/friends')
 def messages():
-    return render_template("messages.html")
+    return render_template("messages.html",
+                           contacts=contacts_data,
+                           user_logged_in=True
+                          )
 
 @app.route('/messages/<int:message_id>')
-def message(message_id):
-    return render_template("message.html")
+def messages_with_id(message_id):
+    return render_template("messages.html",
+                            contacts=contacts_data,
+                            contact=contacts_data[message_id-1],
+                            messages=messages_data[str(message_id)],
+                            user_logged_in=True
+                            )
 
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
@@ -82,7 +91,7 @@ def listing(listing_id):
         if not os.path.isfile(image_path):
             listing["image_path"] = os.path.join('images', 'notfound.png')
 
-        return render_template("listing.html", item=listing)
+        return render_template("listing.html", item=listing, user_logged_in=True)
     else:
         abort(404)
 
@@ -126,7 +135,11 @@ def create_listing():
             print("Error creating listing:", e)
             return "An error occurred while creating the listing.", 500
 
-    return render_template("create-listing.html")
+    return render_template("create-listing.html", user_logged_in=True)
+
+@app.route('/settings')
+def settings():
+    return render_template("settings.html", user_logged_in=True)
 
 # SEARCH AND HOME FUNCTIONS
 
@@ -190,11 +203,85 @@ def home_search_with_category(category_id, search):
             item["image_path"] = os.path.join('images', 'notfound.png')
 
     return render_template('index.html', 
-                           catalog_items=catalog_items, 
-                           search=search, 
-                           category_id=category_id, 
-                           item_count=len(catalog_items),
-                           events=events
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=True
+                           )
+
+@app.route('/popular')
+def popular():
+    category_id = 0
+    search = "a"
+
+    events = sfsu_events()
+    # Adds the category id (enum where 0 is all categories)
+    if category_id == 0:
+        catalog_items = search_without_category(search).get_json()
+    else:
+        catalog_items = search_with_category(category_id, search).get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('index.html', 
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=True
+                           )
+
+@app.route('/saved')
+def saved():
+    category_id = 0
+    search = "w"
+
+    catalog_items = search_without_category(search).get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('saved.html', 
+                            catalog_items=catalog_items, 
+                            search=search, 
+                            category_id=category_id, 
+                            item_count=len(catalog_items),
+                            user_logged_in=True
+                           )
+
+    
+@app.route('/test_unregistered')
+def test_unregistered():
+    events = sfsu_events()
+    # Adds the category id (enum where 0 is all categories)
+    catalog_items = search_without_category("").get_json()
+
+    # Adds the not found image if the image path is not found
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+
+    return render_template('index.html', 
+                            catalog_items=catalog_items, 
+                            search="", 
+                            category_id=0, 
+                            item_count=len(catalog_items),
+                            events=events,
+                            user_logged_in=False
                            )
 
 @app.route('/event_test')

@@ -3,21 +3,34 @@
   <title>Messages</title>
   
   <style>
-    .chat-list-container {
-      max-width: 600px;
-      margin: 2rem auto;
-      background-color: white;
-      padding: 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    .messages-wrapper {
+      height: 80vh;
+      max-width: calc(100% - 400px);
+      width: fit-content;
+      padding: 10px;
+      overflow: hidden;
 
-      
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      justify-content: center;
+
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      width: fit-content;
     }
-    .chat-user {
+
+    /* messages */
+
+    .contacts-container {
+      width: 400px;
+      background-color: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .contacts--profile {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -25,44 +38,224 @@
       border-bottom: 1px solid #e2e8f0;
       transition: background-color 0.2s;
     }
-    .chat-user:hover {
+
+    .contacts--profile:hover {
       background-color: #f1f5f9;
     }
+    
     .user-info h2 {
       font-size: 1rem;
       font-weight: 600;
       margin-bottom: 0.25rem;
     }
+
     .user-info p {
       font-size: 0.875rem;
       color: #718096;
     }
+
+    /* message chat */
+
+    .messages-container {
+      width: 600px;
+      background-color: white;
+      padding: 0 1rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .message {
+      margin-bottom: 1rem;
+      max-width: fit-content;
+      padding: 0.75rem 1rem;
+      border-radius: 1rem;
+      font-size: 0.9rem;
+    }
+    .sent {
+      background-color: #3182ce;
+      color: white;
+      margin-left: auto;
+      text-align: right;
+    }
+    .received {
+      background-color: #edf2f7;
+      color: #2d3748;
+      margin-right: auto;
+    }
+    .input-box {
+      display: flex;
+      border: 0px 1px solid #e2e8f0;
+      padding: 10px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .input-box input {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 0.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .messages--button {
+      width: 100px;
+      height: 40px;
+      background-color: #a69180;
+      color: white;
+      border-radius: 5px;
+      transition: background-color 0.2s;
+      box-sizing: border-box;
+      border: none;
+    }
+
+    .messages--button:hover {
+      background-color: #8f7e6c;
+    }
+    .rating-container {
+      text-align: center;
+      font-family: sans-serif;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .stars {
+      display: inline-block;
+      font-size: 2rem;
+      color: #cbd5e0;
+      cursor: pointer;
+    }
+    .star:hover,
+    .star.hovered,
+    .star.selected {
+      color: #ffc107;
+    }
+
+    .messages-container--seller-profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+    }
+
+    .seller-profile--image {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-right: 1rem;
+    }
+
+    .seller-profile--info {
+      display: flex;
+      flex-direction: column;
+      align-items: left;
+      gap: 0px;
+      margin-right: auto;
+    }
+    
+    .seller-profile--name {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0;
+      text-align: left;
+    }
+
+    .messages-container--no-messages {
+      text-align: center;
+      font-size: 1.5rem;
+      color: #718096;
+      margin-top: 2rem;
+    }
+    
+  </style>
   </style>
 {% endblock %}
 
 {% block body %}
-  <div class="chat-list-container">
+<div class="messages-wrapper">
+  <div class="contacts-container card sen-500">
     <h1 class="text-2xl font-bold mb-4">Messages</h1>
 
-    <a href="/messages/1">
-      <div class="chat-user">
-        <div class="user-info">
-          <h2>Jane Doe</h2>
-          <p>Last message preview here...</p>
+    {% if contacts %}
+      {% for contact in contacts %}
+      <a href="/messages/{{ contact.id }}">
+        <div class="contacts--profile">
+          <div class="user-info">
+            <h2>{{ contact.name }}</h2>
+            <p>{{ contact.preview }}</p>
+          </div>
+          <span class="text-sm text-gray-400">2h ago</span>
         </div>
-        <span class="text-sm text-gray-400">2h ago</span>
-      </div>
-    </a>
-
-    <a href="/messages/2">
-      <div class="chat-user">
-        <div class="user-info">
-          <h2>John Smith</h2>
-          <p>Are you still selling the chair?</p>
-        </div>
-        <span class="text-sm text-gray-400">1d ago</span>
-      </div>
-    </a>
+      </a>
+      {% endfor %}
+    {% else %}
+      <p class="text-sm text-gray-500 mb-4">No contacts yet.</p>
+    {% endif %}
 
   </div>
+
+  <div class="messages-container card sen-500">
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+
+        {% if message.sender == 'user' %}
+          <div class="message sent">
+            {{ message.text }}
+          </div>
+        {% else %}
+          <div class="message received">
+            {{ message.text }}
+          </div>
+        {% endif %}
+        
+      {% endfor %}
+    </div>
+    <div class="input-box">
+      <input type="text" placeholder="Type your message..." />
+      <button class="messages--button">Send</button>
+    </div>
+    <div class="messages-container--seller-profile">
+      <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
+      <div class="seller-profile--info">
+        <h4 class="seller-profile--name">{{ contact.name }}</h4>
+        <div class="stars" id="star-rating">
+          <span class="star" data-value="1">&#9733;</span>
+          <span class="star" data-value="2">&#9733;</span>
+          <span class="star" data-value="3">&#9733;</span>
+          <span class="star" data-value="4">&#9733;</span>
+          <span class="star" data-value="5">&#9733;</span>
+        </div>  
+      </div>
+      <button class="messages--button">Rate Seller</button>
+    </div>
+    {% else %}
+      <p class="messages-container--no-messages">Click on a contact to start messaging!</p>
+    {% endif %}
+  </div>
+</div>
+
+  <!--So the stars will stay lit when hovered and clicked-->
+  <script>
+    const stars = document.querySelectorAll('#star-rating .star');
+    let selectedRating = 0;
+
+    stars.forEach((star, idx) => {
+      star.addEventListener('mouseover', () => {
+        stars.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
+      });
+
+      star.addEventListener('mouseout', () => {
+        stars.forEach((s, i) => s.classList.toggle('hovered', false));
+      });
+
+      star.addEventListener('click', () => {
+        selectedRating = idx + 1;
+        stars.forEach((s, i) => s.classList.toggle('selected', i < selectedRating));
+        console.log('Rated:', selectedRating);
+      });
+    });
+  </script>
 {% endblock %}
