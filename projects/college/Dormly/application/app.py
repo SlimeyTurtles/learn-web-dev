@@ -61,8 +61,15 @@ def about_member(name):
 
 @app.route('/friends')
 def messages():
+    dummy_listing = {
+        "title": "Nice Book",
+        "description": "Really nice book. Only used on weekends.",
+        "price": 120.00,
+        "image_url": "images/book.jpg" 
+    }
     return render_template("messages.html",
                            contacts=contacts_data,
+                           listing=dummy_listing,
                            user_logged_in=True
                           )
 
