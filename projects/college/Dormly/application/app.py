@@ -68,12 +68,20 @@ def messages():
 
 @app.route('/messages/<int:message_id>')
 def messages_with_id(message_id):
+    dummy_listing = {
+        "title": "Nice Book",
+        "description": "Really nice book. Only used on weekends.",
+        "price": 120.00,
+        "image_url": "images/book.jpg" 
+    }
+
     return render_template("messages.html",
-                            contacts=contacts_data,
-                            contact=contacts_data[message_id-1],
-                            messages=messages_data[str(message_id)],
-                            user_logged_in=True
-                            )
+                           contacts=contacts_data,
+                           contact=contacts_data[message_id-1],
+                           messages=messages_data[str(message_id)],
+                           listing=dummy_listing,
+                           user_logged_in=True
+                           )
 
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
