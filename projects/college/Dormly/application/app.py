@@ -4,6 +4,7 @@ from flask import Flask, abort, json, render_template, jsonify, request, redirec
 import scripts.db as db
 from events import sfsu_events
 from data.messages import messages_data, contacts_data 
+import re
 
 print('from app')
 
@@ -19,6 +20,10 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
+
+@app.route('/terms')
+def terms():
+    return render_template('terms.html')
 
 @app.route('/forgot-password', methods=['GET', 'POST'])
 def forgot_password():
@@ -40,12 +45,26 @@ def login():
     return render_template('login.html')
 
 
+# Helper Function to determine if the registering users email ends with '@sfsu'
+def is_valid_sfsu_email(email):
+    return email.endswith('@sfsu.edu')
+
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
         # Handle form submission (e.g., authenticate user)
         email = request.form['email']
         password = request.form['password']
+        terms_accepted = request.form.get('terms')
+
+        # Check for email validation
+        if not is_valid_sfsu_email(email):
+            abort(400, description="Email must be an sfsu.edu address.")
+
+        # Check for terms validation
+        if not terms_accepted:
+            abort(400, description="You must accept the terms and conditions.")
+    
         # Add logic for authenticating the user here
         return "Login successful"  # Replace with redirect or error message
 
@@ -158,10 +177,24 @@ def settings():
 
 # SEARCH AND HOME FUNCTIONS
 
+# Helper Function for ensuring not more than 40 characters
+
+def validate_search_query(query):
+    if len(query) > 40:
+        return None
+    # This allows letters, numbers, and spaces ONLY
+    if not re.fullmatch(r'[A-Za-z0-9 ]*', query): 
+        return None
+    return query.strip()
+
 @app.route('/search/<search>')
 def search_without_category(search):
+    validated_search = validate_search_query(search)
+    if validated_search is None:
+        return jsonify({"error": "Invalid search input"}), 400
+    
     cursor = conn.cursor()
-    search_pattern = f"%{search}%"
+    search_pattern = f"%{validated_search}%"
     cursor.execute("SELECT * FROM Listings WHERE title LIKE %s OR item_description LIKE %s;", (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
@@ -173,14 +206,18 @@ def search_without_category(search):
 
 @app.route('/search_with_category/<int:category_id>/<search>')
 def search_with_category(category_id, search):
+    validated_search = validate_search_query(search)
+    if validated_search is None:
+        return jsonify({"error": "Invalid search input"}), 400
+    
     cursor = conn.cursor()
 
-    if search:
+    if validated_search:
         query = """
             SELECT * FROM Listings
             WHERE category = %s AND (title LIKE %s OR item_description LIKE %s);
         """
-        search_pattern = f"%{search}%"
+        search_pattern = f"%{validated_search}%"
         cursor.execute(query, (category_id, search_pattern, search_pattern))
     else:
         query = "SELECT * FROM Listings WHERE category = %s;"
