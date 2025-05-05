@@ -21,11 +21,19 @@
             </ul>
         </div>
         {% endif %}
+
+
+        {% if user_logged_in %}
+        <p>{{ current_user_email }} </p>
+        {% endif %}
+
+
         <div class="dropdown">
             <h3 class="my-navbar--right--menu sen-700 dropdown-toggle" id="my-navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/login">Login</a></li>
                 <li><a class="dropdown-item" href="/register">Register</a></li>
+                <li><a class="dropdown-item" href="/logout">Logout</a></li>
                 <li><a class="dropdown-item" href="/about/matthew">About</a></li>
             </ul>
         </div>

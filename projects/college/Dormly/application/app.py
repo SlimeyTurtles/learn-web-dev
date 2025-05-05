@@ -1,6 +1,6 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request, redirect
-
+from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
+from werkzeug.security import generate_password_hash, check_password_hash
 import scripts.db as db
 from events import sfsu_events
 from data.messages import messages_data, contacts_data 
@@ -9,7 +9,7 @@ import re
 print('from app')
 
 app = Flask(__name__)
-
+app.secret_key = 'temp'
 conn = db.setup(app)
 
 # Load team data from JSON file
@@ -20,6 +20,11 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
+@app.context_processor
+def inject_user():
+    return dict(user_logged_in='user_id' in session, current_user_email=session.get('email'))
+
+
 
 @app.route('/terms')
 def terms():
@@ -36,14 +41,26 @@ def forgot_password():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        # Handle form submission (e.g., authenticate user)
         email = request.form['email']
         password = request.form['password']
-        # Add logic for authenticating the user here
-        return "Login successful"  # Replace with redirect or error message
+
+        cursor = conn.cursor()
+        cursor.execute("SELECT user_id, password_hash FROM Users WHERE email = %s;", (email,))
+        user = cursor.fetchone()
+
+        if user and check_password_hash(user[1], password):
+            session['user_id'] = user[0]  # Store user in session
+            session['email'] = email
+            return redirect(f"/home/0")  # or wherever you want to redirect
+        else:
+            return render_template('login.html', error="Invalid email or password")
 
     return render_template('login.html')
 
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect('/login')
 
 # Helper Function to determine if the registering users email ends with '@sfsu'
 def is_valid_sfsu_email(email):
@@ -52,23 +69,46 @@ def is_valid_sfsu_email(email):
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        # Handle form submission (e.g., authenticate user)
         email = request.form['email']
         password = request.form['password']
+        password_hash = generate_password_hash(password)
+
         terms_accepted = request.form.get('terms')
 
-        # Check for email validation
         if not is_valid_sfsu_email(email):
-            abort(400, description="Email must be an sfsu.edu address.")
-
-        # Check for terms validation
+            return render_template('register.html', error="Please use a valid SFSU email address.")
         if not terms_accepted:
-            abort(400, description="You must accept the terms and conditions.")
-    
-        # Add logic for authenticating the user here
-        return "Login successful"  # Replace with redirect or error message
+            return render_template('register.html', error="You must accept the terms and conditions.")
+
+        cursor = conn.cursor()
+        try:
+            cursor.execute("INSERT INTO Users (email, password_hash) VALUES (%s, %s);", (email, password_hash))
+            conn.commit()
+            return redirect('/login')
+        except Exception as e:
+            print("Registration error:", e)
+            return render_template('register.html', error="Email already registered")
 
     return render_template('register.html')
+
+    #if request.method == 'POST':
+    #    # Handle form submission (e.g., authenticate user)
+    #    email = request.form['email']
+    #    password = request.form['password']
+    #    terms_accepted = request.form.get('terms')
+#
+    #    # Check for email validation
+    #    if not is_valid_sfsu_email(email):
+    #        abort(400, description="Email must be an sfsu.edu address.")
+#
+    #    # Check for terms validation
+    #    if not terms_accepted:
+    #        abort(400, description="You must accept the terms and conditions.")
+    #
+    #    # Add logic for authenticating the user here
+    #    return "Login successful"  # Replace with redirect or error message
+#
+    #return render_template('register.html')
 
 @app.route('/about/<name>')
 def about_member(name):
