@@ -23,8 +23,8 @@
         {% endif %}
 
 
-        {% if user_logged_in %}
-        <p>{{ current_user_email }} </p>
+        {% if session['user_id'] %}
+        <p>{{ session['username'] }}</p>
         {% endif %}
 
 

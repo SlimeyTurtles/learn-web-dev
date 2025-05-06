@@ -45,11 +45,12 @@ def login():
         password = request.form['password']
 
         cursor = conn.cursor()
-        cursor.execute("SELECT user_id, password_hash FROM Users WHERE email = %s;", (email,))
+        cursor.execute("SELECT user_id, username, password_hash FROM Users WHERE email = %s;", (email,))
         user = cursor.fetchone()
 
-        if user and check_password_hash(user[1], password):
+        if user and check_password_hash(user[2], password):
             session['user_id'] = user[0]  # Store user in session
+            session['username'] = user[1] # to get the username
             session['email'] = email
             return redirect(f"/home/0")  # or wherever you want to redirect
         else:
@@ -72,6 +73,7 @@ def register():
         email = request.form['email']
         password = request.form['password']
         password_hash = generate_password_hash(password)
+        username = request.form['username']
 
         terms_accepted = request.form.get('terms')
 
@@ -82,7 +84,7 @@ def register():
 
         cursor = conn.cursor()
         try:
-            cursor.execute("INSERT INTO Users (email, password_hash) VALUES (%s, %s);", (email, password_hash))
+            cursor.execute("INSERT INTO Users (email,username, password_hash) VALUES (%s,%s, %s);", (email,username, password_hash))
             conn.commit()
             return redirect('/login')
         except Exception as e:
