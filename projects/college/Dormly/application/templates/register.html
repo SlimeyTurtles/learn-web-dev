@@ -103,28 +103,32 @@
             <!-- Email -->
             <div class="form-group floating-label">
                 <input type="email" id="email" name="email" class="input-field" placeholder=" " required>
-                <label for="email" class="floating-label-text">Email</label>
+                <label for="email" class="floating-label-text">
+                    Email <span style="color: red;">*</span>
+                </label>
             </div>
-            <!-- Username -->
-            <div class="form-group floating-label">
-                <input type="username" id="username" name="username" class="input-field" placeholder=" " required>
-                <label for="username" class="floating-label-text">Username</label>
-            </div>
+
             <!-- Password -->
             <div class="form-group floating-label">
                 <input type="password" id="password" name="password" class="input-field" placeholder=" " required>
-                <label for="password" class="floating-label-text">Password</label>
+                <label for="password" class="floating-label-text">
+                    Password <span style="color: red;">*</span>
+                </label>
             </div>
+
             <!-- Confirm Password -->
             <div class="form-group floating-label">
                 <input type="password" id="confirm_password" name="confirm_password" class="input-field" placeholder=" " required>
-                <label for="confirm_password" class="floating-label-text">Confirm Password</label>
+                <label for="confirm_password" class="floating-label-text">
+                    Confirm Password <span style="color: red;">*</span>
+                </label>
             </div>
-            <!-- Terms And Conditions -->
+
+            <!-- Terms and Conditions -->
             <div class="form-group">
                 <label style="font-size: 0.875rem;">
                     <input type="checkbox" name="terms" required>
-                    I Have read and accept the <a href="/terms">Terms and Conditions</a>
+                    <span style="color: red;">*</span> I have read and accept the <a href="/terms">Terms and Conditions</a>
                 </label>
             </div>
             <!-- Submit -->
