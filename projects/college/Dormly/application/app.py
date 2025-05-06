@@ -1,5 +1,6 @@
 import os
 from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
+from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
 import scripts.db as db
 from events import sfsu_events
@@ -213,9 +214,61 @@ def create_listing():
 
     return render_template("create-listing.html", user_logged_in=True)
 
-@app.route('/settings')
+@app.route("/settings", methods=["GET", "POST"])
 def settings():
-    return render_template("settings.html", user_logged_in=True)
+    if "user_id" not in session:
+        return redirect('/login')
+
+    user_id = session["user_id"]
+
+    if request.method == 'POST':
+        # Get form data
+        email = request.form['email']
+        username = request.form['username']
+        password = request.form['password']
+
+        # Use current session values if fields are empty
+        if not email:
+            email = session["email"]
+        if not username:
+            username = session["username"]
+
+        cursor = conn.cursor()
+
+        if password:
+            password_hashed = generate_password_hash(password)
+            update_query = """
+                UPDATE Users 
+                SET email = %s, username = %s, password_hash = %s
+                WHERE user_id = %s
+            """
+            cursor.execute(update_query, (email, username, password_hashed, user_id))
+            session["password_hash"] = password_hashed  # Update session
+        else:
+            update_query = """
+                UPDATE Users 
+                SET email = %s, username = %s
+                WHERE user_id = %s
+            """
+            cursor.execute(update_query, (email, username, user_id))
+
+        conn.commit()
+        cursor.close()
+
+        # Update session values
+        session["email"] = email
+        session["username"] = username
+
+        return redirect('/settings')
+
+    return render_template("settings.html", user=user_id, user_logged_in=True)
+
+        #db.session.commit()
+
+        #return redirect('/settings')
+
+    #return render_template("settings.html", user=user, user_logged_in=True)
+        #return render_template("settings.html", user_logged_in=True)
 
 # SEARCH AND HOME FUNCTIONS
 

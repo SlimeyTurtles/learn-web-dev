@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block head %}
-    <title>Create Listing</title>
+    <title>User Settings</title>
 
     <style>
         .create-listing {
@@ -115,23 +115,30 @@
     <form class="create-listing--form" action="/settings" method="POST" enctype="multipart/form-data">
         <div class="create-listing--top">
             <div class="create-listing--left">
+
+                <!-- Username -->
                 <label class="create-listing--label">
                     Username
-                    <input class="create-listing--input" type="text" name="title" value="SlimeyTurtles" required />        
+                    <input class="create-listing--input" type="text" name="username" value="{{ user.username }}" required />
                 </label>
-                
+
+                <!-- Email -->
                 <label class="create-listing--label">
                     Email
-                    <input class="create-listing--input" type="text" name="price" value="avinhahuynh@gmail.com" required />
+                    <input class="create-listing--input" type="email" name="email" value="{{ user.email }}" required />
                 </label>
             </div>
+
             <div class="create-listing--right">
+                <!-- Password -->
                 <label class="create-listing--label">
-                    Password
-                    <input class="create-listing--input" type="password" value="password" required />
+                    New Password
+                    <input class="create-listing--input" type="password" name="password" placeholder="Enter new password" />
                 </label>
+
+                <!-- Profile Image Upload -->
                 <label class="create-listing--label">
-                    Image
+                    Profile Image
                     <div class="create-listing--dropzone">
                         <input type="file" name="image" id="image-upload" accept="image/*" hidden />
                         <label for="image-upload" class="create-listing--droptext">Click or drag an image here</label>
@@ -139,7 +146,8 @@
                 </label>
             </div>
         </div>
-      <button type="submit" class="create-listing--button">Save Changes</button>
+
+        <button type="submit" class="create-listing--button">Save Changes</button>
     </form>
-  </div>
+</div>
 {% endblock %}
