@@ -263,13 +263,6 @@ def settings():
 
     return render_template("settings.html", user=user_id, user_logged_in=True)
 
-        #db.session.commit()
-
-        #return redirect('/settings')
-
-    #return render_template("settings.html", user=user, user_logged_in=True)
-        #return render_template("settings.html", user_logged_in=True)
-
 # SEARCH AND HOME FUNCTIONS
 
 # Helper Function for ensuring not more than 40 characters

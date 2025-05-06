@@ -116,27 +116,27 @@
         <div class="create-listing--top">
             <div class="create-listing--left">
                 <label class="create-listing--label">
-                    Title
+                    <span>Title <span style="color: red;">*</span></span>
                     <input class="create-listing--input" type="text" name="title" required />        
                 </label>
                 
                 <label class="create-listing--label">
-                    Price
+                    <span>Price <span style="color: red;">*</span></span>
                     <input class="create-listing--input" type="number" name="price" required min="0" step="0.01" />
                 </label>
                 
                 <label class="create-listing--label">
-                    Description
+                    <span>Description <span style="color: red;">*</span></span>
                     <textarea class="create-listing--textarea" name="description" rows="4" required></textarea>
                 </label>
             </div>
             <div class="create-listing--right">
                 <label class="create-listing--label">
-                    Location
+                    <span>Location <span style="color: red;">*</span></span>
                     <input class="create-listing--input" type="text" name="location" required />
                 </label>
                 <label class="create-listing--label">
-                    Tags
+                    <span>Tags <span style="color: red;">*</span></span>
                     <select class="create-listing--select" name="tags" required>
                         <option value="" disabled selected>Select a tag</option>
                         <option value="Rent">Rent</option>
@@ -156,7 +156,7 @@
                 </label>
             </div>
         </div>
-      <button type="submit" class="create-listing--button">Submit Listing</button>
+        <button type="submit" class="create-listing--button">Submit Listing</button>
     </form>
-  </div>
+</div>
 {% endblock %}
