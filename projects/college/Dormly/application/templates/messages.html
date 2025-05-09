@@ -176,7 +176,7 @@
       <a href="/messages/{{ contact.id }}">
         <div class="contacts--profile">
           <div class="user-info">
-            <h2>{{ contact.name }}</h2>
+            <h2>{{ contact.name }} {{ contact.item_title }} </h2>
             <p>{{ contact.preview }}</p>
           </div>
           <span class="text-sm text-gray-400">
@@ -200,10 +200,10 @@
         </div>
       {% endfor %}
     </div>
-    <div class="input-box">
-      <input type="text" placeholder="Type your message..." />
-      <button class="messages--button">Send</button>
-    </div>
+    <form method="POST" class="input-box">
+      <input type="text" name="content" placeholder="Type your message..." required />
+      <button type="submit" class="messages--button">Send</button>
+    </form>
     <div class="messages-container--seller-profile">
       <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
       <div class="seller-profile--info">

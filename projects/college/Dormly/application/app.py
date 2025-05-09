@@ -11,6 +11,8 @@ print('from app')
 app = Flask(__name__)
 app.secret_key = 'temp'
 conn = db.setup(app)
+print('Successfully Loaded database!')
+
 
 # Load team data from JSON file
 def load_team_data():
@@ -116,13 +118,14 @@ def messages():
                            listing=None,
                            user_logged_in=True)
 
-@app.route('/messages/<int:message_id>')
+@app.route('/messages/<int:message_id>', methods=['GET', 'POST'])
 def messages_with_id(message_id):
 
     if 'user_id' not in session:
         return redirect('/login')
 
     current_user_id = session['user_id']
+    cursor = conn.cursor()
     all_messages = db.get_all_messages_from_id(conn, current_user_id)
     contacts = db.get_contacts_list(conn, current_user_id, all_messages)
 
@@ -146,7 +149,35 @@ def messages_with_id(message_id):
                 "sender": message_type
             })
 
+    if not messages_data:
+        welcome_message = "Hi there! Just reaching out to start a conversation."
+        item_id = current_contact["item_number"]
+
+        cursor.execute("""
+                INSERT INTO Messages (sender, receiver, item, content, created_at)
+                VALUES (%s, %s, %s, %s, NOW());
+            """, (current_user_id, current_contact["user_id"], item_id, welcome_message))
+        conn.commit()
+
+        # Append this message to messages_data manually
+        messages_data.append({
+            "text": welcome_message,
+            "sender": "user"
+        })
+
     listing = db.get_listing_info(conn, current_contact["item_number"])
+
+
+    if request.method == 'POST':
+        content = request.form['content']
+        item_id = current_contact["item_number"]
+
+        cursor.execute("""
+                INSERT INTO Messages (sender, receiver, item, content, created_at)
+                VALUES (%s, %s, %s, %s, NOW());
+            """, (current_user_id, current_contact["user_id"], item_id, content))
+        conn.commit()
+        return redirect(f'/messages/{message_id}')
 
     return render_template("messages.html",
                            contacts=contacts,

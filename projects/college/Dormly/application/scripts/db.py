@@ -97,6 +97,7 @@ def get_contacts_list(conn, user_id, messages):
             "name": get_username_by_id(conn, other_person_id),
             "user_id": other_person_id,
             "item_number": message[3],
+            "item_title": get_listing_info(conn, message[3])['title'],
             "preview": message[5],
             "time": message[4]
         }
