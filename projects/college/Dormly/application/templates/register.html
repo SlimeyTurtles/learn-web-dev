@@ -140,4 +140,37 @@
         </form>
     </div>
 </div>
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm_password').value;
+      const terms = document.querySelector('input[name="terms"]').checked;
+  
+      if (!email.endsWith('@sfsu.edu')) {
+        alert('Please use a valid SFSU email address.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (!terms) {
+        alert('You must accept the Terms and Conditions.');
+        e.preventDefault();
+      }
+    });
+  </script>
 {% endblock %}
+
+  

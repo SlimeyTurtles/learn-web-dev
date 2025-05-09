@@ -159,4 +159,23 @@
         <button type="submit" class="create-listing--button">Submit Listing</button>
     </form>
 </div>
+<script>
+    document.querySelector('.create-listing--form').addEventListener('submit', function (e) {
+      const requiredFields = this.querySelectorAll('[required]');
+      let allFilled = true;
+  
+      requiredFields.forEach(field => {
+        if (!field.value.trim()) {
+          allFilled = false;
+        }
+      });
+  
+      if (!allFilled) {
+        e.preventDefault();
+        alert('Please fill in all required fields before submitting the listing.');
+      }
+    });
+  </script>
 {% endblock %}
+
+  

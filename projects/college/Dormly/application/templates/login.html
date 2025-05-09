@@ -134,4 +134,10 @@
         </form>
     </div>
 </div>
+{% if error %}
+<script>
+  alert("Invalid credentials");
+</script>
+{% endif %}
 {% endblock %}
+

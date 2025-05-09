@@ -53,7 +53,7 @@ def login():
             session['email'] = email
             return redirect(f"/home/0")  # or wherever you want to redirect
         else:
-            return render_template('login.html', error="Invalid email or password")
+            return render_template('login.html', error="Invalid credentials")
 
     return render_template('login.html')
 
@@ -213,6 +213,15 @@ def create_listing():
             return "An error occurred while creating the listing.", 500
 
     return render_template("create-listing.html", user_logged_in=True)
+
+@app.route('/mark-sold/<int:listing_id>', methods=['POST'])
+def mark_sold(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
+    conn.commit()
+    cursor.close()
+    return redirect(request.referrer or '/')
+
 
 @app.route("/settings", methods=["GET", "POST"])
 def settings():
