@@ -91,24 +91,6 @@ def register():
 
     return render_template('register.html')
 
-    #if request.method == 'POST':
-    #    # Handle form submission (e.g., authenticate user)
-    #    email = request.form['email']
-    #    password = request.form['password']
-    #    terms_accepted = request.form.get('terms')
-#
-    #    # Check for email validation
-    #    if not is_valid_sfsu_email(email):
-    #        abort(400, description="Email must be an sfsu.edu address.")
-#
-    #    # Check for terms validation
-    #    if not terms_accepted:
-    #        abort(400, description="You must accept the terms and conditions.")
-    #
-    #    # Add logic for authenticating the user here
-    #    return "Login successful"  # Replace with redirect or error message
-#
-    #return render_template('register.html')
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -120,32 +102,57 @@ def about_member(name):
 
 @app.route('/friends')
 def messages():
-    dummy_listing = {
-        "title": "Nice Book",
-        "description": "Really nice book. Only used on weekends.",
-        "price": 120.00,
-        "image_url": "images/book.jpg" 
-    }
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    current_user_id = session['user_id']
+
+    all_messages = db.get_all_messages_from_id(conn, current_user_id)
+    contacts = db.get_contacts_list(conn, current_user_id, all_messages)
+
     return render_template("messages.html",
-                           contacts=contacts_data,
-                           listing=dummy_listing,
-                           user_logged_in=True
-                          )
+                           contacts=contacts,
+                           listing=None,
+                           user_logged_in=True)
 
 @app.route('/messages/<int:message_id>')
 def messages_with_id(message_id):
-    dummy_listing = {
-        "title": "Nice Book",
-        "description": "Really nice book. Only used on weekends.",
-        "price": 120.00,
-        "image_url": "images/book.jpg" 
-    }
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    current_user_id = session['user_id']
+    all_messages = db.get_all_messages_from_id(conn, current_user_id)
+    contacts = db.get_contacts_list(conn, current_user_id, all_messages)
+
+    current_contact = None
+    for contact in contacts:
+        if contact['id'] == str(message_id):
+            current_contact =contact
+            break
+
+    messages_data = []
+
+    for message in all_messages:
+        if message[3] == current_contact['item_number'] and \
+                (message[1] == current_contact["user_id"] or\
+                message[2] == current_contact["user_id"]):
+
+            message_type = 'user' if message[1] == current_user_id else 'other'
+
+            messages_data.append({
+                "text": message[5],
+                "sender": message_type
+            })
+
+    listing = db.get_listing_info(conn, current_contact["item_number"])
 
     return render_template("messages.html",
-                           contacts=contacts_data,
-                           contact=contacts_data[message_id-1],
-                           messages=messages_data[str(message_id)],
-                           listing=dummy_listing,
+                           contacts=contacts,
+                           contact=current_contact,
+                           messages=messages_data,
+                           listing=listing,
                            user_logged_in=True
                            )
 

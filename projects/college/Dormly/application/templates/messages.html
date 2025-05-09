@@ -179,7 +179,9 @@
             <h2>{{ contact.name }}</h2>
             <p>{{ contact.preview }}</p>
           </div>
-          <span class="text-sm text-gray-400">2h ago</span>
+          <span class="text-sm text-gray-400">
+            {{ contact.time.strftime("%b %d, %I:%M %p") }}
+          </span>
         </div>
       </a>
       {% endfor %}
