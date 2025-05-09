@@ -25,8 +25,6 @@ team_data = load_team_data()
 def inject_user():
     return dict(user_logged_in='user_id' in session, current_user_email=session.get('email'))
 
-
-
 @app.route('/terms')
 def terms():
     return render_template('terms.html')
@@ -93,6 +91,8 @@ def register():
             return render_template('register.html', error="Email already registered")
 
     return render_template('register.html')
+
+    
 
     #if request.method == 'POST':
     #    # Handle form submission (e.g., authenticate user)
