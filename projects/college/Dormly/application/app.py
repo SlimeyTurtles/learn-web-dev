@@ -2,6 +2,8 @@ import os
 from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
 from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+
 import scripts.db as db
 from events import sfsu_events
 from data.messages import messages_data, contacts_data 
@@ -265,54 +267,71 @@ def mark_sold(listing_id):
     return redirect(request.referrer or '/')
 
 
+ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
+UPLOAD_FOLDER = os.path.join('static', 'profiles')
+
 @app.route("/settings", methods=["GET", "POST"])
 def settings():
     if "user_id" not in session:
         return redirect('/login')
 
     user_id = session["user_id"]
+    success_message = None
+    error_message = None
 
     if request.method == 'POST':
-        # Get form data
-        email = request.form['email']
-        username = request.form['username']
-        password = request.form['password']
-
-        # Use current session values if fields are empty
-        if not email:
-            email = session["email"]
-        if not username:
-            username = session["username"]
+        email = request.form.get('email') or session["email"]
+        username = request.form.get('username') or session["username"]
+        password = request.form.get('password')
+        image_file = request.files.get('image')
 
         cursor = conn.cursor()
 
-        if password:
-            password_hashed = generate_password_hash(password)
-            update_query = """
-                UPDATE Users 
-                SET email = %s, username = %s, password_hash = %s
-                WHERE user_id = %s
-            """
-            cursor.execute(update_query, (email, username, password_hashed, user_id))
-            session["password_hash"] = password_hashed  # Update session
-        else:
-            update_query = """
-                UPDATE Users 
-                SET email = %s, username = %s
-                WHERE user_id = %s
-            """
-            cursor.execute(update_query, (email, username, user_id))
+        try:
+            # Update email/username/password if changed
+            if password:
+                password_hashed = generate_password_hash(password)
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s, password_hash=%s WHERE user_id=%s
+                """, (email, username, password_hashed, user_id))
+                session["password_hash"] = password_hashed
+            else:
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s WHERE user_id=%s
+                """, (email, username, user_id))
 
-        conn.commit()
-        cursor.close()
+            # Handle image upload if a file is selected
+            if image_file and image_file.filename != "":
+                filename = secure_filename(image_file.filename)
+                file_ext = filename.rsplit('.', 1)[1].lower()
 
-        # Update session values
-        session["email"] = email
-        session["username"] = username
+                if file_ext in {'jpg', 'jpeg'}:
+                    filename = f"user_{user_id}.jpg"
+                    image_path = os.path.join('static', 'profiles', filename)
+                    image_file.save(image_path)
 
-        return redirect('/settings')
+                    profile_pic_db_path = f"static/profiles/{filename}"
+                    cursor.execute("UPDATE Users SET profile_pic=%s WHERE user_id=%s", (profile_pic_db_path, user_id))
+                    session["profile_pic"] = profile_pic_db_path
+                    success_message = "Profile updated and image uploaded successfully!"
+                else:
+                    error_message = "Only JPG files are allowed."
+                    return render_template("settings.html", user=session, user_logged_in=True, error=error_message)
 
-    return render_template("settings.html", user=user_id, user_logged_in=True)
+            conn.commit()
+            session["email"] = email
+            session["username"] = username
+
+            if not success_message:
+                success_message = "Profile updated successfully!"
+
+        except Exception as e:
+            conn.rollback()
+            error_message = f"Error updating profile: {str(e)}"
+        finally:
+            cursor.close()
+
+    return render_template("settings.html", user=session, user_logged_in=True, success=success_message, error=error_message)
 
 # SEARCH AND HOME FUNCTIONS
 
