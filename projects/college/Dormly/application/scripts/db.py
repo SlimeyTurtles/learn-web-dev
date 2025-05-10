@@ -1,7 +1,6 @@
 
 from sshtunnel import SSHTunnelForwarder
 import pymysql
-
 import json
 
 def setup(app):
@@ -45,6 +44,78 @@ def setup(app):
 
         return app.config['MYSQL_CONN']
 
+def get_username_by_id(conn, user_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT full_name FROM Users WHERE user_id = %s;", (user_id,))
+    result = cursor.fetchone()
+    return result[0] if result[0] is not None else "Anonymous"
+
+
+def get_listing_info(conn, listing_id):
+    cursor = conn.cursor()
+    cursor.execute("""
+        SELECT title, item_description, price, image_path
+        FROM Listings
+        WHERE listing_id = %s;
+    """, (listing_id,))
+
+    result = cursor.fetchone()
+
+    if result:
+        return {
+            "title": result[0],
+            "description": result[1],
+            "price": result[2],
+            "image_url": result[3]  # usually 'images/foo.jpg'
+        }
+    else:
+        return None
+
+
+
+def get_all_messages_from_id(conn, user_id):
+    cursor = conn.cursor()
+
+    cursor.execute("""
+            SELECT *
+            FROM csc648_db.Messages 
+            WHERE sender = %s OR receiver = %s
+            ORDER BY created_at DESC;
+        """, (user_id, user_id))
+
+    return cursor.fetchall()
+
+
+def get_contacts_list(conn, user_id, messages):
+    contacts = []
+
+    for message in messages:
+
+        other_person_id = message[1] if message[1] != user_id else message[2]
+        current_message = {
+            "id": str(len(contacts) + 1),
+            "name": get_username_by_id(conn, other_person_id),
+            "user_id": other_person_id,
+            "item_number": message[3],
+            "item_title": get_listing_info(conn, message[3])['title'],
+            "preview": message[5],
+            "time": message[4]
+        }
+
+        all_ready_in = False
+        for contact in contacts:
+
+            if contact["user_id"] == current_message["user_id"] and \
+                    contact["item_number"] == current_message["item_number"]:
+                all_ready_in = True
+
+                contact["time"] = message[4]
+                break
+
+        if not all_ready_in:
+            contacts.append(current_message)
+
+    return contacts
 
 
 if __name__ == '__main__':
