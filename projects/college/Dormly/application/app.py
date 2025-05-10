@@ -92,7 +92,7 @@ def register():
         try:
             cursor.execute(
                 "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
-                (email, 'Change Username', password_hash, default_profile_pic)
+                (email, 'Gator Buyer', password_hash, default_profile_pic)
             )
             conn.commit()
             return redirect('/login')
@@ -216,6 +216,7 @@ def listing(listing_id):
     else:
         abort(404)
 
+
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
     if request.method == 'POST':
@@ -224,29 +225,49 @@ def create_listing():
             title = request.form['title']
             price = float(request.form['price'])
             description = request.form['description']
-            location = request.form['location']
             category = request.form['tags']
-            seller = "example@sfsu.edu"  # Replace with session-based user
-            is_sold = 0
-            image_path = '/static/images/notfound.png'
-            # Hold off on Image handling
-            # image_file = request.files['image']
-            # if image_file and image_file.filename:
-            #     filename = secure_filename(image_file.filename)
-            #     upload_dir = os.path.join('static', 'images')
-            #     os.makedirs(upload_dir, exist_ok=True)
-            #     image_path = os.path.join('uploads', filename)  # store relative path
-            #     image_file.save(os.path.join('static', image_path))
-            # else:
-            #     image_path = 'images/notfound.png'  # default fallback if needed
 
-            # Save to DB
+            # Map category to category_id (integer)
+            tag_to_id = {
+                'Rent': 1,
+                'Furniture': 2,
+                'Clothes': 3,
+                'Electronics': 4,
+                'Entertainment': 5,
+                'Events': 6
+            }
+            category_id = tag_to_id.get(category)
+            if category_id is None:
+                return "Invalid category selected.", 400
+
+            seller = session['user_id']
+            is_sold = 0
+            is_approved = 0
+
+            # Handle image upload
+            image_file = request.files.get('image')
+            image_path = 'static/images/default.jpg'  # default path
+
+            if image_file and image_file.filename:
+                filename = secure_filename(image_file.filename)
+                if filename.lower().endswith(('.jpg', '.jpeg')):
+                    upload_dir = os.path.join('static', 'images')
+                    os.makedirs(upload_dir, exist_ok=True)
+                    saved_path = os.path.join(upload_dir, filename)
+                    image_file.save(saved_path)
+                    image_path = os.path.join('static', 'images', filename)
+                else:
+                    return "Only .jpg or .jpeg files are allowed.", 400
+            else:
+                return "Image upload is required.", 400
+
+            # Save to database
             cursor = conn.cursor()
             query = """
-                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
-                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
-                """
-            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+                INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold, is_approved)
+                VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s, %s)
+            """
+            cursor.execute(query, (category_id, seller, title, description, price, image_path, is_sold, is_approved))
             conn.commit()
             cursor.close()
 
