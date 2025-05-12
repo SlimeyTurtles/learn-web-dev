@@ -1,6 +1,6 @@
 import requests
 from bs4 import BeautifulSoup
-
+from data.events import fake_events
 
 def sfsu_events():
 
@@ -30,6 +30,9 @@ def sfsu_events():
             "img_url": img_url,
             "info_link": info_link
         })
+
+    sfsu_events.extend(fake_events)
+
     return sfsu_events
 
 if __name__ == '__main__':
