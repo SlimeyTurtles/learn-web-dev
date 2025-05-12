@@ -3,6 +3,7 @@ from flask import Flask, abort, json, render_template, jsonify, request, redirec
 from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+from datetime import datetime
 
 import scripts.db as db
 from events import sfsu_events
@@ -432,6 +433,14 @@ def home_search_with_category(category_id, search):
 
         if not os.path.isfile(image_path):
             item["image_path"] = os.path.join('images', 'notfound.png')
+    
+        # Calculate days ago (assuming you have a 'created_at' field)
+        if 'created_at' in item:
+            # Adjust the format to match the 'Sat, 10 May 2025 07:45:50 GMT' structure
+            created_at = datetime.strptime(item["created_at"], '%a, %d %b %Y %H:%M:%S GMT')
+            item['days_ago'] = (datetime.now() - created_at).days
+        else:
+            item['days_ago'] = None  # If no 'created_at' field, set to None
 
     return render_template('index.html', 
                             catalog_items=catalog_items, 
