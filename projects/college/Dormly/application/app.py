@@ -1,15 +1,21 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request, redirect
+from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
+from sqlalchemy.testing.pickleable import User
+from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
 
 import scripts.db as db
 from events import sfsu_events
 from data.messages import messages_data, contacts_data 
+import re
 
 print('from app')
 
 app = Flask(__name__)
-
+app.secret_key = 'temp'
 conn = db.setup(app)
+print('Successfully Loaded database!')
+
 
 # Load team data from JSON file
 def load_team_data():
@@ -19,6 +25,13 @@ def load_team_data():
 team_data = load_team_data()
 
 # Routes
+@app.context_processor
+def inject_user():
+    return dict(user_logged_in='user_id' in session, current_user_email=session.get('email'))
+
+@app.route('/terms')
+def terms():
+    return render_template('terms.html')
 
 @app.route('/forgot-password', methods=['GET', 'POST'])
 def forgot_password():
@@ -31,25 +44,64 @@ def forgot_password():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        # Handle form submission (e.g., authenticate user)
         email = request.form['email']
         password = request.form['password']
-        # Add logic for authenticating the user here
-        return "Login successful"  # Replace with redirect or error message
+
+        cursor = conn.cursor()
+        cursor.execute("SELECT user_id, username, password_hash, profile_pic FROM Users WHERE email = %s;", (email,))
+        user = cursor.fetchone()
+
+        if user and check_password_hash(user[2], password):
+            session['user_id'] = user[0]
+            session['username'] = user[1]
+            session['email'] = email
+            session['profile_pic'] = user[3]  # Add profile_pic to session
+            return redirect(f"/home/0")
+        else:
+            return render_template('login.html', error="Invalid credentials")
 
     return render_template('login.html')
 
+@app.route('/logout')
+def logout():
+    session.clear()
+    return redirect('/login')
+
+# Helper Function to determine if the registering users email ends with '@sfsu'
+def is_valid_sfsu_email(email):
+    return email.endswith('@sfsu.edu')
 
 @app.route('/register', methods=['GET', 'POST'])
 def register():
     if request.method == 'POST':
-        # Handle form submission (e.g., authenticate user)
         email = request.form['email']
         password = request.form['password']
-        # Add logic for authenticating the user here
-        return "Login successful"  # Replace with redirect or error message
+        password_hash = generate_password_hash(password)
+        #username = request.form['username']
+
+        terms_accepted = request.form.get('terms')
+
+        if not is_valid_sfsu_email(email):
+            return render_template('register.html', error="Please use a valid SFSU email address.")
+        if not terms_accepted:
+            return render_template('register.html', error="You must accept the terms and conditions.")
+
+        default_profile_pic = 'static/profiles/frog3.jpg'
+
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
+                (email, 'Gator Buyer', password_hash, default_profile_pic)
+            )
+            conn.commit()
+            return redirect('/login')
+        except Exception as e:
+            print("Registration error:", e)
+            return render_template('register.html', error="Email already registered")
 
     return render_template('register.html')
+
 
 @app.route('/about/<name>')
 def about_member(name):
@@ -61,19 +113,88 @@ def about_member(name):
 
 @app.route('/friends')
 def messages():
-    return render_template("messages.html",
-                           contacts=contacts_data,
-                           user_logged_in=True
-                          )
 
-@app.route('/messages/<int:message_id>')
-def messages_with_id(message_id):
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    current_user_id = session['user_id']
+
+    all_messages = db.get_all_messages_from_id(conn, current_user_id)
+    contacts = db.get_contacts_list(conn, current_user_id, all_messages)
+
     return render_template("messages.html",
-                            contacts=contacts_data,
-                            contact=contacts_data[message_id-1],
-                            messages=messages_data[str(message_id)],
-                            user_logged_in=True
-                            )
+                           contacts=contacts,
+                           listing=None,
+                           user_logged_in=True)
+
+@app.route('/messages/<int:message_id>', methods=['GET', 'POST'])
+def messages_with_id(message_id):
+
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    current_user_id = session['user_id']
+    cursor = conn.cursor()
+    all_messages = db.get_all_messages_from_id(conn, current_user_id)
+    contacts = db.get_contacts_list(conn, current_user_id, all_messages)
+
+    current_contact = None
+    for contact in contacts:
+        if contact['id'] == str(message_id):
+            current_contact =contact
+            break
+
+    messages_data = []
+
+    for message in all_messages:
+        if message[3] == current_contact['item_number'] and \
+                (message[1] == current_contact["user_id"] or\
+                message[2] == current_contact["user_id"]):
+
+            message_type = 'user' if message[1] == current_user_id else 'other'
+
+            messages_data.append({
+                "text": message[5],
+                "sender": message_type
+            })
+
+    if not messages_data:
+        welcome_message = "Hi there! Just reaching out to start a conversation."
+        item_id = current_contact["item_number"]
+
+        cursor.execute("""
+                INSERT INTO Messages (sender, receiver, item, content, created_at)
+                VALUES (%s, %s, %s, %s, NOW());
+            """, (current_user_id, current_contact["user_id"], item_id, welcome_message))
+        conn.commit()
+
+        # Append this message to messages_data manually
+        messages_data.append({
+            "text": welcome_message,
+            "sender": "user"
+        })
+
+    listing = db.get_listing_info(conn, current_contact["item_number"])
+
+
+    if request.method == 'POST':
+        content = request.form['content']
+        item_id = current_contact["item_number"]
+
+        cursor.execute("""
+                INSERT INTO Messages (sender, receiver, item, content, created_at)
+                VALUES (%s, %s, %s, %s, NOW());
+            """, (current_user_id, current_contact["user_id"], item_id, content))
+        conn.commit()
+        return redirect(f'/messages/{message_id}')
+
+    return render_template("messages.html",
+                           contacts=contacts,
+                           contact=current_contact,
+                           messages=messages_data,
+                           listing=listing,
+                           user_logged_in=True
+                           )
 
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
@@ -95,6 +216,7 @@ def listing(listing_id):
     else:
         abort(404)
 
+
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
     if request.method == 'POST':
@@ -103,29 +225,49 @@ def create_listing():
             title = request.form['title']
             price = float(request.form['price'])
             description = request.form['description']
-            location = request.form['location']
             category = request.form['tags']
-            seller = "example@sfsu.edu"  # Replace with session-based user
-            is_sold = 0
-            image_path = '/static/images/notfound.png'
-            # Hold off on Image handling
-            # image_file = request.files['image']
-            # if image_file and image_file.filename:
-            #     filename = secure_filename(image_file.filename)
-            #     upload_dir = os.path.join('static', 'images')
-            #     os.makedirs(upload_dir, exist_ok=True)
-            #     image_path = os.path.join('uploads', filename)  # store relative path
-            #     image_file.save(os.path.join('static', image_path))
-            # else:
-            #     image_path = 'images/notfound.png'  # default fallback if needed
 
-            # Save to DB
+            # Map category to category_id (integer)
+            tag_to_id = {
+                'Rent': 1,
+                'Furniture': 2,
+                'Clothes': 3,
+                'Electronics': 4,
+                'Entertainment': 5,
+                'Events': 6
+            }
+            category_id = tag_to_id.get(category)
+            if category_id is None:
+                return "Invalid category selected.", 400
+
+            seller = session['user_id']
+            is_sold = 0
+            is_approved = 0
+
+            # Handle image upload
+            image_file = request.files.get('image')
+            image_path = 'static/images/default.jpg'  # default path
+
+            if image_file and image_file.filename:
+                filename = secure_filename(image_file.filename)
+                if filename.lower().endswith(('.jpg', '.jpeg')):
+                    upload_dir = os.path.join('static', 'images')
+                    os.makedirs(upload_dir, exist_ok=True)
+                    saved_path = os.path.join(upload_dir, filename)
+                    image_file.save(saved_path)
+                    image_path = os.path.join('static', 'images', filename)
+                else:
+                    return "Only .jpg or .jpeg files are allowed.", 400
+            else:
+                return "Image upload is required.", 400
+
+            # Save to database
             cursor = conn.cursor()
             query = """
-                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
-                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
-                """
-            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+                INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold, is_approved)
+                VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s, %s)
+            """
+            cursor.execute(query, (category_id, seller, title, description, price, image_path, is_sold, is_approved))
             conn.commit()
             cursor.close()
 
@@ -137,16 +279,101 @@ def create_listing():
 
     return render_template("create-listing.html", user_logged_in=True)
 
-@app.route('/settings')
+@app.route('/mark-sold/<int:listing_id>', methods=['POST'])
+def mark_sold(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
+    conn.commit()
+    cursor.close()
+    return redirect(request.referrer or '/')
+
+
+ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
+UPLOAD_FOLDER = os.path.join('static', 'profiles')
+
+@app.route("/settings", methods=["GET", "POST"])
 def settings():
-    return render_template("settings.html", user_logged_in=True)
+    if "user_id" not in session:
+        return redirect('/login')
+
+    user_id = session["user_id"]
+    success_message = None
+    error_message = None
+
+    if request.method == 'POST':
+        email = request.form.get('email') or session["email"]
+        username = request.form.get('username') or session["username"]
+        password = request.form.get('password')
+        image_file = request.files.get('image')
+
+        cursor = conn.cursor()
+
+        try:
+            # Update email/username/password if changed
+            if password:
+                password_hashed = generate_password_hash(password)
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s, password_hash=%s WHERE user_id=%s
+                """, (email, username, password_hashed, user_id))
+                session["password_hash"] = password_hashed
+            else:
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s WHERE user_id=%s
+                """, (email, username, user_id))
+
+            # Handle image upload if a file is selected
+            if image_file and image_file.filename != "":
+                filename = secure_filename(image_file.filename)
+                file_ext = filename.rsplit('.', 1)[1].lower()
+
+                if file_ext in {'jpg', 'jpeg'}:
+                    filename = f"user_{user_id}.jpg"
+                    image_path = os.path.join('static', 'profiles', filename)
+                    image_file.save(image_path)
+
+                    profile_pic_db_path = f"static/profiles/{filename}"
+                    cursor.execute("UPDATE Users SET profile_pic=%s WHERE user_id=%s", (profile_pic_db_path, user_id))
+                    session["profile_pic"] = profile_pic_db_path
+                    success_message = "Profile updated and image uploaded successfully!"
+                else:
+                    error_message = "Only JPG files are allowed."
+                    return render_template("settings.html", user=session, user_logged_in=True, error=error_message)
+
+            conn.commit()
+            session["email"] = email
+            session["username"] = username
+
+            if not success_message:
+                success_message = "Profile updated successfully!"
+
+        except Exception as e:
+            conn.rollback()
+            error_message = f"Error updating profile: {str(e)}"
+        finally:
+            cursor.close()
+
+    return render_template("settings.html", user=session, user_logged_in=True, success=success_message, error=error_message)
 
 # SEARCH AND HOME FUNCTIONS
 
+# Helper Function for ensuring not more than 40 characters
+
+def validate_search_query(query):
+    if len(query) > 40:
+        return None
+    # This allows letters, numbers, and spaces ONLY
+    if not re.fullmatch(r'[A-Za-z0-9 ]*', query): 
+        return None
+    return query.strip()
+
 @app.route('/search/<search>')
 def search_without_category(search):
+    validated_search = validate_search_query(search)
+    if validated_search is None:
+        return jsonify({"error": "Invalid search input"}), 400
+    
     cursor = conn.cursor()
-    search_pattern = f"%{search}%"
+    search_pattern = f"%{validated_search}%"
     cursor.execute("SELECT * FROM Listings WHERE title LIKE %s OR item_description LIKE %s;", (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
@@ -158,14 +385,18 @@ def search_without_category(search):
 
 @app.route('/search_with_category/<int:category_id>/<search>')
 def search_with_category(category_id, search):
+    validated_search = validate_search_query(search)
+    if validated_search is None:
+        return jsonify({"error": "Invalid search input"}), 400
+    
     cursor = conn.cursor()
 
-    if search:
+    if validated_search:
         query = """
             SELECT * FROM Listings
             WHERE category = %s AND (title LIKE %s OR item_description LIKE %s);
         """
-        search_pattern = f"%{search}%"
+        search_pattern = f"%{validated_search}%"
         cursor.execute(query, (category_id, search_pattern, search_pattern))
     else:
         query = "SELECT * FROM Listings WHERE category = %s;"

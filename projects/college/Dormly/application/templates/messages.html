@@ -1,26 +1,22 @@
 {% extends 'base.html' %}
 {% block head %}
   <title>Messages</title>
-  
   <style>
     .messages-wrapper {
-      height: 80vh;
-      max-width: calc(100% - 400px);
-      width: fit-content;
-      padding: 10px;
-      overflow: hidden;
-
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
       display: flex;
       flex-direction: row;
       gap: 1rem;
-      justify-content: center;
-
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
+      height: 80vh;
+      max-width: 1200px;
+      width: 100%;
+      padding: 2rem;
+      box-sizing: border-box;
     }
 
-    /* messages */
 
     .contacts-container {
       width: 400px;
@@ -28,6 +24,20 @@
       padding: 2rem;
       border-radius: 8px;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    #listing-info {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      padding: 2rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      z-index: 10;
     }
 
     .contacts--profile {
@@ -42,7 +52,7 @@
     .contacts--profile:hover {
       background-color: #f1f5f9;
     }
-    
+
     .user-info h2 {
       font-size: 1rem;
       font-weight: 600;
@@ -54,21 +64,37 @@
       color: #718096;
     }
 
-    /* message chat */
-
     .messages-container {
-      width: 600px;
+      flex: 1;
       background-color: white;
-      padding: 0 1rem;
+      padding: 1.5rem;
       border-radius: 8px;
       box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .messages--button {
+      background-color: #a69180;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    .messages--button:hover {
+      background-color: #8f7e6c;
     }
 
     .messages {
       flex: 1;
-      padding: 1rem;
       overflow-y: auto;
+      margin-bottom: 1rem;
     }
+
     .message {
       margin-bottom: 1rem;
       max-width: fit-content;
@@ -76,68 +102,30 @@
       border-radius: 1rem;
       font-size: 0.9rem;
     }
+
     .sent {
       background-color: #3182ce;
       color: white;
       margin-left: auto;
       text-align: right;
     }
+
     .received {
       background-color: #edf2f7;
       color: #2d3748;
       margin-right: auto;
     }
+
     .input-box {
       display: flex;
-      border: 0px 1px solid #e2e8f0;
-      padding: 10px;
-      border-top: 1px solid #e2e8f0;
+      gap: 0.5rem;
     }
+
     .input-box input {
       flex: 1;
       padding: 0.5rem 0.75rem;
       border: 1px solid #cbd5e0;
       border-radius: 0.5rem;
-      margin-right: 0.5rem;
-    }
-
-    .messages--button {
-      width: 100px;
-      height: 40px;
-      background-color: #a69180;
-      color: white;
-      border-radius: 5px;
-      transition: background-color 0.2s;
-      box-sizing: border-box;
-      border: none;
-    }
-
-    .messages--button:hover {
-      background-color: #8f7e6c;
-    }
-    .rating-container {
-      text-align: center;
-      font-family: sans-serif;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-    }
-    .stars {
-      display: inline-block;
-      font-size: 2rem;
-      color: #cbd5e0;
-      cursor: pointer;
-    }
-    .star:hover,
-    .star.hovered,
-    .star.selected {
-      color: #ffc107;
-    }
-
-    .messages-container--seller-profile {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px;
     }
 
     .seller-profile--image {
@@ -147,115 +135,130 @@
       margin-right: 1rem;
     }
 
-    .seller-profile--info {
+    .messages-container--seller-profile {
       display: flex;
-      flex-direction: column;
-      align-items: left;
-      gap: 0px;
-      margin-right: auto;
-    }
-    
-    .seller-profile--name {
-      font-size: 24px;
-      font-weight: 600;
-      margin: 0;
-      text-align: left;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
     }
 
-    .messages-container--no-messages {
-      text-align: center;
-      font-size: 1.5rem;
-      color: #718096;
-      margin-top: 2rem;
+    .seller-profile--info h4 {
+      margin: 0;
     }
-    
-  </style>
+
+    .stars {
+      display: inline-block;
+      font-size: 1.5rem;
+      color: #cbd5e0;
+      cursor: pointer;
+    }
+
+    .star.hovered,
+    .star.selected {
+      color: #ffc107;
+    }
   </style>
 {% endblock %}
 
 {% block body %}
 <div class="messages-wrapper">
-  <div class="contacts-container card sen-500">
-    <h1 class="text-2xl font-bold mb-4">Messages</h1>
+  <div class="contacts-container">
+    <div id="listing-info" style="display: none;">
+      <h2>{{ listing.title }}</h2>
+      <p>{{ listing.description }}</p>
+      <p><strong>Price:</strong> ${{ listing.price }}</p>
+      <img src="{{ url_for('static', filename=listing.image_url) }}" alt="Listing Image" style="max-width: 100%; margin-top: 1rem;">
 
+    </div>    
+
+    <h1 class="text-2xl font-bold mb-4">Messages</h1>
     {% if contacts %}
       {% for contact in contacts %}
       <a href="/messages/{{ contact.id }}">
         <div class="contacts--profile">
           <div class="user-info">
-            <h2>{{ contact.name }}</h2>
+            <h2>{{ contact.name }} {{ contact.item_title }} </h2>
             <p>{{ contact.preview }}</p>
           </div>
-          <span class="text-sm text-gray-400">2h ago</span>
+          <span class="text-sm text-gray-400">
+            {{ contact.time.strftime("%b %d, %I:%M %p") }}
+          </span>
         </div>
       </a>
       {% endfor %}
     {% else %}
       <p class="text-sm text-gray-500 mb-4">No contacts yet.</p>
     {% endif %}
-
   </div>
 
-  <div class="messages-container card sen-500">
+  <div class="messages-container">
     {% if messages %}
+    <button id="toggle-info-btn" class="messages--button" onclick="toggleListingInfo()">View Listing Info</button>
     <div class="messages">
       {% for message in messages %}
-
-        {% if message.sender == 'user' %}
-          <div class="message sent">
-            {{ message.text }}
-          </div>
-        {% else %}
-          <div class="message received">
-            {{ message.text }}
-          </div>
-        {% endif %}
-        
+        <div class="message {{ 'sent' if message.sender == 'user' else 'received' }}">
+          {{ message.text }}
+        </div>
       {% endfor %}
     </div>
-    <div class="input-box">
-      <input type="text" placeholder="Type your message..." />
-      <button class="messages--button">Send</button>
-    </div>
+    <form method="POST" class="input-box">
+      <input type="text" name="content" placeholder="Type your message..." required />
+      <button type="submit" class="messages--button">Send</button>
+    </form>
     <div class="messages-container--seller-profile">
       <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
       <div class="seller-profile--info">
-        <h4 class="seller-profile--name">{{ contact.name }}</h4>
-        <div class="stars" id="star-rating">
-          <span class="star" data-value="1">&#9733;</span>
-          <span class="star" data-value="2">&#9733;</span>
-          <span class="star" data-value="3">&#9733;</span>
-          <span class="star" data-value="4">&#9733;</span>
-          <span class="star" data-value="5">&#9733;</span>
-        </div>  
+        <h4>{{ contact.name }}</h4>
+    
+        {% if session['user_id'] == listing.seller %}
+          {% if not listing.is_sold %}
+            <form method="POST" action="/mark-sold/{{ listing.listing_id }}">
+              <button type="submit" class="messages--button">Mark as Sold</button>
+            </form>
+          {% else %}
+            <p style="color: green; font-weight: bold;">This item is sold.</p>
+          {% endif %}
+        {% else %}
+          <div class="stars" id="star-rating">
+            {% for i in range(1, 6) %}
+              <span class="star" data-value="{{ i }}">&#9733;</span>
+            {% endfor %}
+          </div>
+          <button class="messages--button">Rate Seller</button>
+        {% endif %}
       </div>
-      <button class="messages--button">Rate Seller</button>
-    </div>
+    </div>    
     {% else %}
       <p class="messages-container--no-messages">Click on a contact to start messaging!</p>
     {% endif %}
   </div>
 </div>
 
-  <!--So the stars will stay lit when hovered and clicked-->
-  <script>
-    const stars = document.querySelectorAll('#star-rating .star');
-    let selectedRating = 0;
+<script>
+  const stars = document.querySelectorAll('#star-rating .star');
+  let selectedRating = 0;
 
-    stars.forEach((star, idx) => {
-      star.addEventListener('mouseover', () => {
-        stars.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
-      });
-
-      star.addEventListener('mouseout', () => {
-        stars.forEach((s, i) => s.classList.toggle('hovered', false));
-      });
-
-      star.addEventListener('click', () => {
-        selectedRating = idx + 1;
-        stars.forEach((s, i) => s.classList.toggle('selected', i < selectedRating));
-        console.log('Rated:', selectedRating);
-      });
+  stars.forEach((star, idx) => {
+    star.addEventListener('mouseover', () => {
+      stars.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
     });
-  </script>
+    star.addEventListener('mouseout', () => {
+      stars.forEach(s => s.classList.remove('hovered'));
+    });
+    star.addEventListener('click', () => {
+      selectedRating = idx + 1;
+      stars.forEach((s, i) => s.classList.toggle('selected', i < selectedRating));
+    });
+  });
+
+  function toggleListingInfo() {
+    const infoPanel = document.getElementById('listing-info');
+    const toggleBtn = document.getElementById('toggle-info-btn');
+    const isVisible = infoPanel.style.display === 'block';
+
+    infoPanel.style.display = isVisible ? 'none' : 'block';
+    toggleBtn.innerText = isVisible ? 'View Listing Info' : 'Back to Messages';
+  }
+</script>
+
 {% endblock %}

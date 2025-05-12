@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% block head %}
-    <title>Create Listing</title>
+    <title>User Settings</title>
 
     <style>
         .create-listing {
@@ -112,34 +112,68 @@
 {% block body %}
 <div class="create-listing">
     <h1 class="create-listing--header">Settings</h1>
+    {% if success %}<p style="color: green;">{{ success }}</p>{% endif %}
+    {% if error %}<p style="color: red;">{{ error }}</p>{% endif %}
+
     <form class="create-listing--form" action="/settings" method="POST" enctype="multipart/form-data">
         <div class="create-listing--top">
             <div class="create-listing--left">
+
+                <!-- Username -->
                 <label class="create-listing--label">
                     Username
-                    <input class="create-listing--input" type="text" name="title" value="SlimeyTurtles" required />        
+                    <input class="create-listing--input" type="text" name="username" placeholder="Leave blank to keep current" />
                 </label>
-                
+
+                <!-- Email -->
                 <label class="create-listing--label">
                     Email
-                    <input class="create-listing--input" type="text" name="price" value="avinhahuynh@gmail.com" required />
+                    <input class="create-listing--input" type="email" name="email" placeholder="Leave blank to keep current" />
                 </label>
             </div>
+
             <div class="create-listing--right">
+                <!-- Password -->
                 <label class="create-listing--label">
-                    Password
-                    <input class="create-listing--input" type="password" value="password" required />
+                    New Password
+                    <input class="create-listing--input" type="password" name="password" placeholder="Enter new password (optional)" />
                 </label>
+
+                <!-- Profile Image Upload -->
                 <label class="create-listing--label">
-                    Image
+                    Profile Image (.jpg only)
                     <div class="create-listing--dropzone">
-                        <input type="file" name="image" id="image-upload" accept="image/*" hidden />
-                        <label for="image-upload" class="create-listing--droptext">Click or drag an image here</label>
+                        <input type="file" name="image" id="image-upload" accept=".jpg,image/jpeg" hidden />
+                        <label for="image-upload" class="create-listing--droptext">Click or drag a .jpg image here</label>
                     </div>
+                    <p id="file-status" style="margin-top: 10px; color: green;"></p>
                 </label>
             </div>
         </div>
-      <button type="submit" class="create-listing--button">Save Changes</button>
+
+        <button type="submit" class="create-listing--button">Save Changes</button>
     </form>
-  </div>
+</div>
+
+<!-- File input feedback script -->
+<script>
+document.getElementById('image-upload').addEventListener('change', function () {
+    const fileStatus = document.getElementById('file-status');
+    const file = this.files[0];
+
+    if (!file) {
+        fileStatus.textContent = '';
+        return;
+    }
+
+    const isJPG = file.name.toLowerCase().endsWith('.jpg') || file.name.toLowerCase().endsWith('.jpeg');
+    if (isJPG) {
+        fileStatus.textContent = `Selected: ${file.name}`;
+        fileStatus.style.color = 'green';
+    } else {
+        fileStatus.textContent = 'Invalid file type. Only .jpg files are allowed.';
+        fileStatus.style.color = 'red';
+    }
+});
+</script>
 {% endblock %}

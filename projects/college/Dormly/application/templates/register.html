@@ -99,21 +99,37 @@
 <div class="center-wrapper">
     <div class="card">
         <h1 class="title">Sign Up</h1>
-        <form method="POST" action="/signup">
+        <form method="POST" action="/register">
             <!-- Email -->
             <div class="form-group floating-label">
                 <input type="email" id="email" name="email" class="input-field" placeholder=" " required>
-                <label for="email" class="floating-label-text">Email</label>
+                <label for="email" class="floating-label-text">
+                    Email <span style="color: red;">*</span>
+                </label>
             </div>
+
             <!-- Password -->
             <div class="form-group floating-label">
                 <input type="password" id="password" name="password" class="input-field" placeholder=" " required>
-                <label for="password" class="floating-label-text">Password</label>
+                <label for="password" class="floating-label-text">
+                    Password <span style="color: red;">*</span>
+                </label>
             </div>
+
             <!-- Confirm Password -->
             <div class="form-group floating-label">
                 <input type="password" id="confirm_password" name="confirm_password" class="input-field" placeholder=" " required>
-                <label for="confirm_password" class="floating-label-text">Confirm Password</label>
+                <label for="confirm_password" class="floating-label-text">
+                    Confirm Password <span style="color: red;">*</span>
+                </label>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group">
+                <label style="font-size: 0.875rem;">
+                    <input type="checkbox" name="terms" required>
+                    <span style="color: red;">*</span> I have read and accept the <a href="/terms">Terms and Conditions</a>
+                </label>
             </div>
             <!-- Submit -->
             <button type="submit" class="button">Create Account</button>
@@ -124,4 +140,37 @@
         </form>
     </div>
 </div>
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm_password').value;
+      const terms = document.querySelector('input[name="terms"]').checked;
+  
+      if (!email.endsWith('@sfsu.edu')) {
+        alert('Please use a valid SFSU email address.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        e.preventDefault();
+        return;
+      }
+  
+      if (!terms) {
+        alert('You must accept the Terms and Conditions.');
+        e.preventDefault();
+      }
+    });
+  </script>
 {% endblock %}
+
+  
