@@ -12,32 +12,27 @@
     </div>
 
     <div class="my-navbar--right">
-        {% if user_logged_in %}
+
+        {% if session['user_id'] %}
+        <h3 class="my-navbar--right--title sen-700">{{ session['username'] }}</h3>
         <div class="dropdown">
             <img class="my-navbar--right--profile-picture dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
                         src="{{ url_for('static', filename=session['profile_pic'].replace('static/', '')) }}" alt="profile picture">
             <ul class="my-navbar--dropdown dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/settings">Settings</a></li>
-                <li><a class="dropdown-item" href="/test_unregistered">Logout</a></li>
-            </ul>
-        </div>
-        {% endif %}
-
-
-        {% if session['user_id'] %}
-        <p>{{ session['username'] }}</p>
-        {% endif %}
-
-
-        <div class="dropdown">
-            <h3 class="my-navbar--right--menu sen-700 dropdown-toggle" id="my-navbarDropdown" data-bs-toggle="dropdown" aria-expanded="false">Menu</h3>
-            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
-                <li><a class="dropdown-item" href="/login">Login</a></li>
-                <li><a class="dropdown-item" href="/register">Register</a></li>
-                <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                <li><a class="dropdown-item" href="/create-listing">Create Listing</a></li>
                 <li><a class="dropdown-item" href="/about/matthew">About</a></li>
+                <li><a class="dropdown-item" href="/logout">Logout</a></li>
             </ul>
         </div>
+
+
+        {% endif %}
+
+        {% if not session['user_id'] %}
+        <h3 class="my-navbar--right--title sen-400" onclick="window.location.href='/login'">Login</h3>
+        <h3 class="my-navbar--right--title signup sen-700" onclick="window.location.href='/register'">Sign Up</h3>
+        {% endif %}
     </div>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -55,6 +50,7 @@
         align-items: center;
         padding: 5px 20px;
         margin-bottom: -5px;
+        padding-top: 15px;
     }
 
     .my-navbar--left {
@@ -133,11 +129,23 @@
         cursor: pointer;
     }
 
-    .my-navbar--right--menu {
-        font-size: 24px;
-        height: 45px;
-        align-content: center;
+    .my-navbar--right--title {
+        font-size: 20px;
+        align-self: center;
         margin: 0;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .signup {
+        color: #000;
+        text-decoration: underline;
+        text-decoration-color: black;
+        text-decoration-thickness: 2px;
+    }
+
+    .my-navbar--right--title:hover {
+        transform: scale(1.03);
     }
 
     .navbar--subtext {
