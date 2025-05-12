@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block head %}
+    <title>Dormly - My Listings</title>
+
+    <style>
+        .catalog-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: left;
+            padding: 0 10px;
+        }
+        
+        .index--divider {
+            margin: 2rem 0;
+            border: 1px solid #ccc;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+
+    <h2 class="catalog-title">My Listings</h2>
+
+    {% include 'components/my-listings/my-listings.html' %}
+
+    <hr class="index--divider">
+
+    <h2 class="catalog-title">Archived</h2>
+
+    {% include 'components/my-listings/archived.html' %}
+
+{% endblock %}

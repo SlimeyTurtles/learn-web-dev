@@ -22,6 +22,28 @@ print('Successfully Loaded database!')
 def load_team_data():
     with open('./data/team.json') as f:
         return json.load(f)
+    
+def clean_catalog_items(catalog_items):
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+    
+         # Calculate days ago (assuming you have a 'created_at' field)
+        if 'created_at' in item:
+            # Check if 'created_at' is already a datetime object
+            if isinstance(item["created_at"], datetime):
+                created_at = item["created_at"]
+            else:
+                # Adjust the format to match the 'Sat, 10 May 2025 07:45:50 GMT' structure
+                created_at = datetime.strptime(item["created_at"], '%a, %d %b %Y %H:%M:%S GMT')
+                
+            item['days_ago'] = (datetime.now() - created_at).days
+        else:
+            item['days_ago'] = None  # If no 'created_at' field, set to None
+    
+    return catalog_items
 
 team_data = load_team_data()
 
@@ -217,6 +239,26 @@ def listing(listing_id):
     else:
         abort(404)
 
+@app.route('/edit/<int:listing_id>')
+def edit(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        listing = clean_catalog_items([listing])[0]
+
+        return render_template("edit.html", item=listing)
+    else:
+        abort(404)
+
 
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
@@ -287,7 +329,6 @@ def mark_sold(listing_id):
     conn.commit()
     cursor.close()
     return redirect(request.referrer or '/')
-
 
 ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
 UPLOAD_FOLDER = os.path.join('static', 'profiles')
@@ -421,26 +462,9 @@ def home_search_only_category(category_id):
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
     events = sfsu_events()
-    # Adds the category id (enum where 0 is all categories)
-    if category_id == 0:
-        catalog_items = search_without_category(search).get_json()
-    else:
-        catalog_items = search_with_category(category_id, search).get_json()
 
-    # Adds the not found image if the image path is not found
-    for item in catalog_items:
-        image_path = os.path.join('static', item["image_path"])
-
-        if not os.path.isfile(image_path):
-            item["image_path"] = os.path.join('images', 'notfound.png')
-    
-        # Calculate days ago (assuming you have a 'created_at' field)
-        if 'created_at' in item:
-            # Adjust the format to match the 'Sat, 10 May 2025 07:45:50 GMT' structure
-            created_at = datetime.strptime(item["created_at"], '%a, %d %b %Y %H:%M:%S GMT')
-            item['days_ago'] = (datetime.now() - created_at).days
-        else:
-            item['days_ago'] = None  # If no 'created_at' field, set to None
+    catalog_items = clean_catalog_items(
+        (search_without_category(search) if category_id == 0 else search_with_category(category_id, search)).get_json())
 
     return render_template('index.html', 
                             catalog_items=catalog_items, 
@@ -486,12 +510,7 @@ def saved():
 
     catalog_items = search_without_category(search).get_json()
 
-    # Adds the not found image if the image path is not found
-    for item in catalog_items:
-        image_path = os.path.join('static', item["image_path"])
-
-        if not os.path.isfile(image_path):
-            item["image_path"] = os.path.join('images', 'notfound.png')
+    catalog_items = clean_catalog_items(catalog_items)
 
     return render_template('saved.html', 
                             catalog_items=catalog_items, 
@@ -501,6 +520,46 @@ def saved():
                             user_logged_in=True
                            )
 
+@app.route('/my-listings')
+def mylistings():
+
+    
+    if ('user_id' not in session):
+        return redirect('/login')
+
+    cursor = conn.cursor()
+
+    # Get the user's active listings
+    query = """
+        SELECT * FROM Listings
+        WHERE seller = %s AND is_sold = FALSE;
+    """
+    cursor.execute(query, (session['user_id'],))
+    rows = cursor.fetchall()
+    columns = [desc[0] for desc in cursor.description]
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    active = jsonify(listings).get_json()
+
+    query = """
+        SELECT * FROM Listings
+        WHERE seller = %s AND is_sold = TRUE;
+    """
+    cursor.execute(query, (session['user_id'],))
+    rows = cursor.fetchall()
+    columns = [desc[0] for desc in cursor.description]
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    archived = jsonify(listings).get_json()
+
+    active = clean_catalog_items(active)
+    archived = clean_catalog_items(archived)
+
+    return render_template('my-listings.html', 
+                            catalog_items=active,
+                            archived=archived, 
+                            item_count=len(active) + len(archived),
+                           )
     
 @app.route('/test_unregistered')
 def test_unregistered():
