@@ -27,12 +27,12 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-        }
-        
-        .catalog--right--banner {
             font-size: 36px;
             font-weight: 700;
             color: #3E362E;
+        }
+        
+        .catalog--right--banner {
 
             display: flex;
             flex-direction: row;
@@ -76,10 +76,8 @@
 
             <img class="listing--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
             <div class="catalog--right">
-                <div class="catalog--right--banner">
-                    <p class="catalog--right--title">{{ item.title }}</p>
-                    <p class="catalog--right--price">${{ item.price }}</p>
-                </div>
+                <p class="catalog--right--title">{{ item.title }}</p>
+                <p class="catalog--right--price">${{ item.price }}</p>
                 <p class="catalog--right--location">Mary Park Hall</p>
                 <p class="catalog--right--description">{{ item.item_description }}</p>
 
