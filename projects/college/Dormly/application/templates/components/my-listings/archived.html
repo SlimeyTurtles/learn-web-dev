@@ -1,0 +1,16 @@
+<div class="catalog-items">
+    {% for item in archived %}
+            {% include 'components/my-listings/my-listings-box.html' %}
+    {% endfor %}
+</div>
+
+<style>
+    .catalog-items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 15px;
+        width: 100%;
+    }
+</style>

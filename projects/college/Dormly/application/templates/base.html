@@ -18,6 +18,17 @@
 </head>
 <body>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            <ul>
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    {% endwith %}
 
 
     {% include 'components/navbar.html' %}
@@ -83,4 +94,37 @@
     .content {
         min-height: 80vh;
     }
+
+    .flash-messages {
+        position: absolute;
+        bottom: 20px;  /* Adjust as needed */
+        right: 20px;   /* Adjust as needed */
+        z-index: 9999; /* Ensure it stays above other content */
+        max-width: 300px;  /* Max width of the message container */
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #4CAF50; /* Green background */
+        color: white;
+        font-size: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .flash-messages ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+    }
+
+    .flash-messages .success {
+        background-color: #4CAF50; /* Green */
+    }
+
+    .flash-messages .error {
+        background-color: #f44336; /* Red */
+    }
+
+    .flash-messages li {
+        margin-bottom: 10px;
+    }
+
 </style>

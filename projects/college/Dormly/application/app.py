@@ -1,7 +1,10 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
+from flask import Flask, abort, flash, json, render_template, jsonify, request, redirect, session
 from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+from datetime import datetime
+
 import scripts.db as db
 from events import sfsu_events
 from data.messages import messages_data, contacts_data 
@@ -19,6 +22,28 @@ print('Successfully Loaded database!')
 def load_team_data():
     with open('./data/team.json') as f:
         return json.load(f)
+    
+def clean_catalog_items(catalog_items):
+    for item in catalog_items:
+        image_path = os.path.join('static', item["image_path"])
+
+        if not os.path.isfile(image_path):
+            item["image_path"] = os.path.join('images', 'notfound.png')
+    
+         # Calculate days ago (assuming you have a 'created_at' field)
+        if 'created_at' in item:
+            # Check if 'created_at' is already a datetime object
+            if isinstance(item["created_at"], datetime):
+                created_at = item["created_at"]
+            else:
+                # Adjust the format to match the 'Sat, 10 May 2025 07:45:50 GMT' structure
+                created_at = datetime.strptime(item["created_at"], '%a, %d %b %Y %H:%M:%S GMT')
+                
+            item['days_ago'] = (datetime.now() - created_at).days
+        else:
+            item['days_ago'] = None  # If no 'created_at' field, set to None
+    
+    return catalog_items
 
 team_data = load_team_data()
 
@@ -46,14 +71,15 @@ def login():
         password = request.form['password']
 
         cursor = conn.cursor()
-        cursor.execute("SELECT user_id, username, password_hash FROM Users WHERE email = %s;", (email,))
+        cursor.execute("SELECT user_id, username, password_hash, profile_pic FROM Users WHERE email = %s;", (email,))
         user = cursor.fetchone()
 
         if user and check_password_hash(user[2], password):
-            session['user_id'] = user[0]  # Store user in session
-            session['username'] = user[1] # to get the username
+            session['user_id'] = user[0]
+            session['username'] = user[1]
             session['email'] = email
-            return redirect(f"/home/0")  # or wherever you want to redirect
+            session['profile_pic'] = user[3]  # Add profile_pic to session
+            return redirect(f"/home/0")
         else:
             return render_template('login.html', error="Invalid credentials")
 
@@ -74,7 +100,7 @@ def register():
         email = request.form['email']
         password = request.form['password']
         password_hash = generate_password_hash(password)
-        username = request.form['username']
+        #username = request.form['username']
 
         terms_accepted = request.form.get('terms')
 
@@ -83,9 +109,14 @@ def register():
         if not terms_accepted:
             return render_template('register.html', error="You must accept the terms and conditions.")
 
+        default_profile_pic = 'static/profiles/frog3.jpg'
+
         cursor = conn.cursor()
         try:
-            cursor.execute("INSERT INTO Users (email,username, password_hash) VALUES (%s,%s, %s);", (email,username, password_hash))
+            cursor.execute(
+                "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
+                (email, 'Gator Buyer', password_hash, default_profile_pic)
+            )
             conn.commit()
             return redirect('/login')
         except Exception as e:
@@ -208,6 +239,27 @@ def listing(listing_id):
     else:
         abort(404)
 
+@app.route('/edit/<int:listing_id>')
+def edit(listing_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        listing = clean_catalog_items([listing])[0]
+
+        return render_template("edit.html", item=listing)
+    else:
+        abort(404)
+
+
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
     if request.method == 'POST':
@@ -216,48 +268,120 @@ def create_listing():
             title = request.form['title']
             price = float(request.form['price'])
             description = request.form['description']
-            location = request.form['location']
             category = request.form['tags']
-            seller = "example@sfsu.edu"  # Replace with session-based user
-            is_sold = 0
-            image_path = '/static/images/notfound.png'
-            # Hold off on Image handling
-            # image_file = request.files['image']
-            # if image_file and image_file.filename:
-            #     filename = secure_filename(image_file.filename)
-            #     upload_dir = os.path.join('static', 'images')
-            #     os.makedirs(upload_dir, exist_ok=True)
-            #     image_path = os.path.join('uploads', filename)  # store relative path
-            #     image_file.save(os.path.join('static', image_path))
-            # else:
-            #     image_path = 'images/notfound.png'  # default fallback if needed
 
-            # Save to DB
+            # Map category to category_id (integer)
+            tag_to_id = {
+                'Rent': 1,
+                'Furniture': 2,
+                'Clothes': 3,
+                'Electronics': 4,
+                'Entertainment': 5,
+                'Events': 6
+            }
+            category_id = tag_to_id.get(category)
+            if category_id is None:
+                flash("Invalid category selected.", "error")
+                return "Invalid category selected.", 400
+
+            seller = session['user_id']
+            is_sold = 0
+            is_approved = 0
+
+            # Handle image upload
+            image_file = request.files.get('image')
+            image_path = 'static/images/default.jpg'  # default path
+
+            if image_file and image_file.filename:
+                filename = secure_filename(image_file.filename)
+                if filename.lower().endswith(('.jpg', '.jpeg')):
+                    upload_dir = os.path.join('static', 'images')
+                    os.makedirs(upload_dir, exist_ok=True)
+                    saved_path = os.path.join(upload_dir, filename)
+                    image_file.save(saved_path)
+                    image_path = os.path.join('static', 'images', filename)
+                else:
+                    flash("Only .jpg or .jpeg files are allowed.", "error")
+                    return "Only .jpg or .jpeg files are allowed.", 400
+            else:
+                flash("Image upload is required.", "error")
+                return "Image upload is required.", 400
+
+            # Save to database
             cursor = conn.cursor()
             query = """
-                    INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold)
-                    VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s)
-                """
-            cursor.execute(query, (1, 1, title, description, price, image_path, is_sold))
+                INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold, is_approved)
+                VALUES (%s, %s, %s, %s, %s, %s, NOW(), %s, %s)
+            """
+            cursor.execute(query, (category_id, seller, title, description, price, image_path, is_sold, is_approved))
             conn.commit()
             cursor.close()
+
+            flash("Listing created successfully!", "success")
 
             return redirect('/home/0')
 
         except Exception as e:
             print("Error creating listing:", e)
+
+            flash("An error occurred while creating the listing.", "error")
             return "An error occurred while creating the listing.", 500
 
     return render_template("create-listing.html", user_logged_in=True)
 
 @app.route('/mark-sold/<int:listing_id>', methods=['POST'])
 def mark_sold(listing_id):
-    cursor = conn.cursor()
-    cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
-    conn.commit()
-    cursor.close()
-    return redirect(request.referrer or '/')
 
+    cursor = conn.cursor()
+    cursor.execute("SELECT seller FROM Listings WHERE listing_id = %s;", (listing_id))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
+        conn.commit()
+        cursor.close()
+
+        flash("Listing marked as sold!", "success")
+
+        return redirect('/my-listings')
+    else:
+        abort(404)
+
+@app.route('/delete/<int:listing_id>', methods=['POST'])
+def delete_listing(listing_id):
+
+    cursor = conn.cursor()
+    cursor.execute("SELECT seller FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        cursor.execute("DELETE FROM Listings WHERE listing_id = %s", (listing_id,))
+        conn.commit()
+        cursor.close()
+
+        flash("Listing deleted successfully!", "success")
+
+        return redirect('/my-listings')  # Redirect to the listing page (or wherever you'd like)
+    else:
+        abort(404)
+
+
+ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
+UPLOAD_FOLDER = os.path.join('static', 'profiles')
 
 @app.route("/settings", methods=["GET", "POST"])
 def settings():
@@ -265,48 +389,62 @@ def settings():
         return redirect('/login')
 
     user_id = session["user_id"]
+    success_message = None
+    error_message = None
 
     if request.method == 'POST':
-        # Get form data
-        email = request.form['email']
-        username = request.form['username']
-        password = request.form['password']
-
-        # Use current session values if fields are empty
-        if not email:
-            email = session["email"]
-        if not username:
-            username = session["username"]
+        email = request.form.get('email') or session["email"]
+        username = request.form.get('username') or session["username"]
+        password = request.form.get('password')
+        image_file = request.files.get('image')
 
         cursor = conn.cursor()
 
-        if password:
-            password_hashed = generate_password_hash(password)
-            update_query = """
-                UPDATE Users 
-                SET email = %s, username = %s, password_hash = %s
-                WHERE user_id = %s
-            """
-            cursor.execute(update_query, (email, username, password_hashed, user_id))
-            session["password_hash"] = password_hashed  # Update session
-        else:
-            update_query = """
-                UPDATE Users 
-                SET email = %s, username = %s
-                WHERE user_id = %s
-            """
-            cursor.execute(update_query, (email, username, user_id))
+        try:
+            # Update email/username/password if changed
+            if password:
+                password_hashed = generate_password_hash(password)
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s, password_hash=%s WHERE user_id=%s
+                """, (email, username, password_hashed, user_id))
+                session["password_hash"] = password_hashed
+            else:
+                cursor.execute("""
+                    UPDATE Users SET email=%s, username=%s WHERE user_id=%s
+                """, (email, username, user_id))
 
-        conn.commit()
-        cursor.close()
+            # Handle image upload if a file is selected
+            if image_file and image_file.filename != "":
+                filename = secure_filename(image_file.filename)
+                file_ext = filename.rsplit('.', 1)[1].lower()
 
-        # Update session values
-        session["email"] = email
-        session["username"] = username
+                if file_ext in {'jpg', 'jpeg'}:
+                    filename = f"user_{user_id}.jpg"
+                    image_path = os.path.join('static', 'profiles', filename)
+                    image_file.save(image_path)
 
-        return redirect('/settings')
+                    profile_pic_db_path = f"static/profiles/{filename}"
+                    cursor.execute("UPDATE Users SET profile_pic=%s WHERE user_id=%s", (profile_pic_db_path, user_id))
+                    session["profile_pic"] = profile_pic_db_path
+                    success_message = "Profile updated and image uploaded successfully!"
+                else:
+                    error_message = "Only JPG files are allowed."
+                    return render_template("settings.html", user=session, user_logged_in=True, error=error_message)
 
-    return render_template("settings.html", user=user_id, user_logged_in=True)
+            conn.commit()
+            session["email"] = email
+            session["username"] = username
+
+            if not success_message:
+                success_message = "Profile updated successfully!"
+
+        except Exception as e:
+            conn.rollback()
+            error_message = f"Error updating profile: {str(e)}"
+        finally:
+            cursor.close()
+
+    return render_template("settings.html", user=session, user_logged_in=True, success=success_message, error=error_message)
 
 # SEARCH AND HOME FUNCTIONS
 
@@ -374,18 +512,9 @@ def home_search_only_category(category_id):
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
     events = sfsu_events()
-    # Adds the category id (enum where 0 is all categories)
-    if category_id == 0:
-        catalog_items = search_without_category(search).get_json()
-    else:
-        catalog_items = search_with_category(category_id, search).get_json()
 
-    # Adds the not found image if the image path is not found
-    for item in catalog_items:
-        image_path = os.path.join('static', item["image_path"])
-
-        if not os.path.isfile(image_path):
-            item["image_path"] = os.path.join('images', 'notfound.png')
+    catalog_items = clean_catalog_items(
+        (search_without_category(search) if category_id == 0 else search_with_category(category_id, search)).get_json())
 
     return render_template('index.html', 
                             catalog_items=catalog_items, 
@@ -431,12 +560,7 @@ def saved():
 
     catalog_items = search_without_category(search).get_json()
 
-    # Adds the not found image if the image path is not found
-    for item in catalog_items:
-        image_path = os.path.join('static', item["image_path"])
-
-        if not os.path.isfile(image_path):
-            item["image_path"] = os.path.join('images', 'notfound.png')
+    catalog_items = clean_catalog_items(catalog_items)
 
     return render_template('saved.html', 
                             catalog_items=catalog_items, 
@@ -446,6 +570,45 @@ def saved():
                             user_logged_in=True
                            )
 
+@app.route('/my-listings')
+def mylistings():
+
+    if ('user_id' not in session):
+        return redirect('/login')
+
+    cursor = conn.cursor()
+
+    # Get the user's active listings
+    query = """
+        SELECT * FROM Listings
+        WHERE seller = %s AND is_sold = FALSE;
+    """
+    cursor.execute(query, (session['user_id'],))
+    rows = cursor.fetchall()
+    columns = [desc[0] for desc in cursor.description]
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    active = jsonify(listings).get_json()
+
+    query = """
+        SELECT * FROM Listings
+        WHERE seller = %s AND is_sold = TRUE;
+    """
+    cursor.execute(query, (session['user_id'],))
+    rows = cursor.fetchall()
+    columns = [desc[0] for desc in cursor.description]
+    listings = [dict(zip(columns, row)) for row in rows]
+
+    archived = jsonify(listings).get_json()
+
+    active = clean_catalog_items(active)
+    archived = clean_catalog_items(archived)
+
+    return render_template('my-listings.html', 
+                            catalog_items=active,
+                            archived=archived, 
+                            item_count=len(active) + len(archived),
+                           )
     
 @app.route('/test_unregistered')
 def test_unregistered():

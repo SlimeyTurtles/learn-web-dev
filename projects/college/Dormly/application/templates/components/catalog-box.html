@@ -4,7 +4,7 @@
         <p class="catalog--banner--title">{{ item.title }}</h3>
         <p class="catalog--banner--price">${{ item.price }}</p>
     </div>
-    <p class="catalog--location">Mary Park Hall</p>
+    <p class="catalog--date">Listed {{ item.days_ago }} Days Ago</p>
 </div>
 
 <style>
@@ -46,7 +46,7 @@
         margin: 0;
     }
 
-    .catalog--location {
+    .catalog--date {
         text-align: left;
         font-weight: 600;
         color: grey;
