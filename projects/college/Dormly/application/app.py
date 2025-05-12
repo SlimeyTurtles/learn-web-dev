@@ -1,5 +1,5 @@
 import os
-from flask import Flask, abort, json, render_template, jsonify, request, redirect, session
+from flask import Flask, abort, flash, json, render_template, jsonify, request, redirect, session
 from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
@@ -281,6 +281,7 @@ def create_listing():
             }
             category_id = tag_to_id.get(category)
             if category_id is None:
+                flash("Invalid category selected.", "error")
                 return "Invalid category selected.", 400
 
             seller = session['user_id']
@@ -300,8 +301,10 @@ def create_listing():
                     image_file.save(saved_path)
                     image_path = os.path.join('static', 'images', filename)
                 else:
+                    flash("Only .jpg or .jpeg files are allowed.", "error")
                     return "Only .jpg or .jpeg files are allowed.", 400
             else:
+                flash("Image upload is required.", "error")
                 return "Image upload is required.", 400
 
             # Save to database
@@ -314,21 +317,68 @@ def create_listing():
             conn.commit()
             cursor.close()
 
+            flash("Listing created successfully!", "success")
+
             return redirect('/home/0')
 
         except Exception as e:
             print("Error creating listing:", e)
+
+            flash("An error occurred while creating the listing.", "error")
             return "An error occurred while creating the listing.", 500
 
     return render_template("create-listing.html", user_logged_in=True)
 
 @app.route('/mark-sold/<int:listing_id>', methods=['POST'])
 def mark_sold(listing_id):
+
     cursor = conn.cursor()
-    cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
-    conn.commit()
-    cursor.close()
-    return redirect(request.referrer or '/')
+    cursor.execute("SELECT seller FROM Listings WHERE listing_id = %s;", (listing_id))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        cursor.execute("UPDATE Listings SET is_sold = TRUE WHERE listing_id = %s", (listing_id,))
+        conn.commit()
+        cursor.close()
+
+        flash("Listing marked as sold!", "success")
+
+        return redirect('/my-listings')
+    else:
+        abort(404)
+
+@app.route('/delete/<int:listing_id>', methods=['POST'])
+def delete_listing(listing_id):
+
+    cursor = conn.cursor()
+    cursor.execute("SELECT seller FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        cursor.execute("DELETE FROM Listings WHERE listing_id = %s", (listing_id,))
+        conn.commit()
+        cursor.close()
+
+        flash("Listing deleted successfully!", "success")
+
+        return redirect('/my-listings')  # Redirect to the listing page (or wherever you'd like)
+    else:
+        abort(404)
+
 
 ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
 UPLOAD_FOLDER = os.path.join('static', 'profiles')
@@ -523,7 +573,6 @@ def saved():
 @app.route('/my-listings')
 def mylistings():
 
-    
     if ('user_id' not in session):
         return redirect('/login')
 
