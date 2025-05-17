@@ -294,20 +294,17 @@ def listing(listing_id):
     else:
         abort(404)
 
-
-
-
 @app.route('/create-listing', methods=['GET', 'POST'])
 def create_listing():
     if request.method == 'POST':
         try:
-            # Form data
+            # Get form inputs
             title = request.form['title']
             price = float(request.form['price'])
             description = request.form['description']
             category = request.form['tags']
 
-            # Map category to category_id (integer)
+            # Map category to ID
             tag_to_id = {
                 'Rent': 1,
                 'Furniture': 2,
@@ -327,16 +324,20 @@ def create_listing():
 
             # Handle image upload
             image_file = request.files.get('image')
-            image_path = 'static/images/default.jpg'  # default path
+            image_path = 'images/default.jpg'  # fallback image path
 
             if image_file and image_file.filename:
                 filename = secure_filename(image_file.filename)
+
                 if filename.lower().endswith(('.jpg', '.jpeg')):
                     upload_dir = os.path.join('static', 'images')
                     os.makedirs(upload_dir, exist_ok=True)
+
                     saved_path = os.path.join(upload_dir, filename)
                     image_file.save(saved_path)
-                    image_path = os.path.join('static', 'images', filename)
+
+                    # Store image path using forward slash for URL compatibility
+                    image_path = f'images/{filename}'
                 else:
                     flash("Only .jpg or .jpeg files are allowed.", "error")
                     return "Only .jpg or .jpeg files are allowed.", 400
@@ -344,7 +345,7 @@ def create_listing():
                 flash("Image upload is required.", "error")
                 return "Image upload is required.", 400
 
-            # Save to database
+            # Save listing to database
             cursor = conn.cursor()
             query = """
                 INSERT INTO Listings (category, seller, title, item_description, price, image_path, created_at, is_sold, is_approved)
@@ -355,16 +356,16 @@ def create_listing():
             cursor.close()
 
             flash("Listing created successfully!", "success")
-
             return redirect('/home/0')
 
         except Exception as e:
+            conn.rollback()
             print("Error creating listing:", e)
-
             flash("An error occurred while creating the listing.", "error")
-            return "An error occurred while creating the listing.", 500
+            return "Error creating listing", 500
 
-    return render_template("create-listing.html", user_logged_in=True)
+    return render_template('create-listing.html')
+
 
 @app.route('/mark-sold/<int:listing_id>', methods=['POST'])
 def mark_sold(listing_id):
