@@ -161,12 +161,17 @@ def messages_with_id(message_id):
     contacts = db.get_contacts_list(conn, current_user_id, all_messages)
 
     current_contact = None
-    for contact in contacts:
-        if contact['id'] == str(message_id):
-            current_contact =contact
-            break
-    print("DEBUG: message_id =", message_id)
-    print("DEBUG: Available contact IDs:", [contact['id'] for contact in contacts])
+    if message_id == 0:
+        current_contact = contacts[-1]
+
+    else:
+        for contact in contacts:
+            if contact['id'] == str(message_id):
+                current_contact =contact
+                break
+
+    #print("DEBUG: message_id =", message_id)
+    #print("DEBUG: Available contact IDs:", [contact['id'] for contact in contacts])
 
     if not current_contact:
         flash("Invalid conversation.")
@@ -186,24 +191,24 @@ def messages_with_id(message_id):
                 "sender": message_type
             })
 
-    if not messages_data:
-        welcome_message = "Hi there! Just reaching out to start a conversation."
-        item_id = current_contact["item_number"]
-
-        cursor.execute("""
-                INSERT INTO Messages (sender, receiver, item, content, created_at)
-                VALUES (%s, %s, %s, %s, NOW());
-            """, (current_user_id, current_contact["user_id"], item_id, welcome_message))
-        conn.commit()
-
-        # Append this message to messages_data manually
-        messages_data.append({
-            "text": welcome_message,
-            "sender": "user"
-        })
+    #if not messages_data:
+    #    welcome_message = "Hi there! Just reaching out to start a conversation."
+    #    item_id = current_contact["item_number"]
+#
+    #    cursor.execute("""
+    #            INSERT INTO Messages (sender, receiver, item, content, created_at)
+    #            VALUES (%s, %s, %s, %s, NOW());
+    #        """, (current_user_id, current_contact["user_id"], item_id, welcome_message))
+    #    conn.commit()
+#
+    #    # Append this message to messages_data manually
+    #    messages_data.append({
+    #        "text": welcome_message,
+    #        "sender": "user"
+    #    })
 
     listing = db.get_listing_info(conn, current_contact["item_number"])
-    print("Seller ID in listing:", listing["seller"])
+    #print("Seller ID in listing:", listing["seller"])
 
     if request.method == 'POST':
         content = request.form['content']
@@ -223,6 +228,44 @@ def messages_with_id(message_id):
                            listing=listing,
                            user_logged_in=True
                            )
+
+@app.route('/start-convo/<int:listing_id>', methods=['POST'])
+def start_conversation(listing_id):
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    current_user_id = session['user_id']
+    cursor = conn.cursor()
+
+    # Step 1: Get the seller for this listing
+    cursor.execute("SELECT seller FROM Listings WHERE listing_id = %s", (listing_id,))
+    result = cursor.fetchone()
+    if not result:
+        abort(404)
+    seller_id = result[0]
+
+    if seller_id == current_user_id:
+        return "You cannot message yourself.", 400
+
+    # Step 2: Check if message already exists for this user/listing
+    cursor.execute("""
+        SELECT message_id FROM Messages 
+        WHERE sender = %s AND receiver = %s AND item = %s
+        LIMIT 1
+    """, (current_user_id, seller_id, listing_id))
+    message = cursor.fetchone()
+
+    # Step 3: Send a default message if none exist
+    if not message:
+        cursor.execute("""
+            INSERT INTO Messages (sender, receiver, item, content, created_at)
+            VALUES (%s, %s, %s, %s, NOW())
+        """, (current_user_id, seller_id, listing_id, "Hi, I’m interested in your listing!"))
+        conn.commit()
+
+    # Step 4: Redirect to the conversation
+    return redirect(f"/messages/0")
+
 
 @app.route('/rate/<int:seller_id>', methods=['POST'])
 def rate_seller(seller_id):

@@ -82,7 +82,9 @@
                 <p class="catalog--right--description">{{ item.item_description }}</p>
 
                 <!-- For the Message user box-->
-                <a href="/messages/1" class="chat-button">Message Seller</a>
+                <form method="POST" action="{{ url_for('start_conversation', listing_id=item.listing_id) }}">
+                    <button type="submit" class="chat-button">Message Seller</button>
+                </form>
                 <div class="catalog--right--location">
                     {% for i in range(1, 6) %}
                         {% if i <= item.avg_rating %}
