@@ -9,19 +9,17 @@
             background: white;
             border-radius: 12px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
             width: fit-content;
         }
-        
+
         .create-listing--top {
             display: flex;
             flex-direction: row;
             justify-content: space-between;
             margin-bottom: 2rem;
-
             gap: 2rem;
         }
 
@@ -105,7 +103,6 @@
         .create-listing--button:hover {
             background-color: #8f7e6c;
         }
-
     </style>
 {% endblock %}
 
@@ -122,13 +119,17 @@
                 <!-- Username -->
                 <label class="create-listing--label">
                     Username
-                    <input class="create-listing--input" type="text" name="username" placeholder="Leave blank to keep current" />
+                    <input class="create-listing--input" type="text" name="username"
+                        placeholder="Leave blank to keep current"
+                        value="{{ user.username }}" />
                 </label>
 
                 <!-- Email -->
                 <label class="create-listing--label">
                     Email
-                    <input class="create-listing--input" type="email" name="email" placeholder="Leave blank to keep current" />
+                    <input class="create-listing--input" type="email" name="email"
+                        placeholder="Leave blank to keep current"
+                        value="{{ user.email }}" />
                 </label>
             </div>
 

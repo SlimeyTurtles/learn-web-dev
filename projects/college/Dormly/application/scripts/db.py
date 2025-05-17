@@ -82,7 +82,7 @@ def get_all_messages_from_id(conn, user_id):
             SELECT *
             FROM csc648_db.Messages 
             WHERE sender = %s OR receiver = %s
-            ORDER BY created_at DESC;
+            ORDER BY created_at ASC;
         """, (user_id, user_id))
 
     return cursor.fetchall()

@@ -29,8 +29,7 @@ def clean_catalog_items(catalog_items):
 
         if not os.path.isfile(image_path):
             item["image_path"] = os.path.join('images', 'notfound.png')
-    
-         # Calculate days ago (assuming you have a 'created_at' field)
+
         if 'created_at' in item:
             # Check if 'created_at' is already a datetime object
             if isinstance(item["created_at"], datetime):
@@ -504,7 +503,11 @@ def search_without_category(search):
     
     cursor = conn.cursor()
     search_pattern = f"%{validated_search}%"
-    cursor.execute("SELECT * FROM Listings WHERE title LIKE %s OR item_description LIKE %s;", (search_pattern, search_pattern))
+    cursor.execute("""
+        SELECT * FROM Listings 
+        WHERE (title LIKE %s OR item_description LIKE %s)
+        AND is_sold = 0 AND is_approved = 1;
+    """, (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
     columns = [desc[0] for desc in cursor.description]
@@ -524,12 +527,14 @@ def search_with_category(category_id, search):
     if validated_search:
         query = """
             SELECT * FROM Listings
-            WHERE category = %s AND (title LIKE %s OR item_description LIKE %s);
+            WHERE category = %s 
+            AND (title LIKE %s OR item_description LIKE %s)
+            AND is_sold = 0 AND is_approved = 1;
         """
         search_pattern = f"%{validated_search}%"
         cursor.execute(query, (category_id, search_pattern, search_pattern))
     else:
-        query = "SELECT * FROM Listings WHERE category = %s;"
+        query = "SELECT * FROM Listings WHERE category = %s AND is_sold = 0 AND is_approved = 1;"
         cursor.execute(query, (category_id,))
 
     rows = cursor.fetchall()
