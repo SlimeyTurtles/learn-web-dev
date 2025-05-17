@@ -54,7 +54,7 @@ def get_username_by_id(conn, user_id):
 def get_listing_info(conn, listing_id):
     cursor = conn.cursor()
     cursor.execute("""
-        SELECT title, item_description, price, image_path
+        SELECT seller, title, item_description, price, image_path
         FROM Listings
         WHERE listing_id = %s;
     """, (listing_id,))
@@ -63,13 +63,15 @@ def get_listing_info(conn, listing_id):
 
     if result:
         return {
-            "title": result[0],
-            "description": result[1],
-            "price": result[2],
-            "image_url": result[3]  # usually 'images/foo.jpg'
+            "seller": result[0],
+            "title": result[1],
+            "description": result[2],
+            "price": result[3],
+            "image_url": result[4]  # usually 'images/foo.jpg'
         }
     else:
         return None
+
 
 
 

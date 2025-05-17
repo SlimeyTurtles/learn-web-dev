@@ -83,6 +83,18 @@
 
                 <!-- For the Message user box-->
                 <a href="/messages/1" class="chat-button">Message Seller</a>
+                <div class="catalog--right--location">
+                    {% for i in range(1, 6) %}
+                        {% if i <= item.avg_rating %}
+                        <span style="color: #ffc107;">&#9733;</span>
+                        {% elif i - item.avg_rating < 1 %}
+                        <span style="color: #ffc107;">&#9733;</span> <!-- Could use a half-star graphic -->
+                        {% else %}
+                        <span style="color: #cbd5e0;">&#9733;</span>
+                        {% endif %}
+                    {% endfor %}
+                    ({{ item.review_count }} reviews)
+                </div>
             </div>
         </div>
     </div>

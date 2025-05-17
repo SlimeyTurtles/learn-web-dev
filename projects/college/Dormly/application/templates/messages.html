@@ -209,7 +209,7 @@
       <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
       <div class="seller-profile--info">
         <h4>{{ contact.name }}</h4>
-    
+        
         {% if session['user_id'] == listing.seller %}
           {% if not listing.is_sold %}
             <form method="POST" action="/mark-sold/{{ listing.listing_id }}">
@@ -224,7 +224,11 @@
               <span class="star" data-value="{{ i }}">&#9733;</span>
             {% endfor %}
           </div>
-          <button class="messages--button">Rate Seller</button>
+          <form method="POST" action="/rate/{{ listing.seller }}">
+            <input type="hidden" id="rating-input" name="rating" value="0">
+            <button type="submit" class="messages--button">Rate Seller</button>
+          </form>
+
         {% endif %}
       </div>
     </div>    
@@ -236,17 +240,21 @@
 
 <script>
   const stars = document.querySelectorAll('#star-rating .star');
+  const ratingInput = document.getElementById('rating-input');
   let selectedRating = 0;
 
   stars.forEach((star, idx) => {
     star.addEventListener('mouseover', () => {
       stars.forEach((s, i) => s.classList.toggle('hovered', i <= idx));
     });
+
     star.addEventListener('mouseout', () => {
       stars.forEach(s => s.classList.remove('hovered'));
     });
+
     star.addEventListener('click', () => {
       selectedRating = idx + 1;
+      ratingInput.value = selectedRating;
       stars.forEach((s, i) => s.classList.toggle('selected', i < selectedRating));
     });
   });

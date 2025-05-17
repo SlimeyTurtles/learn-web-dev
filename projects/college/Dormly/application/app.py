@@ -166,6 +166,12 @@ def messages_with_id(message_id):
         if contact['id'] == str(message_id):
             current_contact =contact
             break
+    print("DEBUG: message_id =", message_id)
+    print("DEBUG: Available contact IDs:", [contact['id'] for contact in contacts])
+
+    if not current_contact:
+        flash("Invalid conversation.")
+        return redirect('/friends')  # or wherever makes sense
 
     messages_data = []
 
@@ -198,7 +204,7 @@ def messages_with_id(message_id):
         })
 
     listing = db.get_listing_info(conn, current_contact["item_number"])
-
+    print("Seller ID in listing:", listing["seller"])
 
     if request.method == 'POST':
         content = request.form['content']
@@ -219,6 +225,44 @@ def messages_with_id(message_id):
                            user_logged_in=True
                            )
 
+@app.route('/rate/<int:seller_id>', methods=['POST'])
+def rate_seller(seller_id):
+    buyer_id = session.get('user_id')
+    rating = int(request.form['rating'])
+    comments = request.form.get('comments', '')
+
+    # Safety check: make sure the seller exists
+    cursor = conn.cursor()
+    cursor.execute("SELECT 1 FROM Users WHERE user_id = %s", (seller_id,))
+    if not cursor.fetchone():
+        flash("Invalid seller.")
+        return redirect("/home/0")
+
+    # Prevent rating yourself
+    if buyer_id == seller_id:
+        flash("You can't rate yourself.")
+        return redirect("/friends")
+
+    try:
+        cursor.execute("""
+            INSERT INTO Reviews (buyer, seller, rating, comments)
+            VALUES (%s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE
+            rating = VALUES(rating),
+            comments = VALUES(comments),
+            created_at = CURRENT_TIMESTAMP;
+        """, (buyer_id, seller_id, rating, comments))
+        conn.commit()
+        flash("Rating submitted.")
+    except Exception as e:
+        conn.rollback()
+        flash(f"Error saving rating: {e}")
+    
+    return redirect("/friends")
+
+
+
+
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
     cursor = conn.cursor()
@@ -229,9 +273,20 @@ def listing(listing_id):
         columns = [desc[0] for desc in cursor.description]
         listing = dict(zip(columns, row))
 
-        # Adds the not found image if the image path is not found
-        image_path = os.path.join('static', listing["image_path"])
+        cursor.execute("""
+            SELECT ROUND(AVG(rating), 1) AS avg_rating, COUNT(*) AS review_count
+            FROM Reviews
+            WHERE seller = %s;
+        """, (listing["seller"],))
+        rating_row = cursor.fetchone()
+        avg_rating = rating_row[0] if rating_row[0] else 0
+        review_count = rating_row[1]
 
+        listing["avg_rating"] = avg_rating
+        listing["review_count"] = review_count
+
+        # Image fallback
+        image_path = os.path.join('static', listing["image_path"])
         if not os.path.isfile(image_path):
             listing["image_path"] = os.path.join('images', 'notfound.png')
 
@@ -239,25 +294,7 @@ def listing(listing_id):
     else:
         abort(404)
 
-@app.route('/edit/<int:listing_id>')
-def edit(listing_id):
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id))
-    row = cursor.fetchone()
 
-    if row:
-        columns = [desc[0] for desc in cursor.description]
-        listing = dict(zip(columns, row))
-
-        # Check if the user is the seller of the listing
-        if listing["seller"] != session["user_id"]:
-            abort(403)
-
-        listing = clean_catalog_items([listing])[0]
-
-        return render_template("edit.html", item=listing)
-    else:
-        abort(404)
 
 
 @app.route('/create-listing', methods=['GET', 'POST'])
