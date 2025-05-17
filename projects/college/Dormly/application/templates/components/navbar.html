@@ -16,8 +16,13 @@
         {% if session['user_id'] %}
         <h3 class="my-navbar--right--title sen-700">{{ session['username'] }}</h3>
         <div class="dropdown">
-            <img class="my-navbar--right--profile-picture dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+            {% if session['profile_pic'] %}
+                    <img class="my-navbar--right--profile-picture dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+
+
                         src="{{ url_for('static', filename=session['profile_pic'].replace('static/', '')) }}" alt="profile picture">
+            {% endif %}
+
             <ul class="my-navbar--dropdown dropdown-menu dropdown-menu-end" aria-labelledby="my-navbarDropdown">
                 <li><a class="dropdown-item" href="/settings">Settings</a></li>
                 <li><a class="dropdown-item" href="/create-listing">Create Listing</a></li>
