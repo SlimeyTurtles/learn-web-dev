@@ -38,7 +38,14 @@ def clean_catalog_items(catalog_items):
                 # Adjust the format to match the 'Sat, 10 May 2025 07:45:50 GMT' structure
                 created_at = datetime.strptime(item["created_at"], '%a, %d %b %Y %H:%M:%S GMT')
                 
-            item['days_ago'] = (datetime.now() - created_at).days
+            days_ago = (datetime.now() - created_at).days
+
+            if days_ago <= 0:
+                item['days_ago'] = "Today"
+            elif days_ago == 1:
+                item['days_ago'] = "Yesterday"
+            else:
+                item['days_ago'] = f"{days_ago} Days Ago"
         else:
             item['days_ago'] = None  # If no 'created_at' field, set to None
     
