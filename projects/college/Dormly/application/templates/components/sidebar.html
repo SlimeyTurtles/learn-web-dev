@@ -42,39 +42,7 @@
     {% endif %}
 
     <hr class="sidebar--divider">
-
-    <!--
-    <div class="tags">
-        <h3>Categories:</h3>
-        <select id="category-dropdown" class="category-dropdown">
-            <option value="0" {{ 'selected' if category_id == 0 else '' }}>All</option>
-            <option value="1" {{ 'selected' if category_id == 1 else '' }}>Rent</option>
-            <option value="2" {{ 'selected' if category_id == 2 else '' }}>Furniture</option>
-            <option value="3" {{ 'selected' if category_id == 3 else '' }}>Clothes</option>
-            <option value="4" {{ 'selected' if category_id == 4 else '' }}>Electronics</option>
-            <option value="5" {{ 'selected' if category_id == 5 else '' }}>Entertainment</option>
-            <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
-        </select>
-    </div>
-    -->
 </div>
-
-<script>
-    document.getElementById('search-button').addEventListener('click', function () {
-        const searchQuery = document.getElementById('search-input').value.trim();
-        const selectedCategory = document.getElementById('category-dropdown').value;
-
-        if (searchQuery && selectedCategory) {
-            window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
-        } else if (searchQuery) {
-            window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
-        } else if (selectedCategory) {
-            window.location.href = `/home/${selectedCategory}`;
-        } else {
-            window.location.href = '/';
-        }
-    });
-</script>
 
 <style>
     .sidebar {

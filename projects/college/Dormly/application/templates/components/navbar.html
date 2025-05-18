@@ -6,7 +6,7 @@
         <h3 class="my-navbar--left--title sen-700" onclick="window.location.href='/'">Dormly</h3>
     </div>
 
-    <div class="my-navbar--center">
+    <form class="my-navbar--center">
         <select id="category-dropdown" class="my-navbar--center--searchbar" style="width: 100px">
                 <option value="0" {{ 'selected' if category_id == 0 else '' }}>All</option>
                 <option value="1" {{ 'selected' if category_id == 1 else '' }}>Rent</option>
@@ -18,11 +18,8 @@
         </select>
         <input id="search-input" type="text" class="my-navbar--center--searchbar" placeholder="Search..." value="{{ search }}">
 
-        <img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="my-navbar--center--search-icon">
-
-
-
-    </div>
+        <button type="submit"><img id="search-button" src="{{ url_for('static', filename='icons/search.svg') }}" alt="search-icon" class="my-navbar--center--search-icon"></button>
+    </form>
 
     <div class="my-navbar--right">
 
@@ -58,6 +55,26 @@
 </nav>
 
 <p class="navbar--subtext">SFSU Software Engineering Project CSC 648-848, Spring 2025. For Demonstration Only</p>
+
+<script>
+    const form = document.querySelector('.my-navbar--center');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent the default form submission
+        const searchQuery = document.getElementById('search-input').value.trim();
+        const selectedCategory = document.getElementById('category-dropdown').value;
+
+        if (searchQuery && selectedCategory) {
+            window.location.href = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
+        } else if (searchQuery) {
+            window.location.href = `/home/0/${encodeURIComponent(searchQuery)}`;
+        } else if (selectedCategory) {
+            window.location.href = `/home/${selectedCategory}`;
+        } else {
+            window.location.href = '/';
+        }
+    });
+</script>
 
 <style>
 
@@ -104,6 +121,8 @@
         align-items: center;
         justify-content: center;
 
+        gap: 4px;
+
         position: absolute;
         left: calc(50% - 15px);
         transform: translateX(-50%);
@@ -111,8 +130,8 @@
     }
 
     .my-navbar--center--searchbar {
-        background-color: black;
-        color: white;
+        color: rgba(255, 255, 255, 0.9);
+        background: #3E362E;
         border: none;
         border-radius: 4px;
         padding: 8px 12px;
@@ -120,11 +139,24 @@
         width: 600px;
     }
 
+    .my-navbar--center button {
+        background-color: transparent;
+        border: none;
+        cursor: pointer;
+        width: 22px;
+        height: 22px;
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
     .my-navbar--center--search-icon {
         width: 22px;
         height: 22px;
-        position: relative;
-        right: 30px;
+        position: absolute;
+        right: 0px;
+        transform: translateY(-50%);
     }
 
     .my-navbar--center--searchbar::placeholder {
