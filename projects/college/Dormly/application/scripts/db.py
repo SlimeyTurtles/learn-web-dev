@@ -50,6 +50,13 @@ def get_username_by_id(conn, user_id):
     result = cursor.fetchone()
     return result[0] if result[0] is not None else "Anonymous"
 
+def get_pic_by_id(conn, user_id):
+    cursor = conn.cursor()
+    cursor.execute("SELECT profile_pic FROM Users WHERE user_id = %s;", (user_id,))
+    result = cursor.fetchone()
+    return result[0] if result[0] is not None else "profiles/frog3.jpg"
+
+
 
 def get_listing_info(conn, listing_id):
     cursor = conn.cursor()
@@ -94,10 +101,12 @@ def get_contacts_list(conn, user_id, messages):
     for message in messages:
 
         other_person_id = message[1] if message[1] != user_id else message[2]
+
         current_message = {
             "id": str(len(contacts) + 1),
             "name": get_username_by_id(conn, other_person_id),
             "user_id": other_person_id,
+            "profile_pic": get_pic_by_id(conn,other_person_id).replace('static/', ''),
             "item_number": message[3],
             "item_title": get_listing_info(conn, message[3])['title'],
             "preview": message[5],

@@ -347,6 +347,7 @@ def listing(listing_id):
         listing["avg_rating"] = avg_rating
         listing["review_count"] = review_count
         listing["username"] = db.get_username_by_id(conn,listing["seller"])
+        listing["profile_pic"] = db.get_pic_by_id(conn,listing["seller"])
 
         # Image fallback
         image_path = os.path.join('static', listing["image_path"])
