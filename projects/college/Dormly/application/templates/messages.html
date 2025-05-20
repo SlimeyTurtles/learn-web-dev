@@ -206,7 +206,7 @@
       <button type="submit" class="messages--button">Send</button>
     </form>
     <div class="messages-container--seller-profile">
-      <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
+      <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_pic) }}" alt="{{ contact.profile_picture}}">
       <div class="seller-profile--info">
         <h5>{{ contact.name }}</h5>
         
