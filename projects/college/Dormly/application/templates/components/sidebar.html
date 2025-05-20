@@ -41,23 +41,14 @@
 
     <hr class="sidebar--divider">
 
-    <div class="sidebar--group">
-        <label for="price-sort" class="sidebar--option--text">Sort by Price</label>
-        <select id="price-sort" onchange="applySorting()">
-            <option value="" {{ 'selected' if request.args.get('price_sort', '') == '' else '' }}>None</option>
-            <option value="price_asc" {{ 'selected' if request.args.get('price_sort') == 'price_asc' else '' }}>Lowest to Highest</option>
-            <option value="price_desc" {{ 'selected' if request.args.get('price_sort') == 'price_desc' else '' }}>Highest to Lowest</option>
-        </select>
-      </div>
-      
-      <div class="sidebar--group">
-        <label for="date-sort" class="sidebar--option--text">Sort by Date</label>
-        <select id="date-sort" onchange="applySorting()">
-            <option value="" {{ 'selected' if request.args.get('date_sort', '') == '' else '' }}>None</option>
-            <option value="date_newest" {{ 'selected' if request.args.get('date_sort') == 'date_newest' else '' }}>Newest First</option>
-            <option value="date_oldest" {{ 'selected' if request.args.get('date_sort') == 'date_oldest' else '' }}>Oldest First</option>
-        </select>
-      </div>
+    <p class="sidebar--option--text">Sort By</p>
+    <select id="sort" onchange="applySorting()">
+        <option value="" {% if sort == '' %}selected{% endif %}>None</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="date_newest" {% if sort == 'date_newest' %}selected{% endif %}>Date: Newest First</option>
+        <option value="date_oldest" {% if sort == 'date_oldest' %}selected{% endif %}>Date: Oldest First</option>
+    </select>
 
     {% endif %}
 </div>
@@ -111,6 +102,16 @@
         border: 1px solid #ccc;
         border-radius: 5px;
         background-color: #fff;
+    }
+
+    #sort {
+
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #f0f0f0;
+        font-size: 14px;
+        color: #333;
     }
     
 </style>

@@ -586,8 +586,7 @@ def search_without_category(search):
     if validated_search is None:
         return jsonify({"error": "Invalid search input"}), 400
     
-    price_sort = request.args.get('price_sort', '')
-    date_sort = request.args.get('date_sort', '')
+    sort = request.args.get('sort', '')
     
     cursor = conn.cursor()
     search_pattern = f"%{validated_search}%"
@@ -598,14 +597,14 @@ def search_without_category(search):
     """
     
     order_clauses = []
-    if price_sort == 'price_asc':
+    if sort == 'price_asc':
         order_clauses.append("price ASC")
-    elif price_sort == 'price_desc':
+    elif sort == 'price_desc':
         order_clauses.append("price DESC")
 
-    if date_sort == 'date_newest':
+    if sort == 'date_newest':
         order_clauses.append("created_at DESC") 
-    elif date_sort == 'date_oldest':
+    elif sort == 'date_oldest':
         order_clauses.append("created_at ASC")
 
     if order_clauses:
@@ -625,8 +624,7 @@ def search_with_category(category_id, search):
     if validated_search is None:
         return jsonify({"error": "Invalid search input"}), 400
 
-    price_sort = request.args.get('price_sort', '')
-    date_sort = request.args.get('date_sort', '')
+    sort = request.args.get('sort', '')
 
     cursor = conn.cursor()
 
@@ -638,14 +636,14 @@ def search_with_category(category_id, search):
     """
     
     order_clauses = []
-    if price_sort == 'price_asc':
+    if sort == 'price_asc':
         order_clauses.append("price ASC")
-    elif price_sort == 'price_desc':
+    elif sort == 'price_desc':
         order_clauses.append("price DESC")
 
-    if date_sort == 'date_newest':
-        order_clauses.append("created_at DESC")  # assuming you have this column
-    elif date_sort == 'date_oldest':
+    if sort == 'date_newest':
+        order_clauses.append("created_at DESC")  
+    elif sort == 'date_oldest':
         order_clauses.append("created_at ASC")
 
     if order_clauses:
@@ -671,8 +669,7 @@ def home_search_only_category(category_id):
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
-    price_sort = request.args.get('price_sort', '')
-    date_sort = request.args.get('date_sort', '')   
+    sort = request.args.get('sort', '')
     events = sfsu_events()
 
     catalog_items = clean_catalog_items(
@@ -685,8 +682,7 @@ def home_search_with_category(category_id, search):
                             item_count=len(catalog_items),
                             events=events,
                             user_logged_in=True,
-                            currentprice_sort=price_sort,
-                            currentdate_sort=date_sort
+                            sort=sort
                            )
 
 @app.route('/popular')
