@@ -9,12 +9,6 @@
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/sparkles.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">New Listings</p>
         </div>
-
-        {% if user_logged_in %}
-        
-
-
-        {% endif %}
     </div>
 
     {% if user_logged_in %}
@@ -33,9 +27,15 @@
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/square-plus.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Create Post</p>
         </div>
+        
         <div class="sidebar--option" onclick="window.location.href='/my-listings'">
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/bookmark.svg') }}" alt="home-icon">
             <p class="sidebar--option--text">Dashboard</p>
+        </div>
+
+        <div class="sidebar--option" onclick="window.location.href='/map'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/map.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Map</p>
         </div>
     </div>
 
@@ -79,33 +79,33 @@
     });
 
 function applySorting() {
-        const priceSort = document.getElementById('price-sort').value;
-        const dateSort = document.getElementById('date-sort').value;
-        
-        let sort = '';
-        if (priceSort) {
-            sort = priceSort;
-        } else if (dateSort) {
-            sort = dateSort;
-        }
+    const priceSort = document.getElementById('price-sort').value;
+    const dateSort = document.getElementById('date-sort').value;
+    
+    let sort = '';
+    if (priceSort) {
+        sort = priceSort;
+    } else if (dateSort) {
+        sort = dateSort;
+    }
 
-        // Use template variables or global JS vars for category_id and search
-        const categoryId = "{{ category_id }}";
-        const search = "{{ search }}";
+    // Use template variables or global JS vars for category_id and search
+    const categoryId = "{{ category_id }}" ? "{{ category_id }}" : "0";
+    const search = "{{ search }}";
 
-        let url = '';
-        if (search && search !== '0') {
-            url = `/home/${categoryId}/${encodeURIComponent(search)}`;
-        } else {
-            url = `/home/${categoryId}`;  // NO trailing slash here!
-        }
-        const params = new URLSearchParams();
-        if (priceSort) params.append('price_sort', priceSort);
-        if (dateSort) params.append('date_sort', dateSort);
+    let url = '';
+    if (search && search !== '0') {
+        url = `/home/${categoryId}/${encodeURIComponent(search)}`;
+    } else {
+        url = `/home/${categoryId}`;  // NO trailing slash here!
+    }
+    const params = new URLSearchParams();
+    if (priceSort) params.append('price_sort', priceSort);
+    if (dateSort) params.append('date_sort', dateSort);
 
-        if ([...params].length > 0) {
-            url += `?${params.toString()}`;
-        }
+    if ([...params].length > 0) {
+        url += `?${params.toString()}`;
+    }
     window.location.href = url;
 }
 </script>

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block head %}
+    <title>Dormly - Map</title>
+
+    <style>
+        .map {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: fit-content;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            width: 50vw; /* Change this to the desired width */
+        }
+
+        .map iframe {
+            border-radius: 10px;
+            width: 100%; /* Ensure the iframe fills the .map container */
+            height: 65vh; /* Set the height of the iframe */
+            width: 50vw;
+        }
+    </style>
+
+{% endblock %}
+{% block body %}
+    
+<!-- Drag and drop map from maps.ie -->
+<div class="map"><iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=+(San%20Francisco%20State%20University)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"><a href="https://www.gps.ie/collections/personal-trackers/">Personl trackers</a></iframe></div>
+
+{% endblock %}
