@@ -131,4 +131,3 @@ def get_contacts_list(conn, user_id, messages):
 
 if __name__ == '__main__':
     print('Running DB file...')
-
