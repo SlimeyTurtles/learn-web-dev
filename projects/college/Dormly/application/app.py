@@ -313,9 +313,6 @@ def rate_seller(seller_id):
     
     return redirect("/friends")
 
-
-
-
 @app.route('/listing/<int:listing_id>')
 def listing(listing_id):
     cursor = conn.cursor()
@@ -420,6 +417,26 @@ def create_listing():
 
     return render_template('create-listing.html')
 
+@app.route('/edit/<int:listing_id>', methods=['GET'])
+def edit_listing(listing_id):
+    if 'user_id' not in session:
+        return redirect('/login')
+
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM Listings WHERE listing_id = %s;", (listing_id,))
+    row = cursor.fetchone()
+
+    if row:
+        columns = [desc[0] for desc in cursor.description]
+        listing = dict(zip(columns, row))
+
+        # Check if the user is the seller of the listing
+        if listing["seller"] != session["user_id"]:
+            abort(403)
+
+        return render_template("edit.html", item=listing, user_logged_in=True)
+    else:
+        abort(404)
 
 @app.route('/mark-sold/<int:listing_id>', methods=['POST'])
 def mark_sold(listing_id):
