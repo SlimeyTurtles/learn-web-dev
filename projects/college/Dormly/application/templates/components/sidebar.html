@@ -35,7 +35,7 @@
         </div>
         <div class="sidebar--option" onclick="window.location.href='/my-listings'">
             <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/bookmark.svg') }}" alt="home-icon">
-            <p class="sidebar--option--text">DashBoard</p>
+            <p class="sidebar--option--text">Dashboard</p>
         </div>
     </div>
 
@@ -60,23 +60,6 @@
       </div>
 
     {% endif %}
-
-    <hr class="sidebar--divider">
-
-    <!--
-    <div class="tags">
-        <h3>Categories:</h3>
-        <select id="category-dropdown" class="category-dropdown">
-            <option value="0" {{ 'selected' if category_id == 0 else '' }}>All</option>
-            <option value="1" {{ 'selected' if category_id == 1 else '' }}>Rent</option>
-            <option value="2" {{ 'selected' if category_id == 2 else '' }}>Furniture</option>
-            <option value="3" {{ 'selected' if category_id == 3 else '' }}>Clothes</option>
-            <option value="4" {{ 'selected' if category_id == 4 else '' }}>Electronics</option>
-            <option value="5" {{ 'selected' if category_id == 5 else '' }}>Entertainment</option>
-            <option value="6" {{ 'selected' if category_id == 6 else '' }}>Events</option>
-        </select>
-    </div>
-    -->
 </div>
 
 <script>
