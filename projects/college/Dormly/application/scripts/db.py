@@ -46,7 +46,7 @@ def setup(app):
 
 def get_username_by_id(conn, user_id):
     cursor = conn.cursor()
-    cursor.execute("SELECT full_name FROM Users WHERE user_id = %s;", (user_id,))
+    cursor.execute("SELECT username FROM Users WHERE user_id = %s;", (user_id,))
     result = cursor.fetchone()
     return result[0] if result[0] is not None else "Anonymous"
 

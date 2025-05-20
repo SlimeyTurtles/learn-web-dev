@@ -208,7 +208,7 @@
     <div class="messages-container--seller-profile">
       <img class="seller-profile--image" src="{{ url_for('static', filename=contact.profile_picture) }}" alt="Seller Image">
       <div class="seller-profile--info">
-        <h4>{{ contact.name }}</h4>
+        <h5>{{ contact.name }}</h5>
         
         {% if session['user_id'] == listing.seller %}
           {% if not listing.is_sold %}

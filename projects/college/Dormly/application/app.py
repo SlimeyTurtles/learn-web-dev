@@ -104,30 +104,34 @@ def is_valid_sfsu_email(email):
 def register():
     if request.method == 'POST':
         email = request.form['email']
+        username = request.form['username']
         password = request.form['password']
-        password_hash = generate_password_hash(password)
-        #username = request.form['username']
-
+        confirm_password = request.form['confirm_password']
         terms_accepted = request.form.get('terms')
 
         if not is_valid_sfsu_email(email):
             return render_template('register.html', error="Please use a valid SFSU email address.")
         if not terms_accepted:
             return render_template('register.html', error="You must accept the terms and conditions.")
+        if len(password) < 6:
+            return render_template('register.html', error="Password must be at least 6 characters.")
+        if password != confirm_password:
+            return render_template('register.html', error="Passwords do not match.")
 
+        password_hash = generate_password_hash(password)
         default_profile_pic = 'static/profiles/frog3.jpg'
 
         cursor = conn.cursor()
         try:
             cursor.execute(
                 "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
-                (email, 'Gator Buyer', password_hash, default_profile_pic)
+                (email, username.strip(), password_hash, default_profile_pic)
             )
             conn.commit()
             return redirect('/login')
         except Exception as e:
             print("Registration error:", e)
-            return render_template('register.html', error="Email already registered")
+            return render_template('register.html', error="Email or username may already be registered.")
 
     return render_template('register.html')
 
@@ -333,6 +337,7 @@ def listing(listing_id):
 
         listing["avg_rating"] = avg_rating
         listing["review_count"] = review_count
+        listing["username"] = db.get_username_by_id(conn,listing["seller"])
 
         # Image fallback
         image_path = os.path.join('static', listing["image_path"])
