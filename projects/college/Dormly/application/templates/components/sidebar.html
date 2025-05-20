@@ -43,11 +43,11 @@
 
     <p class="sidebar--option--text">Sort By</p>
     <select id="sort" onchange="applySorting()">
-        <option value="">None</option>
-        <option value="price_asc">Price: Low to High</option>
-        <option value="price_desc">Price: High to Low</option>
-        <option value="date_newest">Date: Newest First</option>
-        <option value="date_oldest">Date: Oldest First</option>
+        <option value="" {% if sort == '' %}selected{% endif %}>None</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="date_newest" {% if sort == 'date_newest' %}selected{% endif %}>Date: Newest First</option>
+        <option value="date_oldest" {% if sort == 'date_oldest' %}selected{% endif %}>Date: Oldest First</option>
     </select>
 
     {% endif %}
