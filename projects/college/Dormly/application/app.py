@@ -4,6 +4,7 @@ from sqlalchemy.testing.pickleable import User
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from datetime import datetime
+import time
 
 import scripts.db as db
 from events import sfsu_events
@@ -109,6 +110,7 @@ def register():
         confirm_password = request.form['confirm_password']
         terms_accepted = request.form.get('terms')
 
+        # Validation checks
         if not is_valid_sfsu_email(email):
             return render_template('register.html', error="Please use a valid SFSU email address.")
         if not terms_accepted:
@@ -121,20 +123,30 @@ def register():
         password_hash = generate_password_hash(password)
         default_profile_pic = 'static/profiles/frog3.jpg'
 
-        cursor = conn.cursor()
-        try:
-            cursor.execute(
-                "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
-                (email, username.strip(), password_hash, default_profile_pic)
-            )
-            conn.commit()
-            return redirect('/login')
-        except Exception as e:
-            print("Registration error:", e)
-            return render_template('register.html', error="Email or username may already be registered.")
+        max_retries = 3
+        for attempt in range(max_retries):
+            try:
+                print(f'Trying to add to database (Attempt {attempt + 1})...')
+                with conn.cursor() as cursor:
+                    cursor.execute(
+                        "INSERT INTO Users (email, username, password_hash, profile_pic) VALUES (%s, %s, %s, %s);",
+                        (email, username.strip(), password_hash, default_profile_pic)
+                    )
+                conn.commit()
+                print('Registration successful!')
+                return redirect('/login')
+            except Exception as e:
+                conn.rollback()
+                print(f"Registration error on attempt {attempt + 1}: {e}")
+                if 'Lock wait timeout' in str(e):
+                    time.sleep(1)  # brief pause before retry
+                    continue
+                return render_template('register.html', error="Email or username may already be registered.")
+
+        # If all attempts fail
+        return render_template('register.html', error="Server is busy. Please try again in a moment.")
 
     return render_template('register.html')
-
 
 @app.route('/about/<name>')
 def about_member(name):
