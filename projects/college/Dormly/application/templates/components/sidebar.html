@@ -41,23 +41,14 @@
 
     <hr class="sidebar--divider">
 
-    <div class="sidebar--group">
-        <label for="price-sort" class="sidebar--option--text">Sort by Price</label>
-        <select id="price-sort" onchange="applySorting()">
-            <option value="" {{ 'selected' if request.args.get('price_sort', '') == '' else '' }}>None</option>
-            <option value="price_asc" {{ 'selected' if request.args.get('price_sort') == 'price_asc' else '' }}>Lowest to Highest</option>
-            <option value="price_desc" {{ 'selected' if request.args.get('price_sort') == 'price_desc' else '' }}>Highest to Lowest</option>
-        </select>
-      </div>
-      
-      <div class="sidebar--group">
-        <label for="date-sort" class="sidebar--option--text">Sort by Date</label>
-        <select id="date-sort" onchange="applySorting()">
-            <option value="" {{ 'selected' if request.args.get('date_sort', '') == '' else '' }}>None</option>
-            <option value="date_newest" {{ 'selected' if request.args.get('date_sort') == 'date_newest' else '' }}>Newest First</option>
-            <option value="date_oldest" {{ 'selected' if request.args.get('date_sort') == 'date_oldest' else '' }}>Oldest First</option>
-        </select>
-      </div>
+    <p class="sidebar--option--text">Sort By</p>
+    <select id="sort" onchange="applySorting()">
+        <option value="">None</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+        <option value="date_newest">Date: Newest First</option>
+        <option value="date_oldest">Date: Oldest First</option>
+    </select>
 
     {% endif %}
 </div>
@@ -79,15 +70,7 @@
     });
 
 function applySorting() {
-        const priceSort = document.getElementById('price-sort').value;
-        const dateSort = document.getElementById('date-sort').value;
-        
-        let sort = '';
-        if (priceSort) {
-            sort = priceSort;
-        } else if (dateSort) {
-            sort = dateSort;
-        }
+        const sort = document.getElementById('sort').value;
 
         // Use template variables or global JS vars for category_id and search
         const categoryId = "{{ category_id }}";
@@ -100,8 +83,7 @@ function applySorting() {
             url = `/home/${categoryId}`;  // NO trailing slash here!
         }
         const params = new URLSearchParams();
-        if (priceSort) params.append('price_sort', priceSort);
-        if (dateSort) params.append('date_sort', dateSort);
+        if (sort) params.append('sort', sort);
 
         if ([...params].length > 0) {
             url += `?${params.toString()}`;
