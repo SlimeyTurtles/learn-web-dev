@@ -25,7 +25,7 @@
     {% block head %}{% endblock %}
 
 </head>
-<body>
+<body class="page-wrapper">
 
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -39,33 +39,26 @@
         {% endif %}
     {% endwith %}
 
+    <div class="page-content">
+        {% include 'components/navbar.html' %}
 
-    {% include 'components/navbar.html' %}
-
-    <div class="home">
-        {% include 'components/sidebar.html' %}
-        <div class="content">
-            {% block body %}{% endblock %}
+        <div class="home">
+            {% include 'components/sidebar.html' %}
+            <div class="content">
+                {% block body %}{% endblock %}
+            </div>
         </div>
     </div>
-        
+
     {% include 'components/footer.html' %}
 
 </body>
 </html>
 
 <style>
-    .body {
-        font-family: "Sen", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 400;
-        font-style: normal;
-        color: #3E362E;
 
-        background-color: #E7DECF;
-    }
 
-    .sen-400 {  /* Regular */ 
+    .sen-400 {  /* Regular */
         font-family: "Sen", sans-serif;
         font-optical-sizing: auto;
         font-weight: 400;
@@ -135,5 +128,23 @@
     .flash-messages li {
         margin-bottom: 10px;
     }
+        /* Make the body a flex column so footer can push to bottom */
+    .page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Content area should grow to fill available space */
+    .page-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Optional: make .content grow to push footer down when sidebar is short */
+    .content {
+        flex-grow: 10;
+}
 
 </style>
