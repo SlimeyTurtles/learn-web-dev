@@ -602,7 +602,7 @@ def search_with_category(category_id, search):
         order_clauses.append("price DESC")
 
     if date_sort == 'date_newest':
-        order_clauses.append("created_at DESC")  # assuming you have this column
+        order_clauses.append("created_at DESC")  
     elif date_sort == 'date_oldest':
         order_clauses.append("created_at ASC")
 
