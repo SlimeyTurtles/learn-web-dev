@@ -573,13 +573,31 @@ def search_without_category(search):
     if validated_search is None:
         return jsonify({"error": "Invalid search input"}), 400
     
+    price_sort = request.args.get('price_sort', '')
+    date_sort = request.args.get('date_sort', '')
+    
     cursor = conn.cursor()
     search_pattern = f"%{validated_search}%"
-    cursor.execute("""
-        SELECT * FROM Listings 
+    base_query = """
+        SELECT * FROM Listings
         WHERE (title LIKE %s OR item_description LIKE %s)
-        AND is_sold = 0 AND is_approved = 1;
-    """, (search_pattern, search_pattern))
+        AND is_sold = 0 AND is_approved = 1
+    """
+    
+    order_clauses = []
+    if price_sort == 'price_asc':
+        order_clauses.append("price ASC")
+    elif price_sort == 'price_desc':
+        order_clauses.append("price DESC")
+
+    if date_sort == 'date_newest':
+        order_clauses.append("created_at DESC") 
+    elif date_sort == 'date_oldest':
+        order_clauses.append("created_at ASC")
+
+    if order_clauses:
+        base_query += " ORDER BY " + ", ".join(order_clauses)
+    cursor.execute(base_query, (search_pattern, search_pattern))
     rows = cursor.fetchall()
 
     columns = [desc[0] for desc in cursor.description]
@@ -593,21 +611,35 @@ def search_with_category(category_id, search):
     validated_search = validate_search_query(search)
     if validated_search is None:
         return jsonify({"error": "Invalid search input"}), 400
-    
+
+    price_sort = request.args.get('price_sort', '')
+    date_sort = request.args.get('date_sort', '')
+
     cursor = conn.cursor()
 
-    if validated_search:
-        query = """
-            SELECT * FROM Listings
-            WHERE category = %s 
-            AND (title LIKE %s OR item_description LIKE %s)
-            AND is_sold = 0 AND is_approved = 1;
-        """
-        search_pattern = f"%{validated_search}%"
-        cursor.execute(query, (category_id, search_pattern, search_pattern))
-    else:
-        query = "SELECT * FROM Listings WHERE category = %s AND is_sold = 0 AND is_approved = 1;"
-        cursor.execute(query, (category_id,))
+    base_query = """
+        SELECT * FROM Listings
+        WHERE category = %s 
+        AND (title LIKE %s OR item_description LIKE %s)
+        AND is_sold = 0 AND is_approved = 1
+    """
+    
+    order_clauses = []
+    if price_sort == 'price_asc':
+        order_clauses.append("price ASC")
+    elif price_sort == 'price_desc':
+        order_clauses.append("price DESC")
+
+    if date_sort == 'date_newest':
+        order_clauses.append("created_at DESC")  # assuming you have this column
+    elif date_sort == 'date_oldest':
+        order_clauses.append("created_at ASC")
+
+    if order_clauses:
+        base_query += " ORDER BY " + ", ".join(order_clauses)
+
+    search_pattern = f"%{validated_search}%"
+    cursor.execute(base_query, (category_id, search_pattern, search_pattern))
 
     rows = cursor.fetchall()
     columns = [desc[0] for desc in cursor.description]
@@ -626,18 +658,22 @@ def home_search_only_category(category_id):
 
 @app.route('/home/<int:category_id>/<search>')
 def home_search_with_category(category_id, search):
+    price_sort = request.args.get('price_sort', '')
+    date_sort = request.args.get('date_sort', '')   
     events = sfsu_events()
 
     catalog_items = clean_catalog_items(
         (search_without_category(search) if category_id == 0 else search_with_category(category_id, search)).get_json())
 
-    return render_template('index.html', 
+    return render_template('index.html',  
                             catalog_items=catalog_items, 
                             search=search, 
                             category_id=category_id, 
                             item_count=len(catalog_items),
                             events=events,
-                            user_logged_in=True
+                            user_logged_in=True,
+                            currentprice_sort=price_sort,
+                            currentdate_sort=date_sort
                            )
 
 @app.route('/popular')
