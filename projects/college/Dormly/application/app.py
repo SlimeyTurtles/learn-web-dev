@@ -788,6 +788,10 @@ def show_events():
     events = sfsu_events()
     return render_template('components/sfsu_events.html', events=events)
 
+@app.route('/map')
+def map():
+    return render_template('map.html')
+
 if __name__ == "__main__":
     # build_tailwind()
     app.run(debug=True)
