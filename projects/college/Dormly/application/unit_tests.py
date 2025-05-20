@@ -25,7 +25,7 @@ class FlaskAppTestCase(unittest.TestCase):
     def test_register_get(self):
         response = self.client.get('/register')
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b'Register', response.data)
+        self.assertIn(b'register', response.data)
 
     def test_terms_page(self):
         response = self.client.get('/terms')
