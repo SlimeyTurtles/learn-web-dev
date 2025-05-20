@@ -184,45 +184,25 @@
 <p class="navbar--subtext">SFSU Software Engineering Project CSC 648-848, Spring 2025. For Demonstration Only</p>
 
 <script>
-    const form = document.querySelector('.my-navbar--center');
+   const form = document.querySelector('.my-navbar--center');
 
-    form.addEventListener('submit', (event) => {
-        event.preventDefault(); // Prevent the default form submission
-        const searchQuery = document.getElementById('search-input').value.trim();
-        const selectedCategory = document.getElementById('category-dropdown').value;
+form.addEventListener('submit', (event) => {
+    event.preventDefault(); // Prevent the default form submission
 
-        let url = '/';
+    const searchQuery = document.getElementById('search-input').value.trim();
+    const selectedCategory = document.getElementById('category-dropdown').value;
 
-        if (searchQuery && selectedCategory) {
-            url = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
-        } else if (searchQuery) {
-            url = `/home/0/${encodeURIComponent(searchQuery)}`;
-        } else if (selectedCategory) {
-            url = `/home/${selectedCategory}`;
-        } else {
-            url = '/';
-        }
-        
-        const priceSort = document.getElementById('price-sort').value;
-        const dateSort = document.getElementById('date-sort').value;
-        
-        let sort = '';
-        if (priceSort) {
-            sort = priceSort;
-        } else if (dateSort) {
-            sort = dateSort;
-        }
-        
-        const params = new URLSearchParams();
+    let url = '/';
 
-        // Use template variables or global JS vars for category_id and search
-        if (priceSort) params.append('price_sort', priceSort);
-        if (dateSort) params.append('date_sort', dateSort);
+    if (searchQuery && selectedCategory) {
+        url = `/home/${selectedCategory}/${encodeURIComponent(searchQuery)}`;
+    } else if (searchQuery) {
+        url = `/home/0/${encodeURIComponent(searchQuery)}`;
+    } else if (selectedCategory) {
+        url = `/home/${selectedCategory}`;
+    }
 
-        if ([...params].length > 0) {
-            url += `?${params.toString()}`;
-        }
+    window.location.href = url;
+});
 
-        window.location.href = url;
-    });
 </script>

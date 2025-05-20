@@ -115,3 +115,20 @@
     }
     
 </style>
+
+<script>
+    function applySorting() {
+        const selectedSort = document.getElementById('sort').value;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentPath = window.location.pathname;
+
+        let newUrl = currentPath;
+
+        if (selectedSort) {
+            newUrl += `?sort=${selectedSort}`;
+        }
+
+        window.location.href = newUrl;
+    }
+</script>
