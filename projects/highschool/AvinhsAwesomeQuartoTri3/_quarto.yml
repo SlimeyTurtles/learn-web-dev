@@ -1,0 +1,14 @@
+project:
+  title: "AvinhsAwesomeQuartoTri3"
+  type: website
+  output-dir: _output
+
+website:
+  title: "CanCode"
+  navbar:
+    left:
+      - BinaryAdditionEC.qmd
+
+format:
+  html:
+    can-fold: true
