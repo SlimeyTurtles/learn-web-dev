@@ -1,0 +1,47 @@
+project:
+  type: website
+  title: "locam"
+  output-dir: _output
+
+website:
+  title: "Locam"
+  favicon: images/dude.webp
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: post.qmd
+        text: Post
+      - href: map.qmd
+        text: Map
+      - href: friends.qmd
+        text: Friends
+      - text: "Profile examples"
+        menu:
+          - profile.qmd
+          - profile2.qmd
+          - profile3.qmd
+      - text: "Person Demo"
+        menu:
+          - login.qmd
+          - signup.qmd
+          - read.qmd
+          - createPerson.qmd
+          - updatePerson.qmd
+  cookie-consent:
+    type: express
+    style: interstitial
+    palette: light
+  page-footer: 
+    left: "Team Spiderbiters" 
+    right: 
+      - icon: github
+        href: https://github.com/SlimeyTurtles/locam_frontend4
+
+theme:
+    light: flatly
+    dark: darkly
+
+
+

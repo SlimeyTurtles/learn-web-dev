@@ -1,0 +1,15 @@
+---
+title: "Profile Template 3"
+about:
+  template: trestles
+  image: images/bunny-photos.webp
+  links:
+    - icon: twitter
+      text: twitter
+      href: https://twitter.com
+    - icon: github
+      text: Github
+      href: https://github.com
+---
+
+I was a clown once!

@@ -1,0 +1,11 @@
+---
+title: Index
+layout: default
+execute:
+    freeze: auto
+---
+
+# Welcome to Locam
+
+### Locam is a social media platform designed to record the location of posted images. Our site is currently still in progress however if you would like to navigate to our "Map" or "Post" tab you can look into the early testing. 
+
