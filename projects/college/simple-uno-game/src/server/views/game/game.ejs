@@ -1,0 +1,403 @@
+<%- include('../partials/header'); -%>
+
+<main class="game-wrapper">
+  <div class="game-board-layout">
+
+    <!-- Opponent 2 - Top -->
+    <div class="opponent opponent-top">
+      <h4 id="top-username">Opponent 2</h4>
+      <div id="top-cards" class="card-container">
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+      </div>
+      <p id="top-count">4 Cards</p>
+    </div>
+
+    <!-- Opponent 1 - Left -->
+    <div class="opponent opponent-left">
+      <h4 id="left-username">Opponent 1</h4>
+      <div id="left-cards" class="card-column">
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+      </div>
+      <p id="left-count">4 Cards</p>
+    </div>
+
+    <!-- Center board -->
+    <div class="center-board">
+      <h4>Top Card</h4>
+      <div>
+        <img id="draw" src="/cards/Back.jpg" class="card-img" alt="Draw Pile" />
+        <img id="deck" src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+      </div>
+    </div>
+
+    <!-- Opponent 3 - Right -->
+    <div class="opponent opponent-right">
+      <h4 id="right-username">Opponent 3</h4>
+      <div id="right-cards" class="card-column">
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+      </div>
+      <p id="right-count">4 Cards</p>
+    </div>
+
+    <!-- Your Hand - Bottom -->
+    <div class="player-hand">
+    <h4>Your Hand</h4>
+      <div id="my-hand" class="card-container hand-cards">
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+        <img src="/cards/Back.jpg" class="card-img" alt="Card Back" />
+      </div>
+    </div>
+
+    <!-- Chat Box -->
+    <div class="chat-box">
+      <h4>Chat</h4>
+      <div class="chat-messages" id="chat-messages">
+      </div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" placeholder="Type a message..." required />
+      </form>
+    </div>
+  </div>
+</main>
+<%- include('../partials/footer'); -%>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js" integrity="sha384-mkQ3/7FUtcGyoppY6bz/PORYoGqOl7/aSUMn2ymDOJcapfS6PHqxhRTMh1RR0Q6+" crossorigin="anonymous"></script>
+<script>
+  const socket = io('http://localhost:3000');
+
+  socket.on('connect', () => {
+    console.log('✅ Connected with ID:', socket.id);
+
+    socket.emit('joinGame', {
+      roomCode: '<%= roomCode %>',
+      jwt: '<%= user.jwt %>',
+    });
+  });
+
+  socket.on('refreshGameState', () => {
+    console.log('🔄 Refreshing game state...');
+    socket.emit('refreshGameState', {
+      roomCode: '<%= roomCode %>',
+      jwt: '<%= user.jwt %>',
+    });
+  });
+
+  const leftUsername = document.getElementById('left-username');
+  const leftCards = document.getElementById('left-cards');
+  const leftCount = document.getElementById('left-count');
+  const topUsername = document.getElementById('top-username');
+  const topCards = document.getElementById('top-cards');
+  const topCount = document.getElementById('top-count');
+  const rightUsername = document.getElementById('right-username');
+  const rightCards = document.getElementById('right-cards');
+  const rightCount = document.getElementById('right-count');
+  const myHand = document.getElementById('my-hand');
+  const deckImg = document.getElementById('deck');
+  
+  socket.on('gameState', (state) => {
+    const { hand, players, myTurnId, turn, deck } = state;
+    console.log('Game state:', state);
+
+    // Update My Hand
+    myHand.innerHTML = '';
+    hand.forEach((card) => {
+      const cardImg = document.createElement('img');
+      cardImg.src = `/cards/${card.color}_${card.value}.jpg`;
+      console.log(cardImg.src);
+      cardImg.className = 'card-img player-card';
+      cardImg.alt = `${card.color} ${card.value}`;
+
+      // Add the onclick event to emit the card play
+      cardImg.onclick = () => {
+        socket.emit('playCard', {
+          roomCode: '<%= roomCode %>',
+          jwt: '<%= user.jwt %>',
+          color: card.color,
+          value: card.value,
+        });
+        console.log(`Card played: ${card.color} ${card.value}`);
+      };
+
+      myHand.appendChild(cardImg);
+    });
+
+    // Update Center Card
+    deckImg.src = `/cards/${deck.color}_${deck.value}.jpg`;
+    deckImg.alt = `${deck.color} ${deck.value}`;
+
+    // Update Opponents
+    const leftPlayer = players.find((p) => p.turn === myTurnId + 1 % 4);
+    const topPlayer = players.find((p) => p.turn === myTurnId + 2 % 4);
+    const rightPlayer = players.find((p) => p.turn === myTurnId + 3 % 4);
+
+    console.log('Left Player:', leftPlayer);
+    console.log('Top Player:', topPlayer);
+    console.log('Right Player:', rightPlayer);
+    
+    // Update Left Player
+    leftUsername.innerText = leftPlayer.username;
+    leftCount.innerText = `${leftPlayer.cards} Cards`;
+    leftCards.innerHTML = '';
+    for (let i = 0; i < leftPlayer.cards; i++) {
+      const cardImg = document.createElement('img');
+      cardImg.src = `/cards/Back.jpg`;
+      cardImg.className = 'card-img';
+      cardImg.alt="Card Back";
+      leftCards.appendChild(cardImg);
+    }
+    
+    // Update Top Player
+    topUsername.innerText = topPlayer.username;
+    topCount.innerText = `${topPlayer.cards} Cards`;
+    topCards.innerHTML = '';
+    for (let i = 0; i < topPlayer.cards; i++) {
+      const cardImg = document.createElement('img');
+      cardImg.src = `/cards/Back.jpg`;
+      cardImg.className = 'card-img';
+      cardImg.alt="Card Back";
+      topCards.appendChild(cardImg);
+    }
+
+    // Update Right Player
+    rightUsername.innerText = rightPlayer.username;
+    rightCount.innerText = `${rightPlayer.cards} Cards`;
+    rightCards.innerHTML = '';
+    for (let i = 0; i < rightPlayer.cards; i++) {
+      const cardImg = document.createElement('img');
+      cardImg.src = `/cards/Back.jpg`;
+      cardImg.className = 'card-img';
+      cardImg.alt="Card Back";
+      rightCards.appendChild(cardImg);
+    }
+  });
+
+  const drawPile = document.getElementById('draw');
+  drawPile.onclick = () => {
+    socket.emit('drawCard', {
+      roomCode: '<%= roomCode %>',
+      jwt: '<%= user.jwt %>',
+    });
+    console.log('Card drawn');
+  };
+
+  socket.on('invalidMove', (message) => {
+    alert(`Invalid move: ${message}`);
+  });
+
+  socket.on('receiveMessage', ({ sender, text }) => {
+    appendChatMessage(sender, text);
+  });
+
+  socket.on('gameOver', ({ winner }) => {
+    alert(`🎉 ${winner} wins the game!`);
+    window.location.href = '/lobby';
+  });
+
+  function appendChatMessage(sender, text) {
+    const chatMessages = document.getElementById('chat-messages');
+    const msg = document.createElement('p');
+    msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    chatMessages.appendChild(msg);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function sendMessage(text) {
+    socket.emit('sendMessage', {
+      roomCode: '<%= roomCode %>',
+      jwt: '<%= user.jwt %>',
+      text,
+    });
+  }
+
+  socket.on('disconnect', () => {
+    console.log('❌ Disconnected from server');
+  });
+
+  const chatForm = document.getElementById('chat-form');
+  const chatInput = document.getElementById('chat-input');
+
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const message = chatInput.value.trim();
+    if (message === '') return;
+
+    socket.emit('sendMessage', {
+      roomCode: '<%= roomCode %>',
+      jwt: '<%= user.jwt %>',
+      text: message,
+    });
+
+    chatInput.value = '';
+  });
+</script>
+
+<style>
+.game-wrapper {
+  height: calc(100vh - 180px);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-board-layout {
+  height: 100%;
+  width: 100%;
+  max-width: 1600px;
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr 1.5fr;
+  grid-template-rows: 1fr 3fr 1.5fr;
+  grid-template-areas:
+    "left top right chat"
+    "left center right chat"
+    "hand hand hand chat";
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.opponent-left { grid-area: left; display: flex; flex-direction: column; align-items: center; }
+.opponent-top { grid-area: top; display: flex; flex-direction: column; align-items: center; }
+.opponent-right { grid-area: right; display: flex; flex-direction: column; align-items: center; }
+.center-board { grid-area: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.player-hand { grid-area: hand; display: flex; flex-direction: column; align-items: center; justify-content: end; }
+.chat-box { grid-area: chat; display: flex; flex-direction: column; background: #fff; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); padding: 10px; }
+
+.card-img {
+  width: 70px;
+  height: 110px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  margin: 5px;
+}
+
+.card-container.hand-cards {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 10px;
+}
+
+.card-container.hand-cards .card-img {
+  margin-left: -30px;
+  z-index: 1;
+  position: relative;
+  transition: transform 0.2s ease, z-index 0.2s ease;
+  transform-origin: bottom center;
+  padding: 0 5px;
+}
+
+.card-container.hand-cards .card-img:hover {
+  transform: scale(1.3) translateY(-20px);
+  z-index: 10;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Top opponent (horizontal overlap) */
+.opponent-top .card-container {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+}
+
+.opponent-top .card-container .card-img {
+  margin-left: -40px;
+}
+
+/* Left and right opponents (vertical overlap) */
+.opponent-left .card-column,
+.opponent-right .card-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.opponent-left .card-column .card-img,
+.opponent-right .card-column .card-img {
+  margin-top: -60px;
+}
+
+.opponent-left h4,
+.opponent-right h4 {
+  margin-bottom: 80px;
+}
+
+/* Opponent columns */
+.card-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Chat box */
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%; /* cap height */
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+  width: 100%;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 10px;
+  font-size: 0.9rem;
+  background: #fafafa;
+  border-radius: 5px;
+  border: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.chat-form {
+  all: unset; /* Resets inherited global styles */
+  display: flex;
+  width: 100%;
+  padding: 0 10px 10px;
+  box-sizing: border-box;
+}
+
+.chat-form input {
+  all: unset;
+  width: 100%;
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-sizing: border-box;
+  background: white;
+}
+
+</style>
