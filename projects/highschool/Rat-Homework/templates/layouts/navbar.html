@@ -1,0 +1,60 @@
+<!-- Navigation Bar from bootstrap
+This HTML is setup as a fragment allowing it to be "included" by other HTML files via Jinja2
+-->
+<head>
+    <style>
+background{
+    color: purple;
+}
+    </style>
+</head>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <a class="navbar-brand" href="/">{{basename}}</a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+        <!-- things on the navbar -->
+        <ul class="navbar-nav mr-auto">
+
+            <!-- put new navbar buttons here-->
+            <a class="nav-link" href="/customization/">Customization</a>
+
+            <!-- Our Work drop down -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarModel" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Our Work
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/test-prep-tuesday/">TPTs</a>
+                    <a class="dropdown-item" href="/videojournal/">Video Journal - 0</a>
+                    <a class="dropdown-item" href="/brainwrites/">Brainwrites</a>
+                    <a class="dropdown-item" href="/wireframes/">Wireframes</a>
+                    <a class="dropdown-item" href="/greet/">Greet Code</a>
+                    <a class="dropdown-item" href="/binaryhackathon/">Binary Lab</a>
+                    <a class="dropdown-item" href="/rgb/">RGB Lab</a>
+                    <a class="dropdown-item" href="/logic-lab/">Logic Gates Lab</a>
+                    <a class="dropdown-item" href="/color-code/">Color Code TEMP</a>
+                    <a class="dropdown-item" href="/addition/">Logic Gates Addition</a>
+                </div>
+            </li>
+
+            <!-- about drop down -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarStarters" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    About
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <a class="dropdown-item" href="/akhil/">Akhil Nandhakumar</a>
+                    <a class="dropdown-item" href="/calissa/">Calissa Tyrrell</a>
+                    <a class="dropdown-item" href="/avinh/">Avinh Huynh</a>
+                    <a class="dropdown-item" href="/valen/">Valen Reynolds</a>
+                </div>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
