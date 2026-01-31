@@ -1,0 +1,134 @@
+<div class="sidebar">
+
+    <div class="sidebar--group">
+        <div class="sidebar--option" onclick="window.location.href='/'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/home.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Home</p>
+        </div>
+        <div class="sidebar--option" onclick="window.location.href='/popular'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/sparkles.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">New Listings</p>
+        </div>
+    </div>
+
+    {% if user_logged_in %}
+
+    <hr class="sidebar--divider">
+
+    <div class="sidebar--group">
+
+        <div class="sidebar--option" onclick="window.location.href='/friends'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/user.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Messages</p>
+        </div>
+
+        <div class="sidebar--option" onclick="window.location.href='/create-listing'">
+
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/square-plus.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Create Post</p>
+        </div>
+        
+        <div class="sidebar--option" onclick="window.location.href='/my-listings'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/bookmark.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Dashboard</p>
+        </div>
+
+        <div class="sidebar--option" onclick="window.location.href='/map'">
+            <img class="sidebar--option--icon" src="{{ url_for('static', filename='icons/map.svg') }}" alt="home-icon">
+            <p class="sidebar--option--text">Map</p>
+        </div>
+    </div>
+
+    <hr class="sidebar--divider">
+
+    <p class="sidebar--option--text">Sort By</p>
+    <select id="sort" onchange="applySorting()">
+        <option value="" {% if sort == '' %}selected{% endif %}>None</option>
+        <option value="price_asc" {% if sort == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+        <option value="price_desc" {% if sort == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+        <option value="date_newest" {% if sort == 'date_newest' %}selected{% endif %}>Date: Newest First</option>
+        <option value="date_oldest" {% if sort == 'date_oldest' %}selected{% endif %}>Date: Oldest First</option>
+    </select>
+
+    {% endif %}
+</div>
+
+<style>
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        min-width: 175px;
+        gap: 15px;
+    }
+
+    .sidebar--group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .sidebar--option {
+        all: unset;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        gap: 15px;
+        transition: transform 0.2s ease;
+    }
+
+    .sidebar--option:hover {
+        transform: scale(1.02);
+        font-weight: 500;
+    }
+
+    .sidebar--option--icon {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sidebar--option--text {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .sidebar--divider {
+        border: 1px solid #ccc;
+        margin: 10px 0;
+    }
+    
+    .category-dropdown {
+        width: 100%;
+        padding: 5px;
+        margin-top: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-color: #fff;
+    }
+
+    #sort {
+
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #f0f0f0;
+        font-size: 14px;
+        color: #333;
+    }
+    
+</style>
+
+<script>
+    function applySorting() {
+        const selectedSort = document.getElementById('sort').value;
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentPath = window.location.pathname;
+
+        let newUrl = currentPath;
+
+        if (selectedSort) {
+            newUrl += `?sort=${selectedSort}`;
+        }
+
+        window.location.href = newUrl;
+    }
+</script>

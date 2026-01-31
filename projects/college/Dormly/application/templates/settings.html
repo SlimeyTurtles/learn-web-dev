@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block head %}
+    <title>User Settings</title>
+
+    <style>
+        .create-listing {
+            max-width: 600px;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: fit-content;
+        }
+
+        .create-listing--top {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            gap: 2rem;
+        }
+
+        .create-listing--left,
+        .create-listing--right {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .create-listing--header {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .create-listing--form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .create-listing--label {
+            display: flex;
+            flex-direction: column;
+            font-size: 0.95rem;
+            gap: 0.5rem;
+        }
+
+        .create-listing--input,
+        .create-listing--textarea,
+        .create-listing--select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.2s ease;
+        }
+
+        .create-listing--input:focus,
+        .create-listing--textarea:focus,
+        .create-listing--select:focus {
+            border-color: #a69180;
+            outline: none;
+        }
+
+        .create-listing--dropzone {
+            padding: 2rem;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #fafafa;
+            transition: background-color 0.3s ease;
+        }
+
+        .create-listing--dropzone:hover {
+            background-color: #f0f0f0;
+        }
+
+        .create-listing--droptext {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .create-listing--button {
+            padding: 0.75rem 1.25rem;
+            background-color: #a69180;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            width: 80%;
+        }
+
+        .create-listing--button:hover {
+            background-color: #8f7e6c;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="create-listing">
+    <h1 class="create-listing--header">Settings</h1>
+    {% if success %}<p style="color: green;">{{ success }}</p>{% endif %}
+    {% if error %}<p style="color: red;">{{ error }}</p>{% endif %}
+
+    <form class="create-listing--form" action="/settings" method="POST" enctype="multipart/form-data">
+        <div class="create-listing--top">
+            <div class="create-listing--left">
+
+                <!-- Username -->
+                <label class="create-listing--label">
+                    Username
+                    <input class="create-listing--input" type="text" name="username"
+                        placeholder="Leave blank to keep current"
+                        value="{{ user.username }}" />
+                </label>
+
+                <!-- Email -->
+                <label class="create-listing--label">
+                    Email
+                    <input class="create-listing--input" type="email" name="email"
+                        placeholder="Leave blank to keep current"
+                        value="{{ user.email }}" />
+                </label>
+            </div>
+
+            <div class="create-listing--right">
+                <!-- Password -->
+                <label class="create-listing--label">
+                    New Password
+                    <input class="create-listing--input" type="password" name="password" placeholder="Enter new password (optional)" />
+                </label>
+
+                <!-- Profile Image Upload -->
+                <label class="create-listing--label">
+                    Profile Image (.jpg only)
+                    <div class="create-listing--dropzone">
+                        <input type="file" name="image" id="image-upload" accept=".jpg,image/jpeg" hidden />
+                        <label for="image-upload" class="create-listing--droptext">Click or drag a .jpg image here</label>
+                    </div>
+                    <p id="file-status" style="margin-top: 10px; color: green;"></p>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="create-listing--button">Save Changes</button>
+    </form>
+</div>
+
+<!-- File input feedback script -->
+<script>
+document.getElementById('image-upload').addEventListener('change', function () {
+    const fileStatus = document.getElementById('file-status');
+    const file = this.files[0];
+
+    if (!file) {
+        fileStatus.textContent = '';
+        return;
+    }
+
+    const isJPG = file.name.toLowerCase().endsWith('.jpg') || file.name.toLowerCase().endsWith('.jpeg');
+    if (isJPG) {
+        fileStatus.textContent = `Selected: ${file.name}`;
+        fileStatus.style.color = 'green';
+    } else {
+        fileStatus.textContent = 'Invalid file type. Only .jpg files are allowed.';
+        fileStatus.style.color = 'red';
+    }
+});
+</script>
+{% endblock %}

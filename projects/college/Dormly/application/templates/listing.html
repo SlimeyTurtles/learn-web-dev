@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block head %}
+    <title>Dormly - {{ item.title }}</title>
+
+    <style>
+        .listing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .listing--top {
+            display: flex;
+            flex-direction: row;
+            width: 1400px;
+            gap: 20px;
+        }
+
+        .image-container {
+            max-width: 30%;
+            max-height: 30%;
+            border: 2px solid #ccc;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            box-sizing: border-box;
+        }
+
+        .listing--image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .catalog--right {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 36px;
+            font-weight: 700;
+            color: #3E362E;
+        }
+
+        .catalog--right--banner {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .catalog--right--location {
+            font-size: 24px;
+            font-weight: 600;
+            color: grey;
+            margin-top: 5px;
+        }
+
+        .catalog--right--description {
+            font-size: 16px;
+            color: #3E362E;
+            margin-top: 10px;
+        }
+
+        .chat-button {
+            margin-top: 20px;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #a69180, #8f7e6c);
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .chat-button:hover {
+            background: linear-gradient(135deg, #8f7e6c, #7c6a58);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .seller-profile--image {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+    </style>
+
+{% endblock %}
+{% block body %}
+
+    <div class="listing">
+        <div class="listing--top">
+
+            <div class="image-container">
+                <img class="listing--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+            </div>
+
+            <div class="catalog--right">
+                <p class="catalog--right--title">{{ item.title }}</p>
+                <p class="catalog--right--price">${{ item.price }}</p>
+                <div class="catalog--right--location">
+                    <img class="seller-profile--image" src="{{ url_for('static', filename=item.profile_pic.replace('static/', '')) }}" alt="{{ item.profile_pic }}">
+                    {{ item.username }}
+                </div>
+
+                <div class="catalog--right--location">
+                    {% for i in range(1, 6) %}
+                        {% if i <= item.avg_rating %}
+                            <span style="color: #ffc107;">&#9733;</span>
+                        {% elif i - item.avg_rating < 1 %}
+                            <span style="color: #ffc107;">&#9733;</span> <!-- could use a half-star graphic -->
+                        {% else %}
+                            <span style="color: #cbd5e0;">&#9733;</span>
+                        {% endif %}
+                    {% endfor %}
+                    ({{ item.review_count }} reviews)
+                </div>
+
+                <p class="catalog--right--description">{{ item.item_description }}</p>
+
+                <form method="POST" action="{{ url_for('start_conversation', listing_id=item.listing_id) }}">
+                    <button type="submit" class="chat-button">Message Seller</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

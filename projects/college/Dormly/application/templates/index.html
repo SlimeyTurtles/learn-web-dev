@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block head %}
+    <title>Dormly - Home</title>
+
+    <style>
+        .catalog-header {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            margin: 1rem;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .catalog-title {
+            font-size: 2rem;
+            text-align: left;
+            margin: 0;
+        }
+
+        .item-count {
+            font-size: 1.2rem;
+            color: #555;
+            margin: 0;
+        }
+        
+        .index--divider {
+            margin: 2rem 0;
+            border: 1px solid #ccc;
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin: 2rem 1rem 1rem 1rem;
+        }
+
+        .events-header h2 {
+            font-size: 2.2rem;
+            color: #333;
+            border-left: 6px solid #6C63FF;
+            padding-left: 10px;
+            font-weight: 700;
+        }
+
+        .listings-header h2 {
+            font-size: 2.2rem;
+            color: #333;
+            border-left: 6px solid #2E6B3F;
+            padding-left: 10px;
+            font-weight: 700;
+        }
+
+        .item-count {
+            font-size: 1.1rem;
+            color: #666;
+            margin-left: 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<!-- Campus Events Section -->
+<div class="section-header events-header">
+    <h2>Campus Events</h2>
+</div>
+{% include 'components/sfsu_events.html' %}
+
+<hr class="index--divider" />
+
+<!-- Campus Listings Section -->
+<div class="section-header listings-header">
+    <h2>Campus Listings</h2>
+    <p class="item-count">{{ item_count }} Search Results</p>
+</div>
+{% include 'components/catalog-items.html' %}
+
+{% endblock %}

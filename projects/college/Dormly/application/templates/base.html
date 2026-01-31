@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BKQLZHXRWL"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-BKQLZHXRWL');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Tailwind CSS -->
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <!-- <title>CSC 648</title> -->
+
+    <!-- Jinja2 -->
+    {% block head %}{% endblock %}
+
+</head>
+<body class="page-wrapper">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+            <ul>
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="page-content">
+        {% include 'components/navbar.html' %}
+
+        <div class="home">
+            {% include 'components/sidebar.html' %}
+            <div class="content">
+                {% block body %}{% endblock %}
+            </div>
+        </div>
+    </div>
+
+    {% include 'components/footer.html' %}
+
+</body>
+</html>
+
+<style>
+
+
+    .sen-400 {  /* Regular */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+    }
+
+    .sen-500 {  /* Medium */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 500;
+        font-style: normal;
+    }
+
+    .sen-600 {  /* Semibold */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 600;
+        font-style: normal;
+    }
+
+    .sen-700 {  /* Bold */
+        font-family: "Sen", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 700;
+        font-style: normal;
+    }
+
+    .home {
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        padding: 0 20px;
+    }
+
+    .content {
+        min-height: 80vh;
+    }
+
+    .flash-messages {
+        position: absolute;
+        bottom: 20px;  /* Adjust as needed */
+        right: 20px;   /* Adjust as needed */
+        z-index: 9999; /* Ensure it stays above other content */
+        max-width: 300px;  /* Max width of the message container */
+        padding: 15px;
+        border-radius: 5px;
+        background-color: #4CAF50; /* Green background */
+        color: white;
+        font-size: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .flash-messages ul {
+        margin: 0;
+        padding: 0;
+        list-style-type: none;
+    }
+
+    .flash-messages .success {
+        background-color: #4CAF50; /* Green */
+    }
+
+    .flash-messages .error {
+        background-color: #f44336; /* Red */
+    }
+
+    .flash-messages li {
+        margin-bottom: 10px;
+    }
+        /* Make the body a flex column so footer can push to bottom */
+    .page-wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Content area should grow to fill available space */
+    .page-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Optional: make .content grow to push footer down when sidebar is short */
+    .content {
+        flex-grow: 10;
+}
+
+</style>

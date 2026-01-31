@@ -1,0 +1,47 @@
+{
+    "matthew": {
+        "name": "Matthew Bush",
+        "position": "Team Lead",
+        "bio": "Master Student of Data Science and AI and USMC Veteran.",
+        "image_url": "/static/matt_img.jpg",
+        "email": "tucker15@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/matthew-bush-6b7870172/",
+        "github": "https://github.com/fattymatty15"
+    },
+    "avinh": {
+        "name": "Avinh Huynh",
+        "position": "Front-End Lead",
+        "bio": "2nd Year Computer Science Student at San Francisco State University.",
+        "image_url": "/static/avinh.jpg",
+        "email": "avinhahuynh@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/avinh-huynh-59b075196",
+        "github": "https://github.com/SlimeyTurtles"
+    },
+    "jermaine": {
+        "name": "Jermaine Ramos",
+        "position": "Back-End Lead",
+        "bio": "Senior Computer Science Student at San Francisco State University and USMC Veteran.",
+        "image_url": "/static/Jermaine.jpg",
+        "email": "JermaineRamos12@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/jermaine-ramos-443122195/",
+        "github": "https://github.com/JermR"
+    },
+    "andrew": {
+        "name": "Andrew Yang",
+        "position": "Database Manager",
+        "bio": "Senior in Computer Science at San Francisco State University.",
+        "image_url": "/static/AndrewYang.jpg",
+        "email": "werty95132@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/andrew-yang-7b4651308/",
+        "github": "https://github.com/ItzAndreW563"
+    },
+    "gabriel": {
+        "name": "Gabriel Fernandez",
+        "position": "Github Master",
+        "bio": "Senior in Computer Science at San Francisco State University.",
+        "image_url": "/static/gabriel.jpg",
+        "email": "fernandezgabriel0@gmail.com",
+        "linkedin": "https://www.linkedin.com/in/gabriel-fernandez-54962020b/",
+        "github": "https://github.com/Gabrieln21"
+    }
+}

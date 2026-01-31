@@ -1,0 +1,65 @@
+<div class="catalog-box" onclick="window.location.href='/listing/{{ item.listing_id }}'">
+    <img class="catalog-box--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+    <div class="catalog--banner">
+        <p class="catalog--banner--title">{{ item.title }}</h3>
+        <p class="catalog--banner--price">${{ item.price }}</p>
+    </div>
+    <p class="catalog--date">Listed {{ item.days_ago }}</p>
+</div>
+
+<style>
+.catalog-box {
+    width: 300px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #FFFFFF; /* White background for clean contrast */
+    border: 1px solid #CCC;    /* Subtle border for separation */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Stronger shadow for depth */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.catalog-box:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); /* Darker shadow on hover */
+}
+
+.catalog-box--image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px; /* Slightly less than container to avoid spillover */
+    border: 1px solid #DDD; /* Subtle border to match box */
+    box-shadow: none;       /* Remove shadow so it doesn't clash with the box */
+}
+
+.catalog--banner {
+    margin-top: 10px;
+    font-size: 18px;
+    display: flex;
+    justify-content: space-between;
+    color: #2B2B2B; /* Dark text for contrast */
+}
+
+.catalog--banner--title {
+    text-align: left;
+    font-weight: 700;
+    margin: 0;
+}
+
+.catalog--banner--price {
+    text-align: right;
+    font-weight: 700;
+    color: #008000; /* Green price tag */
+    margin: 0;
+}
+
+.catalog--date {
+    text-align: left;
+    font-weight: 500;
+    font-size: 14px;
+    color: #666666; /* Darker grey for readability */
+    margin-top: 6px;
+}
+
+</style>

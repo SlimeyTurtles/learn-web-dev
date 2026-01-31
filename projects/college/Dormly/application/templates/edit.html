@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block head %}
+    <title>Dormly - {{ item.title }}</title>
+
+    <style>
+        .listing {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .listing--top {
+            display: flex;
+            flex-direction: row;
+            width: 1400px;
+            gap: 20px;
+        }
+
+        .listing--image {
+            width: 800px;
+            height: 800px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .catalog--right {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 36px;
+            font-weight: 700;
+            color: #3E362E;
+        }
+        
+        .catalog--right--banner {
+
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+        
+            width: 100%;
+        }
+
+        .catalog--right--location {
+            font-size: 24px;
+            font-weight: 600;
+            color: grey;
+            margin-top: 5px;
+        }
+        .catalog--right--description {
+            font-size: 16px;
+            color: #3E362E;
+            margin-top: 10px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: row;
+            justify-content: left;
+            align-items: center;
+            width: 100%;
+            gap: 16px;
+        }
+
+        .button {
+            width: 200px;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s;
+            font-size: 24px;
+            box-sizing: border-box;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border: none;
+        }
+
+        .mark-as-sold {
+            background-color: #a69180;
+        }
+
+        .mark-as-sold:hover {
+            background-color: #8f7e6c;
+        }
+
+        .delete {
+            background-color: #e53e3e;
+        }
+
+        .delete:hover {
+            background-color: #c53030;
+        }
+    </style>
+
+{% endblock %}
+{% block body %}
+    
+    <div class="listing">
+        <div class="listing--top">
+
+            <img class="listing--image" src="{{ url_for('static', filename=item.image_path) }}" alt="{{ item.image_path }}">
+            <div class="catalog--right">
+                <p class="catalog--right--title">{{ item.title }}</p>
+                <p class="catalog--right--price">${{ item.price }}</p>
+                <p class="catalog--right--description">{{ item.item_description }}</p>
+
+                <!-- For the Message user box-->
+                <div class="buttons">
+                    <form action="/mark-sold/{{ item.listing_id }}" method="POST">
+                        <button class="button mark-as-sold">Mark as Sold</a>
+                    </form>
+                    <form action="/delete/{{ item.listing_id }}" method="POST">
+                        <button type="submit" class="button delete">Delete</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

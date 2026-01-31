@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block head %}
+    <title>{{ member.name }} - About Me</title>
+{% endblock %}
+
+{% block body %}
+    <nav class="mini-navbar">
+        <a href="/about/matthew">Matthew</a>
+        <span>|</span>
+        <a href="/about/avinh">Avinh</a>
+        <span>|</span>
+        <a href="/about/jermaine">Jermaine</a>
+        <span>|</span>
+        <a href="/about/andrew">Andrew</a>
+        <span>|</span>
+        <a href="/about/gabriel">Gabriel</a>
+    </nav>
+  
+    <div class="about-container card">
+        <header>
+            <h1>About {{ member.name }}</h1>
+        </header>
+
+        <section class="about-profile">
+            <img src="{{ member.image_url }}" alt="{{ member.name }}" class="about-profile-pic">
+            <h2>{{ member.position }}</h2>
+            <p>{{ member.bio }}</p>
+        </section>
+
+        <section class="about-contact">
+            <h3>Contact</h3>
+            <ul>
+                {% if member.email %} <li>Email: <a href="mailto:{{ member.email }}">{{ member.email }}</a></li> {% endif %}
+                {% if member.linkedin %} <li>LinkedIn: <a href="{{ member.linkedin }}" target="_blank">Profile</a></li> {% endif %}
+                {% if member.github %} <li>GitHub: <a href="{{ member.github }}" target="_blank">Profile</a></li> {% endif %}
+            </ul>
+        </section>
+    </div>
+
+    <style>
+        .about-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+    
+        .about-profile {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    
+        .about-profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid #ddd;
+        }
+    
+        .about-profile h2 {
+            font-size: 24px;
+            margin: 10px 0;
+            color: #555;
+        }
+    
+        .about-profile p {
+            font-size: 16px;
+            color: #666;
+        }
+    
+        .about-contact h3 {
+            font-size: 19.2px;
+            margin-bottom: 10px;
+            color: #444;
+        }
+    
+        .about-contact ul {
+            list-style: none;
+            padding: 0;
+        }
+    
+        .about-contact li {
+            margin-bottom: 8px;
+        }
+    
+        .about-contact a {
+            color: #007BFF;
+            text-decoration: none;
+        }
+    
+        .about-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .mini-navbar {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: 500;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mini-navbar a {
+            color: #007BFF;
+            text-decoration: none;
+            margin: 0 8px;
+        }
+
+        .mini-navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .mini-navbar span {
+            color: #666;
+        }
+
+    </style>    
+
+{% endblock %}
