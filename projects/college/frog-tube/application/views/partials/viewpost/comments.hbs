@@ -1,0 +1,20 @@
+<head>
+    <link rel="stylesheet" href="/public/css/comments.css">
+</head>
+
+<div class="comments">
+    <h3>{{video.comments_section.count}} Comments</h3>
+    <form id="comment-button" data-postid="{{currentPost.id}}">
+        <textarea id="comment-text" placeholder="Add a public comment"></textarea>
+        <button type='button' >Comment</button>
+    </form>
+    <div id="comments-list" class="comments-list">
+        {{#each currentPost.comments}}
+            {{> viewpost/comment 
+                comment=this.text 
+                date=this.created_at
+                channel=this.username
+            }}
+        {{/each}}
+    </div>
+</div>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/style.css">
+    <meta name="description" content="Free online frog videos">
+    <title>Home</title>
+</head>
+<body>
+    <a href="index.html">Home</a>
+    | <a href="login.html">Sign In</a>
+    | <a href="postvideo.html">Upload</a>
+    | <a href="registration.html">Sign Up</a>
+    | <a href="viewpost.html">Watch</a>
+
+    <nav class="nav">
+        <div>
+            <img src="/public/hamburger.svg" alt="Menu Icon">
+            <a href="index.html">🐸 🇹🇴🇦🇩🇹🇺🇧🇪</a>
+        </div>
+        <div>
+            <form>
+                <input type="search" placeholder="Search..." aria-label="Search through site content">
+                <button>
+                    <svg viewBox="0 0 1024 1024">
+                        <path class="path1" d="M848.471 928l-263.059-263.059c-48.941 36.706-110.118 55.059-177.412 55.059-171.294 0-312-140.706-312-312s140.706-312 312-312c171.294 0 312 140.706 312 312 0 67.294-24.471 128.471-55.059 177.412l263.059 263.059-79.529 79.529zM189.623 408.078c0 121.364 97.091 218.455 218.455 218.455s218.455-97.091 218.455-218.455c0-121.364-103.159-218.455-218.455-218.455-121.364 0-218.455 97.091-218.455 218.455z"></path>
+                    </svg>
+                </button>
+            </form>
+            <p>🎙️</p>
+        </div>
+        <div>
+            <a href="postvideo.html">🎥</a>
+            <a>🔔</a>
+            <a href="login.html">🧑</a>
+        </div>
+    </nav>
+
+    <div class="content">
+        <aside class="sidebar">
+            <ul>
+                <li class="selected">🏠 Home</li>
+                <li>🔥 Trending</li>
+                <li>📺 Library</li>
+            </ul>
+            <hr>
+            <ul>
+                <li><h4>You</h4></li>
+                <li>👤 Your Channel</li>
+                <li>🔍 History</li>
+                <li>🎞️ Playlists</li>
+                <li>📺 Your videos</li>
+                <li>⏰ Watch Later</li>
+                <li>👍 Liked videos</li>
+            </ul>
+            <hr>
+            <ul>
+                <li><h4>Subscriptions</h4></li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                    <p class="channel-name">RibbitTube</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog3.jpg" alt="Channel Icon">
+                    <p class="channel-name">CroakTV</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog2.png" alt="Channel Icon">
+                    <p class="channel-name">Amphibian Adventures</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog4.png" alt="Channel Icon">
+                    <p class="channel-name">Tadpole Tales</p>
+                </li>
+                <li class="channel">
+                    <img class="channel-icon" src="/public/thumbnails/frog1.jpg" alt="Channel Icon">
+                    <p class="channel-name">Pond Pals Playhouse</p>
+                </li>
+            </ul>
+        </aside>
+
+        <main>
+            <section class="tags">
+                <p class="selected">All</p>
+                <p>Rain Frogs</p>
+                <p>Tree Frogs</p>
+                <p>Poison Dart Frogs</p>
+                <p>Glass Frogs</p>
+                <p>Fire Bellied Toads</p>
+                <p>African Clawed Frogs</p>
+                <p>Bullfrogs</p>
+            </section>
+
+            <section class="video-container" id="video-container">
+            </section>
+
+            <div id="photo-count">Photos: 0</div>
+        </main>
+    </div>
+
+    <script src="/public/js/getVideos.js"></script>
+
+    <script>
+        window.onload = populateVideos;
+    </script>
+</body>
+</html>

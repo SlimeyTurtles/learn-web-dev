@@ -1,0 +1,27 @@
+<section class="video-container" id="video-container">
+
+    {{#each posts}}
+    <div class="video">
+        <a href="/posts/{{this.id}}" target="_blank">
+            <img class="thumbnail" src="/{{this.thumbnail}}" alt="No image">
+        </a>
+        <div class="info">
+            <img class="channel-icon" src="/public/icons/frog1.jpg" alt="Channel Icon">
+            <div>
+                <h3 class="title">{{this.title}}</h3>
+                <p class="channel-name">{{this.username}}</p>
+                <p class="stats">3.9M views ● 7 days ago</p>
+            </div>
+        </div>
+    </div>
+    {{/each}}
+
+</section>
+
+{{!-- <div id="photo-count">Photos: 0</div>
+
+<script src="/public/js/getVideos.js"></script>
+
+<script>
+    window.onload = populateVideos;
+</script> --}}
